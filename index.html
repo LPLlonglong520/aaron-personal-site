@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="刘佩龙 Aaron · AI 应用产品经理 / FDE 型全周期负责人。一个人，跑完 AI 应用的全生命周期。">
+<title>刘佩龙 Aaron — 一个人，跑完 AI 应用的全生命周期</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c3402c'/%3E%3Ctext x='16' y='23' font-size='19' font-family='serif' fill='%23f3f1eb' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<canvas id="stardust" aria-hidden="true"></canvas>
+<div class="aura-glow" aria-hidden="true"></div>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+<aside class="rail" aria-label="章节导航">
+  <a class="rail-brand" href="#hero" aria-label="回到顶部"><span>L</span></a>
+  <nav class="rail-nav" id="railNav"></nav>
+  <div class="rail-foot">
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题"><span class="theme-icon" aria-hidden="true"></span></button>
+    <span class="rail-ver" id="railVer"></span>
+  </div>
+</aside>
+
+<header class="mobile-bar">
+  <a href="#hero" class="mb-brand">刘佩龙 <em>Aaron</em></a>
+  <div class="mb-right">
+    <span class="mb-chapter" id="mbChapter">00 / 首页</span>
+    <button class="theme-btn" id="themeBtnM" type="button" aria-label="切换明暗主题"><span class="theme-icon" aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ══ 00 首屏 ══ -->
+  <section class="section hero" id="hero" data-chapter="首页">
+    <div class="hero-top">
+      <span class="kicker" id="heroKicker"></span>
+      <span class="mono meta-right" id="heroMeta"></span>
+    </div>
+    <div class="hero-main">
+      <div class="hero-left">
+        <h1 class="hero-name" id="heroName"></h1>
+        <div class="hero-en" id="heroEn"></div>
+        <div class="hero-role" id="heroRole"></div>
+        <p class="hero-tagline" id="heroTagline"></p>
+        <p class="hero-subline" id="heroSubline"></p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#projects">看项目与证据 <span aria-hidden="true">↓</span></a>
+          <a class="btn-ghost" href="#contact">联系方式</a>
+        </div>
+      </div>
+      <div class="hero-orbit">
+        <div class="orbit-stage" id="orbitStage"><div class="orbit-ring" id="orbitRing"></div></div>
+        <div class="orbit-hud mono"><span id="orbitCaption"></span><span class="orbit-hud-hint">拖动旋转 · 点击节点</span></div>
+      </div>
+    </div>
+    <div class="hero-stats" id="heroStats"></div>
+    <div class="scroll-hint mono"><span class="scroll-hint-line"></span> SCROLL TO EXPLORE</div>
+  </section>
+
+  <!-- ══ 01 定位：四象限定位图 ══ -->
+  <section class="section" id="positioning" data-chapter="定位">
+    <div class="sec-head" data-reveal><span class="sec-no" id="secNo-pos"></span><span class="sec-line"></span><span class="sec-en mono">POSITIONING</span></div>
+    <div class="pos-grid">
+      <div class="pos-left" data-reveal>
+        <h2 class="display" id="posHeadline"></h2>
+        <div class="pos-paras" id="posParas"></div>
+        <blockquote class="quote" id="posQuote"></blockquote>
+        <div class="quote-src mono" id="posQuoteSrc"></div>
+      </div>
+      <div class="pos-right" data-reveal>
+        <div class="matrix" id="matrix">
+          <div class="matrix-axis matrix-axis-x mono">业务理解 →</div>
+          <div class="matrix-axis matrix-axis-y mono">组织影响 →</div>
+          <div class="matrix-grid">
+            <div class="mq" data-q="1"><span class="mq-label mono">技术 × 个人</span><b>会用工具</b></div>
+            <div class="mq" data-q="2"><span class="mq-label mono">业务 × 个人</span><b>懂业务</b></div>
+            <div class="mq" data-q="3"><span class="mq-label mono">技术 × 组织</span><b>做平台</b></div>
+            <div class="mq mq-core" data-q="4"><span class="mq-label mono">业务 × 组织 · 落点</span><b>全周期 FDE</b><em>一个人 + 一组 AI，服务近 1000 名一线员工</em></div>
+          </div>
+          <div class="matrix-cross" aria-hidden="true"></div>
+        </div>
+        <div class="super-medal" id="superCard"></div>
+        <div class="boundaries" id="posBoundaries"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 02 全周期链路：控制台 ══ -->
+  <section class="section invert" id="lifecycle" data-chapter="全周期链路">
+    <div class="sec-head" data-reveal><span class="sec-no">02 / 全周期链路</span><span class="sec-line"></span><span class="sec-en mono">THE FULL CYCLE / CONTROL DESK</span></div>
+    <div class="lc-intro" data-reveal>
+      <h2 class="display-sm">把「一个人跑完」拆成可核对的七步。</h2>
+      <p>电流沿链路流动；点选任一工位查看这一步做什么、拿什么证明。</p>
+    </div>
+    <div class="lc-machine" data-reveal>
+      <svg class="lc-wire-svg" id="lcWireSvg" preserveAspectRatio="none" aria-hidden="true">
+        <path id="lcWireBase" d=""></path><path id="lcWireFlow" d=""></path>
+      </svg>
+      <div class="lc-stations" id="lcStations" role="tablist" aria-label="全周期七个阶段"></div>
+    </div>
+    <div class="lc-console" id="lcConsole" role="tabpanel" data-reveal>
+      <div class="console-bar mono"><span class="cb-dot"></span><span>FULL-CYCLE ENGINE / STATION READOUT</span><span id="cbStatus">READY</span></div>
+      <div class="console-body" id="lcPanel"></div>
+    </div>
+  </section>
+
+  <!-- ══ 03 项目：3D 展台 ══ -->
+  <section class="section" id="projects" data-chapter="项目">
+    <div class="sec-head" data-reveal><span class="sec-no">03 / 代表项目</span><span class="sec-line"></span><span class="sec-en mono">THREE DIGITAL EMPLOYEES / SHOWCASE</span></div>
+    <div class="proj-intro" data-reveal><h2 class="display-sm">三个公司级数字员工 IP，<br>三种不同的闭环方式。</h2></div>
+    <div class="showcase" data-reveal>
+      <button class="show-nav show-prev" id="showPrev" type="button" aria-label="上一个项目">‹</button>
+      <div class="show-stage" id="showStage" tabindex="0" aria-label="项目展台，可用左右方向键切换"></div>
+      <button class="show-nav show-next" id="showNext" type="button" aria-label="下一个项目">›</button>
+    </div>
+    <div class="show-dots" id="showDots"></div>
+    <div class="show-detail" id="showDetail" data-reveal></div>
+  </section>
+
+  <!-- ══ 04 效率跃迁：刻度尺 ══ -->
+  <section class="section" id="impact" data-chapter="效率跃迁">
+    <div class="sec-head" data-reveal><span class="sec-no">04 / 效率跃迁</span><span class="sec-line"></span><span class="sec-en mono">MEASURABLE DELTA</span></div>
+    <div class="impact-intro" data-reveal><h2 class="display-sm">不谈潜力，只看前后差值。</h2></div>
+    <div class="impact-list" id="impactList"></div>
+  </section>
+
+  <!-- ══ 05 经历：轨道 ══ -->
+  <section class="section" id="timeline" data-chapter="经历">
+    <div class="sec-head" data-reveal><span class="sec-no">05 / 经历与教育</span><span class="sec-line"></span><span class="sec-en mono">TIMELINE</span></div>
+    <div class="tl-wrap">
+      <div class="tl-track" aria-hidden="true"><span class="tl-train" id="tlTrain"></span></div>
+      <div class="tl-list" id="tlList"></div>
+    </div>
+  </section>
+
+  <!-- ══ 06 荣誉殿堂：3D 环 · 深色反转 ══ -->
+  <section class="section invert hall" id="honors" data-chapter="荣誉殿堂">
+    <div class="hall-head" data-reveal>
+      <div class="hall-kicker mono">HALL OF HONOR · EST. 2024</div>
+      <h2 class="hall-title" id="hallTitle">荣誉殿堂</h2>
+      <div class="hall-sub">三 载 耕 耘 · 与 有 荣 焉</div>
+      <div class="hall-rule"></div>
+    </div>
+    <div class="hall-stage" id="hallStage"><div class="hall-ring" id="hallRing"></div></div>
+    <button class="hall-nav hall-prev" id="hallPrev" type="button" aria-label="向左旋转">‹</button>
+    <button class="hall-nav hall-next" id="hallNext" type="button" aria-label="向右旋转">›</button>
+    <div class="hall-hint mono">← 拖 拽 旋 转 · 点 击 卡 片 查 看 原 件 →</div>
+    <div class="hall-timeline" id="hallTimeline"></div>
+    <div class="honor-summary" id="honorSummary" data-reveal></div>
+  </section>
+
+  <!-- ══ 07 工具与方法：雷达 + 矩阵 ══ -->
+  <section class="section" id="stack" data-chapter="工具与方法">
+    <div class="sec-head" data-reveal><span class="sec-no">07 / 工具与方法</span><span class="sec-line"></span><span class="sec-en mono">STACK & METHOD</span></div>
+    <div class="stack-intro" data-reveal><h2 class="display-sm">热衷技术，但按任务选工具。</h2></div>
+    <div class="radar-layout">
+      <div class="radar-wrap" data-reveal>
+        <svg id="radar" viewBox="0 0 360 320" role="img" aria-label="四个能力域的工具与方法覆盖度"></svg>
+        <div class="radar-cap mono">工具与方法覆盖度 · 按条目数</div>
+      </div>
+      <div class="stack-side">
+        <div class="stack-filter" id="stackFilter" role="group" aria-label="筛选工具分组"></div>
+        <div class="stack-groups" id="stackGroups"></div>
+      </div>
+    </div>
+    <div class="abilities" id="abilities" data-reveal></div>
+  </section>
+
+  <!-- ══ 08 持续更新：终端 ══ -->
+  <section class="section" id="now" data-chapter="持续更新">
+    <div class="sec-head" data-reveal><span class="sec-no">08 / 持续更新</span><span class="sec-line"></span><span class="sec-en mono">NOW & CHANGELOG</span></div>
+    <div class="now-head" data-reveal><h2 class="display-sm" id="nowTitle"></h2></div>
+    <div class="now-grid" id="nowGrid"></div>
+    <div class="terminal" data-reveal>
+      <div class="tm-bar mono"><span class="cb-dot"></span><span>aaron@personal-site:~$</span><span>tail -f CHANGELOG</span></div>
+      <div class="tm-body mono" id="changelog"></div>
+    </div>
+  </section>
+
+  <!-- ══ 09 联系 ══ -->
+  <section class="section contact-section" id="contact" data-chapter="联系">
+    <div class="sec-head" data-reveal><span class="sec-no">09 / 联系</span><span class="sec-line"></span><span class="sec-en mono">GET IN TOUCH</span></div>
+    <div class="contact-body" data-reveal>
+      <h2 class="display" id="contactHeadline"></h2>
+      <div class="contact-mail-row"><a class="contact-mail" id="contactMail"></a><button class="copy-btn mono" id="copyBtn" type="button">复制邮箱</button></div>
+      <div class="contact-meta" id="contactMeta"></div>
+    </div>
+    <footer class="footer mono" id="footer"></footer>
+  </section>
+
+</main>
+
+<!-- 荣誉详情 -->
+<div class="hall-mask" id="hallMask" role="dialog" aria-modal="true" aria-label="荣誉原件查看" hidden>
+  <div class="hall-card">
+    <span class="hc-close" id="hcClose">[ 关闭 ESC ]</span>
+    <div class="hc-kicker mono" id="hcKicker"></div>
+    <h3 id="hcTitle"></h3>
+    <div class="hc-org" id="hcOrg"></div>
+    <img class="hc-img" id="hcImg" alt="">
+    <div class="hc-meta">
+      <span>年份<b id="hcYear"></b></span><span>类别<b id="hcCat"></b></span><span>来源<b id="hcSource"></b></span>
+    </div>
+  </div>
+</div>
+
+<noscript><div style="padding:40px;font-family:sans-serif">本站内容由本地脚本渲染，请开启 JavaScript 后访问。</div></noscript>
+
+<script src="content/site-data.js"></script>
+<script src="content/honors.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
