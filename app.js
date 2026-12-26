@@ -239,10 +239,15 @@
   let showIdx = 0;
   function renderShow(i) {
     showIdx = (i + D.projects.length) % D.projects.length;
+    const stageW = $('#showStage').clientWidth || 900;
+    const gap = Math.min(235, stageW * .42);
+    const compact = stageW < 560;
     $$('.show-card').forEach((c, j) => {
       const off = j - showIdx;
-      c.style.transform = `translateX(${off * 235}px) translateZ(${-Math.abs(off) * 170}px) rotateY(${off * -26}deg) scale(${1 - Math.abs(off) * .09})`;
-      c.style.opacity = off === 0 ? 1 : (Math.abs(off) > 1 ? .28 : .5);
+      const parked = compact && Math.abs(off) > 1;
+      c.style.transform = `translateX(${off * gap}px) translateZ(${-Math.abs(off) * (compact ? 110 : 170)}px) rotateY(${off * -26}deg) scale(${1 - Math.abs(off) * .09})`;
+      c.style.opacity = parked ? 0 : (off === 0 ? 1 : (Math.abs(off) > 1 ? .28 : .5));
+      c.style.visibility = parked ? 'hidden' : 'visible';
       c.style.filter = off === 0 ? 'none' : 'brightness(.6) saturate(.6)';
       c.style.zIndex = 10 - Math.abs(off);
       c.classList.toggle('active', off === 0);
@@ -266,6 +271,7 @@
     if (e.key === 'ArrowRight') { renderShow(showIdx + 1); e.preventDefault(); }
   });
   renderShow(0);
+  addEventListener('resize', () => renderShow(showIdx));
 
   /* ───────────────────────── 04 效率刻度尺 ───────────────────────── */
   $('#impactList').innerHTML = D.impact.map(a => {
