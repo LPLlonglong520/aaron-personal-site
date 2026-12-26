@@ -7,20 +7,36 @@
 <meta name="robots" content="noindex, nofollow">
 <title>刘佩龙 Aaron — 一个人，跑完 AI 应用的全生命周期</title>
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c3402c'/%3E%3Ctext x='16' y='23' font-size='19' font-family='serif' fill='%23f3f1eb' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233a5bff'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 
 <canvas id="stardust" aria-hidden="true"></canvas>
 <div class="aura-glow" aria-hidden="true"></div>
+<div class="aura-glow aura-glow-2" aria-hidden="true"></div>
 <div class="grid-bg" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
-<aside class="rail" aria-label="章节导航">
-  <a class="rail-brand" href="#hero" aria-label="回到顶部"><span>L</span></a>
+<!-- 顶部导航 Tab -->
+<header class="topbar">
+  <a class="tb-brand" href="#hero"><span class="tb-mark">ACW</span><span class="tb-brand-txt">Aaron <em>/ Personal Site</em></span></a>
+  <nav class="tb-nav" id="topNav" aria-label="主导航"></nav>
+  <div class="tb-right">
+    <div class="tb-search">
+      <span class="tb-search-ico" aria-hidden="true">⌕</span>
+      <input id="navSearch" type="search" placeholder="全站检索" autocomplete="off" aria-label="全站检索">
+      <div class="tb-results" id="searchResults" hidden></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题"><span class="theme-icon" aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<!-- 左轨保留 DOM 供脚本使用，视觉上由顶部 Tab 取代 -->
+<aside class="rail" aria-hidden="true">
+  <a class="rail-brand" href="#hero"><span>L</span></a>
   <nav class="rail-nav" id="railNav"></nav>
   <div class="rail-foot">
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题"><span class="theme-icon" aria-hidden="true"></span></button>
+    <button class="theme-btn" id="themeBtnR" type="button" aria-label="切换明暗主题"><span class="theme-icon" aria-hidden="true"></span></button>
     <span class="rail-ver" id="railVer"></span>
   </div>
 </aside>
@@ -32,37 +48,63 @@
     <button class="theme-btn" id="themeBtnM" type="button" aria-label="切换明暗主题"><span class="theme-icon" aria-hidden="true"></span></button>
   </div>
 </header>
+<nav class="mobile-tabs" id="mobileTabs" aria-label="移动端章节导航"></nav>
 
 <main id="main">
 
-  <!-- ══ 00 首屏 ══ -->
+  <!-- ══ 00 首屏 Banner ══ -->
   <section class="section hero" id="hero" data-chapter="首页">
-    <div class="hero-top">
-      <span class="kicker" id="heroKicker"></span>
-      <span class="mono meta-right" id="heroMeta"></span>
-    </div>
-    <div class="hero-main">
-      <div class="hero-left">
+    <div class="banner">
+      <div class="banner-copy">
+        <div class="banner-badge" id="heroKicker"></div>
         <h1 class="hero-name" id="heroName"></h1>
         <div class="hero-en" id="heroEn"></div>
         <div class="hero-role" id="heroRole"></div>
         <p class="hero-tagline" id="heroTagline"></p>
         <p class="hero-subline" id="heroSubline"></p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#projects">看项目与证据 <span aria-hidden="true">↓</span></a>
+          <a class="btn-primary" href="#projects">看项目与证据 <span aria-hidden="true">↗</span></a>
           <a class="btn-ghost" href="#contact">联系方式</a>
         </div>
+        <div class="banner-carousel">
+          <div class="banner-dots" id="bannerDots"></div>
+          <span class="banner-count mono" id="bannerCount"></span>
+        </div>
       </div>
-      <div class="hero-orbit">
-        <div class="orbit-stage" id="orbitStage"><div class="orbit-ring" id="orbitRing"></div></div>
-        <div class="orbit-hud mono"><span id="orbitCaption"></span><span class="orbit-hud-hint">拖动旋转 · 点击节点</span></div>
+      <div class="banner-visual" aria-hidden="true">
+        <div class="bv-halo"></div>
+        <div class="bv-base"></div>
+        <div class="bv-shield">
+          <div class="bv-shield-inner"><span class="bv-check">✓</span></div>
+        </div>
+        <div class="bv-float bv-f1"><span class="mono">DIAGNOSE</span><i></i></div>
+        <div class="bv-float bv-f2"><span class="mono">BUILD</span><i></i></div>
+        <div class="bv-float bv-f3"><span class="mono">SCALE</span><i></i></div>
+        <div class="bv-float bv-f4"><span class="mono">VERIFY</span><i></i></div>
+        <div class="bv-orbit-line"></div>
       </div>
     </div>
     <div class="hero-stats" id="heroStats"></div>
+    <div class="hero-orbit" aria-hidden="true" style="display:none">
+      <div class="orbit-stage" id="orbitStage"><div class="orbit-ring" id="orbitRing"></div></div>
+      <div class="orbit-hud mono"><span id="orbitCaption"></span><span class="orbit-hud-hint">拖动旋转 · 点击节点</span></div>
+    </div>
     <div class="scroll-hint mono"><span class="scroll-hint-line"></span> SCROLL TO EXPLORE</div>
   </section>
 
-  <!-- ══ 01 定位：四象限定位图 ══ -->
+  <!-- ══ 01 能力卡片网格 · Tab 筛选 ══ -->
+  <section class="section cap-section" id="capabilities" data-chapter="能力">
+    <div class="cap-head">
+      <div class="cap-title"><span class="cap-bar"></span><h2>AI 通用能力</h2><span class="cap-total mono" id="capTotal"></span></div>
+      <div class="cap-right">
+        <div class="cap-tabs" id="capTabs" role="tablist" aria-label="能力分类筛选"></div>
+        <a class="cap-more" href="#stack">查看全部 →</a>
+      </div>
+    </div>
+    <div class="cap-grid" id="capGrid"></div>
+  </section>
+
+  <!-- ══ 02 定位：四象限定位图 ══ -->
   <section class="section" id="positioning" data-chapter="定位">
     <div class="sec-head" data-reveal><span class="sec-no" id="secNo-pos"></span><span class="sec-line"></span><span class="sec-en mono">POSITIONING</span></div>
     <div class="pos-grid">
@@ -90,9 +132,9 @@
     </div>
   </section>
 
-  <!-- ══ 02 全周期链路：控制台 ══ -->
-  <section class="section invert" id="lifecycle" data-chapter="全周期链路">
-    <div class="sec-head" data-reveal><span class="sec-no">02 / 全周期链路</span><span class="sec-line"></span><span class="sec-en mono">THE FULL CYCLE / CONTROL DESK</span></div>
+  <!-- ══ 03 全周期链路：控制台 ══ -->
+  <section class="section soft-invert" id="lifecycle" data-chapter="全周期链路">
+    <div class="sec-head" data-reveal><span class="sec-no">03 / 全周期链路</span><span class="sec-line"></span><span class="sec-en mono">THE FULL CYCLE / CONTROL DESK</span></div>
     <div class="lc-intro" data-reveal>
       <h2 class="display-sm">把「一个人跑完」拆成可核对的七步。</h2>
       <p>电流沿链路流动；点选任一工位查看这一步做什么、拿什么证明。</p>
@@ -109,9 +151,9 @@
     </div>
   </section>
 
-  <!-- ══ 03 项目：3D 展台 ══ -->
+  <!-- ══ 04 项目：3D 展台 ══ -->
   <section class="section" id="projects" data-chapter="项目">
-    <div class="sec-head" data-reveal><span class="sec-no">03 / 代表项目</span><span class="sec-line"></span><span class="sec-en mono">THREE DIGITAL EMPLOYEES / SHOWCASE</span></div>
+    <div class="sec-head" data-reveal><span class="sec-no">04 / 代表项目</span><span class="sec-line"></span><span class="sec-en mono">THREE DIGITAL EMPLOYEES / SHOWCASE</span></div>
     <div class="proj-intro" data-reveal><h2 class="display-sm">三个公司级数字员工 IP，<br>三种不同的闭环方式。</h2></div>
     <div class="showcase" data-reveal>
       <button class="show-nav show-prev" id="showPrev" type="button" aria-label="上一个项目">‹</button>
@@ -122,24 +164,24 @@
     <div class="show-detail" id="showDetail" data-reveal></div>
   </section>
 
-  <!-- ══ 04 效率跃迁：刻度尺 ══ -->
+  <!-- ══ 05 效率跃迁：刻度尺 ══ -->
   <section class="section" id="impact" data-chapter="效率跃迁">
-    <div class="sec-head" data-reveal><span class="sec-no">04 / 效率跃迁</span><span class="sec-line"></span><span class="sec-en mono">MEASURABLE DELTA</span></div>
+    <div class="sec-head" data-reveal><span class="sec-no">05 / 效率跃迁</span><span class="sec-line"></span><span class="sec-en mono">MEASURABLE DELTA</span></div>
     <div class="impact-intro" data-reveal><h2 class="display-sm">不谈潜力，只看前后差值。</h2></div>
     <div class="impact-list" id="impactList"></div>
   </section>
 
-  <!-- ══ 05 经历：轨道 ══ -->
+  <!-- ══ 06 经历：轨道 ══ -->
   <section class="section" id="timeline" data-chapter="经历">
-    <div class="sec-head" data-reveal><span class="sec-no">05 / 经历与教育</span><span class="sec-line"></span><span class="sec-en mono">TIMELINE</span></div>
+    <div class="sec-head" data-reveal><span class="sec-no">06 / 经历与教育</span><span class="sec-line"></span><span class="sec-en mono">TIMELINE</span></div>
     <div class="tl-wrap">
       <div class="tl-track" aria-hidden="true"><span class="tl-train" id="tlTrain"></span></div>
       <div class="tl-list" id="tlList"></div>
     </div>
   </section>
 
-  <!-- ══ 06 荣誉殿堂：3D 环 · 深色反转 ══ -->
-  <section class="section invert hall" id="honors" data-chapter="荣誉殿堂">
+  <!-- ══ 07 荣誉殿堂：3D 环 ══ -->
+  <section class="section hall" id="honors" data-chapter="荣誉殿堂">
     <div class="hall-head" data-reveal>
       <div class="hall-kicker mono">HALL OF HONOR · EST. 2024</div>
       <h2 class="hall-title" id="hallTitle">荣誉殿堂</h2>
@@ -154,9 +196,9 @@
     <div class="honor-summary" id="honorSummary" data-reveal></div>
   </section>
 
-  <!-- ══ 07 工具与方法：雷达 + 矩阵 ══ -->
+  <!-- ══ 08 工具与方法：雷达 + 矩阵 ══ -->
   <section class="section" id="stack" data-chapter="工具与方法">
-    <div class="sec-head" data-reveal><span class="sec-no">07 / 工具与方法</span><span class="sec-line"></span><span class="sec-en mono">STACK & METHOD</span></div>
+    <div class="sec-head" data-reveal><span class="sec-no">08 / 工具与方法</span><span class="sec-line"></span><span class="sec-en mono">STACK & METHOD</span></div>
     <div class="stack-intro" data-reveal><h2 class="display-sm">热衷技术，但按任务选工具。</h2></div>
     <div class="radar-layout">
       <div class="radar-wrap" data-reveal>
@@ -171,20 +213,20 @@
     <div class="abilities" id="abilities" data-reveal></div>
   </section>
 
-  <!-- ══ 08 持续更新：终端 ══ -->
+  <!-- ══ 09 持续更新 ══ -->
   <section class="section" id="now" data-chapter="持续更新">
-    <div class="sec-head" data-reveal><span class="sec-no">08 / 持续更新</span><span class="sec-line"></span><span class="sec-en mono">NOW & CHANGELOG</span></div>
+    <div class="sec-head" data-reveal><span class="sec-no">09 / 持续更新</span><span class="sec-line"></span><span class="sec-en mono">NOW & CHANGELOG</span></div>
     <div class="now-head" data-reveal><h2 class="display-sm" id="nowTitle"></h2></div>
     <div class="now-grid" id="nowGrid"></div>
-    <div class="terminal" data-reveal>
-      <div class="tm-bar mono"><span class="cb-dot"></span><span>aaron@personal-site:~$</span><span>tail -f CHANGELOG</span></div>
-      <div class="tm-body mono" id="changelog"></div>
+    <div class="chg" data-reveal>
+      <div class="chg-head"><span class="chg-title">更新日志</span><span class="chg-sub mono">CHANGELOG / 长期更新</span></div>
+      <div class="chg-list" id="chgList"></div>
     </div>
   </section>
 
-  <!-- ══ 09 联系 ══ -->
+  <!-- ══ 10 联系 ══ -->
   <section class="section contact-section" id="contact" data-chapter="联系">
-    <div class="sec-head" data-reveal><span class="sec-no">09 / 联系</span><span class="sec-line"></span><span class="sec-en mono">GET IN TOUCH</span></div>
+    <div class="sec-head" data-reveal><span class="sec-no">10 / 联系</span><span class="sec-line"></span><span class="sec-en mono">GET IN TOUCH</span></div>
     <div class="contact-body" data-reveal>
       <h2 class="display" id="contactHeadline"></h2>
       <div class="contact-mail-row"><a class="contact-mail" id="contactMail"></a><button class="copy-btn mono" id="copyBtn" type="button">复制邮箱</button></div>

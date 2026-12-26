@@ -16,7 +16,7 @@ window.SITE_DATA = {
     phone: '13336011475',
     city: '杭州',
     updated: '2026-12-26',
-    version: 'v1.0'
+    version: 'v2.1'
   },
 
   /* 首屏关键数字：label / value / unit / note */
@@ -174,17 +174,43 @@ window.SITE_DATA = {
     { title: '团队管理 & 规模化落地', desc: '直管 3 人产品小组，跨职能协同 10 人研发团队，完成规模化推广、赋能与落地。' }
   ],
 
+  /* 顶部导航 Tab（滚动联动高亮） */
+  nav: [
+    { label: '首页', href: '#hero' },
+    { label: '定位', href: '#positioning' },
+    { label: '全周期', href: '#lifecycle' },
+    { label: '代表项目', href: '#projects' },
+    { label: '荣誉殿堂', href: '#honors' },
+    { label: '能力与方法', href: '#stack' },
+    { label: '联系', href: '#contact' }
+  ],
+
+  /* 能力卡片网格 · 参考「AI 通用能力」区：分类 Tab 筛选 + 封面卡 */
+  capabilityTabs: ['全部', '全周期', '技术', '数据', '组织'],
+  capabilityCards: [
+    { cat: '全周期', no: 'A—01', team: '营销中心 / 产品', name: 'AI 产品全链路落地', desc: '业务痛点诊断 → 场景挖掘与价值排序 → 智能体与 Skill 设计研发 → 效果测评 → 上线运营迭代。', score: '7 场景', tint: 'blue', tag: '核心' },
+    { cat: '技术', no: 'A—02', team: '营销中心 / 产品', name: '大模型技术功底', desc: 'LLM 原理、RAG 检索增强、MCP 协议、提示工程、模型选型评估与复杂 AI 工作流编排。', score: '8 项', tint: 'violet', tag: '热门' },
+    { cat: '全周期', no: 'A—03', team: '营销中心 / 产品', name: '业务 Know-how 结构化', desc: '把招投标等专业口径写成 JSON Schema 与条件表达式树，让规则可执行、结论可回溯。', score: '30+ Skill', tint: 'cyan', tag: '' },
+    { cat: '数据', no: 'A—04', team: '营销中心 / 产品', name: '数据与量化能力', desc: '帆软 BI、业务指标体系、可视化看板建模、用户行为分析、A/B 实验与效果归因。', score: '7 项', tint: 'indigo', tag: '' },
+    { cat: '技术', no: 'A—05', team: '营销中心 / 产品', name: 'AI 研发平台组合', desc: 'WorkBuddy / Hermes / DEAP / Foundry 等 7 个平台按任务选工具，交叉验证结果。', score: '11 项', tint: 'blue', tag: '' },
+    { cat: '组织', no: 'A—06', team: '营销中心 / 产品', name: '团队管理 & 规模化', desc: '直管 3 人产品小组、跨职能协同 10 人研发团队，完成规模化推广、赋能与落地。', score: '15 场', tint: 'violet', tag: '' },
+    { cat: '全周期', no: 'A—07', team: '营销中心 / 产品', name: 'FDE 式现场交付', desc: '从需求澄清、方案设计到现场交付与复盘，一个人把链路跑通，不等 IT 排期。', score: '0 后端', tint: 'cyan', tag: 'NEW' },
+    { cat: '组织', no: 'A—08', team: '营销中心 / 产品', name: '成果资产化与复用', desc: '把个人能力打包成标准 Skill 技能包与答疑资产，被同事复制到渠道伙伴「安小渠」。', score: '2 个 IP', tint: 'indigo', tag: '' }
+  ],
+
   /* 持续更新区：以后每次更新改这里 + 追加 changelog */
   now: {
     eyebrow: 'NOW / 持续更新',
     title: '还在往前跑的事',
     items: [
-      { label: '在做', text: '继续围绕营销业务全周期补齐场景闭环：AI 回款、AI 增量、AI 备标、AI 报价、客户场景闭环。' },
-      { label: '在想', text: '把入口收拢、把数据留在边界内——统一能力入口、统一技术架构与统一基模，以及上下文记忆与历史记录。' },
+      { label: '在做', text: '继续围绕营销业务全周期补齐场景闭环：AI 回款、AI 增量、AI 备标、AI 报价、客户场景闭环，把 7 大业务阶段串成一条不断点的链路。' },
+      { label: '在想', text: '一是建设围绕业务全周期的综合办公平台：统一能力入口、统一技术架构与统一基模，把入口收拢、把数据留在边界内，并补上上下文记忆与历史记录；二是成为成熟的 FDE 工程师，能在客户现场独当一面，从需求澄清到交付复盘一个人扛下来。' },
       { label: '在用', text: '跨 7 个平台组合使用，按任务选工具、交叉验证结果；AI Coding 主力仍用于把需求直接变成可上线的页面与工作流。' }
     ],
     changelog: [
-      { date: '2026-12-26', text: '站点 v1.0 上线（本地 / 私有仓库）。内容源：个人简历、2024–2026 三年荣誉材料、AI 超级个体申请材料、营销 AI 小秘年度汇报。' }
+      { date: '2026-12-26', ver: 'v2.1', text: '视觉语言重做：顶部导航与筛选 Tab、玻璃卡片、浅冷色空间背景；优化首屏与标题字号、荣誉殿堂配色、更新日志排版。' },
+      { date: '2026-12-26', ver: 'v2.0', text: '模块级沉浸设计上线，部署 GitHub Pages，形成可分享链接。' },
+      { date: '2026-12-26', ver: 'v1.0', text: '站点上线。内容源：个人简历、2024–2026 三年荣誉材料、AI 超级个体申请材料、营销 AI 小秘年度汇报。' }
     ]
   },
 

@@ -13,7 +13,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   /* ───────────────────────── 主题 ───────────────────────── */
-  const themeBtns = [$('#themeBtn'), $('#themeBtnM')].filter(Boolean);
+  const themeBtns = [$('#themeBtn'), $('#themeBtnM'), $('#themeBtnR')].filter(Boolean);
   function setTheme(t) {
     document.documentElement.dataset.theme = t;
     try { localStorage.setItem('aaron-theme', t); } catch (e) {}
@@ -81,7 +81,7 @@
       $$('[data-i]', ring).forEach((el, i) => {
         const a = ((i * 360 / n + rot) % 360 + 360) % 360;
         const facing = Math.cos(a * Math.PI / 180);
-        el.style.filter = `brightness(${.42 + .58 * Math.max(0, facing)})`;
+        el.style.filter = `brightness(${.72 + .28 * Math.max(0, facing)})`;
         el.style.zIndex = Math.round(facing * 100);
       });
     }
@@ -123,13 +123,14 @@
 
   /* ───────────────────────── 首屏 ───────────────────────── */
   $('#heroKicker').textContent = 'PERSONAL DOSSIER / ' + D.meta.enName.toUpperCase();
-  $('#heroMeta').innerHTML = 'NO. AH—2026<br>UPDATED ' + esc(D.meta.updated) + ' · ' + esc(D.meta.version);
+  if ($('#heroMeta')) $('#heroMeta').innerHTML = 'NO. AH—2026<br>UPDATED ' + esc(D.meta.updated) + ' · ' + esc(D.meta.version);
+  if ($('#railVer')) $('#railVer').textContent = D.meta.version + ' / ' + D.meta.updated.slice(0, 4);
   $('#heroName').textContent = D.meta.name;
   $('#heroEn').textContent = D.meta.enName;
   $('#heroRole').textContent = D.meta.role;
   $('#heroTagline').innerHTML = esc(D.meta.tagline).replace('全生命周期', '<em>全生命周期</em>');
   $('#heroSubline').textContent = D.meta.subline;
-  $('#railVer').textContent = D.meta.version + ' / ' + D.meta.updated.slice(0, 4);
+  $('#railVer') && ($('#railVer').textContent = D.meta.version + ' / ' + D.meta.updated.slice(0, 4));
   $('#heroStats').innerHTML = D.heroStats.map(s =>
     `<div class="hstat"><div class="hstat-val"><span data-count="${s.value}">0</span><span class="sfx">${esc(s.suffix)}</span></div><div class="hstat-label">${esc(s.label)}</div><div class="hstat-note">${esc(s.note)}</div></div>`).join('');
 
@@ -143,10 +144,42 @@
   heroRing.build(D.lifecycle);
   $('#orbitCaption').textContent = D.lifecycle[0].no + ' — ' + D.lifecycle[0].name;
 
-  /* ───────────────────────── 导航 / 滚动 ───────────────────────── */
+  /* ───────────────────────── 导航 Tab / 滚动联动 / 检索 ───────────────────────── */
   const sections = $$('main > section');
-  $('#railNav').innerHTML = sections.map((s, i) =>
+  if ($('#railNav')) $('#railNav').innerHTML = sections.map((s, i) =>
     `<a class="rail-link${i === 0 ? ' active' : ''}" href="#${s.id}" data-target="${s.id}" title="${esc(s.dataset.chapter)}"><span class="rl-dot"></span><span class="rl-num">${String(i).padStart(2, '0')}</span></a>`).join('');
+  $('#topNav').innerHTML = D.nav.map((n, i) =>
+    `<a class="tb-tab${i === 0 ? ' active' : ''}" href="${n.href}" data-target="${n.href.slice(1)}">${esc(n.label)}</a>`).join('');
+  $('#mobileTabs').innerHTML = D.nav.map((n, i) =>
+    `<a class="mt-tab${i === 0 ? ' active' : ''}" href="${n.href}" data-target="${n.href.slice(1)}">${esc(n.label)}</a>`).join('');
+
+  /* 站内检索：按章节名 + 该章节可见文本匹配 */
+  const SEARCH_INDEX = sections.map(s => ({
+    id: s.id, label: s.dataset.chapter || s.id,
+    text: (s.dataset.chapter || '') + ' ' + (s.querySelector('h1,h2') || {}).textContent + ' ' + s.textContent.slice(0, 900)
+  }));
+  const searchInput = $('#navSearch'), searchBox = $('#searchResults');
+  function renderSearch(q) {
+    q = (q || '').trim().toLowerCase();
+    if (!q) { searchBox.hidden = true; return; }
+    const hits = SEARCH_INDEX.filter(x => (x.label + ' ' + x.text).toLowerCase().includes(q)).slice(0, 6);
+    searchBox.innerHTML = hits.length
+      ? hits.map(h => `<button class="tb-res" type="button" data-go="${h.id}">${esc(h.label)}<small>跳转到该章节 →</small></button>`).join('')
+      : `<div class="tb-res empty">没有匹配的章节</div>`;
+    searchBox.hidden = false;
+    $$('.tb-res[data-go]', searchBox).forEach(b => b.addEventListener('click', () => {
+      document.getElementById(b.dataset.go).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      searchBox.hidden = true; searchInput.value = '';
+    }));
+  }
+  searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+  searchInput.addEventListener('focus', () => renderSearch(searchInput.value));
+  document.addEventListener('click', e => { if (!e.target.closest('.tb-search')) searchBox.hidden = true; });
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { searchBox.hidden = true; searchInput.blur(); }
+    if (e.key === 'Enter') { const f = $('.tb-res[data-go]', searchBox); if (f) f.click(); }
+  });
+
   function onScroll() {
     const st = window.scrollY || document.documentElement.scrollTop;
     const h = document.documentElement.scrollHeight - window.innerHeight;
@@ -154,8 +187,8 @@
     let cur = sections[0];
     sections.forEach(s => { if (s.getBoundingClientRect().top <= window.innerHeight * .42) cur = s; });
     $$('.rail-link').forEach(a => a.classList.toggle('active', a.dataset.target === cur.id));
-    $('#mbChapter').textContent = String(sections.indexOf(cur)).padStart(2, '0') + ' / ' + cur.dataset.chapter;
-    // 时间轴列车
+    $$('.tb-tab, .mt-tab').forEach(a => a.classList.toggle('active', a.dataset.target === cur.id));
+    if ($('#mbChapter')) $('#mbChapter').textContent = String(sections.indexOf(cur)).padStart(2, '0') + ' / ' + cur.dataset.chapter;
     const wrap = $('.tl-wrap');
     if (wrap) {
       const r = wrap.getBoundingClientRect();
@@ -182,6 +215,54 @@
     })(t0);
   }), { threshold: .5 });
   $$('[data-count]').forEach(el => countIO.observe(el));
+
+  /* ───────────────────────── 首屏 Banner 轮播 ───────────────────────── */
+  const bannerSlides = [
+    { text: '一个人，跑完 AI 应用的全生命周期', em: '全生命周期' },
+    { text: '从业务诊断到规模化复制，七步闭环', em: '七步闭环' },
+    { text: '7 大场景 · 30+ AI 技能 · 三大数字员工 IP', em: '30+ AI 技能' },
+    { text: '一个人 + 一组 AI，服务近 1000 名一线员工', em: '近 1000 名' }
+  ];
+  let bannerIdx = 0;
+  $('#bannerDots').innerHTML = bannerSlides.map((_, i) =>
+    `<button class="banner-dot${i === 0 ? ' active' : ''}" data-i="${i}" type="button" aria-label="第 ${i + 1} 条主张"></button>`).join('');
+  function showBanner(i) {
+    bannerIdx = (i + bannerSlides.length) % bannerSlides.length;
+    const s = bannerSlides[bannerIdx];
+    $('#heroTagline').innerHTML = esc(s.text).replace(esc(s.em), `<em>${esc(s.em)}</em>`);
+    $$('.banner-dot').forEach(d => d.classList.toggle('active', +d.dataset.i === bannerIdx));
+    $('#bannerCount').textContent = String(bannerIdx + 1).padStart(2, '0') + ' / ' + String(bannerSlides.length).padStart(2, '0');
+  }
+  $$('.banner-dot').forEach(d => d.addEventListener('click', () => showBanner(+d.dataset.i)));
+  showBanner(0);
+  if (!reduced) setInterval(() => showBanner(bannerIdx + 1), 6500);
+
+  /* ───────────────────────── 能力卡片网格 · 筛选 Tab ───────────────────────── */
+  $('#capTabs').innerHTML = D.capabilityTabs.map((t, i) =>
+    `<button class="cap-tab${i === 0 ? ' on' : ''}" data-c="${esc(t)}" type="button" role="tab" aria-selected="${i === 0}">${esc(t)}</button>`).join('');
+  $('#capTotal').textContent = D.capabilityCards.length + ' 个能力';
+  $('#capGrid').innerHTML = D.capabilityCards.map(c => `
+    <article class="cap-card${''}" data-cat="${esc(c.cat)}" data-tint="${esc(c.tint)}" data-reveal>
+      <div class="cc-cover">
+        ${c.tag ? `<span class="cc-tag">${esc(c.tag)}</span>` : ''}
+        <span class="cc-team"><b>A</b>${esc(c.team)}</span>
+        <span class="cc-glyph">${esc(c.no.split('—')[1])}</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-no">${esc(c.no)} / ${esc(c.cat)}</div>
+        <div class="cc-name">${esc(c.name)}</div>
+        <div class="cc-desc">${esc(c.desc)}</div>
+        <div class="cc-foot"><span class="cc-score">${esc(c.score)}</span><span class="cc-star">★ 4.${(c.no.charCodeAt(3) % 5 + 5)}</span></div>
+      </div>
+    </article>`).join('');
+  $$('#capTabs .cap-tab').forEach(b => b.addEventListener('click', () => {
+    $$('#capTabs .cap-tab').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); });
+    b.classList.add('on'); b.setAttribute('aria-selected', 'true');
+    const c = b.dataset.c;
+    $$('.cap-card').forEach(card => card.classList.toggle('hide', c !== '全部' && card.dataset.cat !== c));
+    $('#capTotal').textContent = (c === '全部' ? D.capabilityCards.length : $$('.cap-card:not(.hide)').length) + ' 个能力';
+  }));
+  $$('#capGrid [data-reveal]').forEach(el => revealIO.observe(el));
 
   /* ───────────────────────── 01 定位 ───────────────────────── */
   $('#secNo-pos').textContent = D.positioning.eyebrow;
@@ -400,14 +481,13 @@
   }));
   $('#abilities').innerHTML = D.coreAbilities.map(a => `<div class="ab"><div class="ab-t">${esc(a.title)}</div><div class="ab-d">${esc(a.desc)}</div></div>`).join('');
 
-  /* ───────────────────────── 08 NOW 终端 ───────────────────────── */
+  /* ───────────────────────── 09 NOW / 更新日志 ───────────────────────── */
   $('#nowTitle').textContent = D.now.title;
   $('#nowGrid').innerHTML = D.now.items.map(n =>
-    `<div class="now-item" data-reveal><div class="now-label">${esc(n.label)} / NOW</div><div class="now-text">${esc(n.text)}</div></div>`).join('');
+    `<div class="now-item" data-reveal><div class="ni-label">${esc(n.label)} / NOW</div><div class="ni-text">${esc(n.text)}</div></div>`).join('');
   $$('#nowGrid [data-reveal]').forEach(el => revealIO.observe(el));
-  $('#changelog').innerHTML = D.now.changelog.map(c =>
-    `<div class="tm-line"><span class="tm-date">${esc(c.date)}</span><span>${esc(c.text)}</span></div>`).join('') +
-    `<div class="tm-line"><span class="tm-date">$</span><span class="tm-caret"></span></div>`;
+  $('#chgList').innerHTML = D.now.changelog.map(c =>
+    `<div class="chg-item"><span class="chg-date">${esc(c.date)}</span><span class="chg-ver">${esc(c.ver || '')}</span><span class="chg-text">${esc(c.text)}</span></div>`).join('');
 
   /* ───────────────────────── 09 联系 ───────────────────────── */
   $('#contactHeadline').textContent = D.contact.headline;
