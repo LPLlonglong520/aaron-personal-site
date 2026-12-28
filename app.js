@@ -123,10 +123,9 @@
 
   /* ───────────────────────── 首屏 ───────────────────────── */
   $('#heroKicker').textContent = 'PERSONAL DOSSIER / ' + D.meta.enName.toUpperCase();
-  if ($('#heroMeta')) $('#heroMeta').innerHTML = 'NO. AH—2026<br>UPDATED ' + esc(D.meta.updated) + ' · ' + esc(D.meta.version);
   if ($('#railVer')) $('#railVer').textContent = D.meta.version + ' / ' + D.meta.updated.slice(0, 4);
   $('#heroName').textContent = D.meta.name;
-  $('#heroEn').textContent = D.meta.enName;
+  if ($('#heroEn')) $('#heroEn').textContent = D.meta.enName;
   $('#heroRole').textContent = D.meta.role;
   $('#heroTagline').innerHTML = esc(D.meta.tagline).replace('全生命周期', '<em>全生命周期</em>');
   $('#heroSubline').textContent = D.meta.subline;
@@ -152,6 +151,15 @@
     `<a class="tb-tab${i === 0 ? ' active' : ''}" href="${n.href}" data-target="${n.href.slice(1)}">${esc(n.label)}</a>`).join('');
   $('#mobileTabs').innerHTML = D.nav.map((n, i) =>
     `<a class="mt-tab${i === 0 ? ' active' : ''}" href="${n.href}" data-target="${n.href.slice(1)}">${esc(n.label)}</a>`).join('');
+  /* 点击 Tab 立即高亮并定位到对应模块；目录常驻（sticky） */
+  $$('.tb-tab, .mt-tab').forEach(a => a.addEventListener('click', e => {
+    const id = a.dataset.target, el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    $$('.tb-tab, .mt-tab').forEach(x => x.classList.toggle('active', x.dataset.target === id));
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    try { history.replaceState(null, '', '#' + id); } catch (err) {}
+  }));
 
   /* 站内检索：按章节名 + 该章节可见文本匹配 */
   const SEARCH_INDEX = sections.map(s => ({
@@ -220,7 +228,7 @@
   const bannerSlides = [
     { text: '一个人，跑完 AI 应用的全生命周期', em: '全生命周期' },
     { text: '从业务诊断到规模化复制，七步闭环', em: '七步闭环' },
-    { text: '7 大场景 · 30+ AI 技能 · 三大数字员工 IP', em: '30+ AI 技能' },
+    { text: '7 大场景 · 30+ AI 技能 · 五个 AI 项目', em: '30+ AI 技能' },
     { text: '一个人 + 一组 AI，服务近 1000 名一线员工', em: '近 1000 名' }
   ];
   let bannerIdx = 0;
@@ -245,7 +253,7 @@
     <article class="cap-card${''}" data-cat="${esc(c.cat)}" data-tint="${esc(c.tint)}" data-reveal>
       <div class="cc-cover">
         ${c.tag ? `<span class="cc-tag">${esc(c.tag)}</span>` : ''}
-        <span class="cc-team"><b>A</b>${esc(c.team)}</span>
+        <span class="cc-team"><i></i>${esc(c.team)}</span>
         <span class="cc-glyph">${esc(c.no.split('—')[1])}</span>
       </div>
       <div class="cc-body">
@@ -276,8 +284,6 @@
       <div class="sc-main"><span class="sc-rank">${esc(si.rank)}</span><span class="sc-total">/ ${esc(si.total)} 人</span></div>
       <div class="sc-scope">${esc(si.scope)}</div>
       <div class="sc-split"><strong>${esc(si.centerRank)}</strong><span>${esc(si.centerTotal)}</span></div></div>`;
-  $('#posBoundaries').innerHTML = D.positioning.boundaries.map(b =>
-    `<div class="boundary"><div class="boundary-from">${esc(b.from)}</div><div class="boundary-to">${esc(b.to)}</div></div>`).join('');
 
   /* ───────────────────────── 02 链路控制台 ───────────────────────── */
   $('#lcStations').innerHTML = D.lifecycle.map((s, i) =>
@@ -321,11 +327,11 @@
   function renderShow(i) {
     showIdx = (i + D.projects.length) % D.projects.length;
     const stageW = $('#showStage').clientWidth || 900;
-    const gap = Math.min(235, stageW * .42);
+    const gap = Math.min(205, stageW * .30);
     const compact = stageW < 560;
     $$('.show-card').forEach((c, j) => {
       const off = j - showIdx;
-      const parked = compact && Math.abs(off) > 1;
+      const parked = Math.abs(off) > (compact ? 1 : 2);
       c.style.transform = `translateX(${off * gap}px) translateZ(${-Math.abs(off) * (compact ? 110 : 170)}px) rotateY(${off * -26}deg) scale(${1 - Math.abs(off) * .09})`;
       c.style.opacity = parked ? 0 : (off === 0 ? 1 : (Math.abs(off) > 1 ? .28 : .5));
       c.style.visibility = parked ? 'hidden' : 'visible';
@@ -335,13 +341,17 @@
     });
     $$('.show-dot').forEach(d => d.classList.toggle('active', +d.dataset.i === showIdx));
     const p = D.projects[showIdx];
-    $('#showDetail').innerHTML = `<div class="sd-grid"><div>
-        <div class="sd-block"><h4>ROLE / 我的职责</h4><p>${esc(p.duty)}</p></div>
-        <div class="sd-block"><h4>CAPABILITY / 员工能力</h4><p>${esc(p.capability)}</p></div>
-        <div class="sd-tech mono">TECH · ${esc(p.tech)}</div></div>
-      <div><div class="sd-metrics">${p.metrics.map(m => `<div class="pm"><div class="pm-v">${esc(m.value)}</div><div class="pm-l">${esc(m.label)}</div></div>`).join('')}</div>
-        <div class="sd-block"><h4>WHY IT MATTERS</h4><p>${esc(p.summary)}</p></div>
-        <div class="sd-highlight">${esc(p.highlight)}</div></div></div>`;
+    $('#showDetail').innerHTML = `
+      <div class="sd-head"><span class="sd-no mono">${esc(p.no)}</span><h3>${esc(p.name)}</h3>
+        <span class="sd-en mono">${esc(p.en)}</span><span class="sd-period mono">${esc(p.period)} · ${esc(p.role)}</span></div>
+      <div class="sd-four">
+        <div class="sd-block"><h4>01 / 平台是干什么的</h4><p>${esc(p.platform)}</p></div>
+        <div class="sd-block"><h4>02 / 核心功能</h4><p>${esc(p.features)}</p></div>
+        <div class="sd-block"><h4>03 / 我的职责</h4><p>${esc(p.duty)}</p></div>
+        <div class="sd-block sd-block-hi"><h4>04 / 运营效果</h4><p>${esc(p.results)}</p></div>
+      </div>
+      <div class="sd-metrics">${p.metrics.map(m => `<div class="pm"><div class="pm-v">${esc(m.value)}</div><div class="pm-l">${esc(m.label)}</div></div>`).join('')}</div>
+      <div class="sd-tech mono">TECH · ${esc(p.tech)}</div>`;
   }
   $$('.show-card').forEach(c => c.addEventListener('click', () => renderShow(+c.dataset.i)));
   $$('.show-dot').forEach(d => d.addEventListener('click', () => renderShow(+d.dataset.i)));
@@ -354,39 +364,29 @@
   renderShow(0);
   addEventListener('resize', () => renderShow(showIdx));
 
-  /* ───────────────────────── 04 效率刻度尺 ───────────────────────── */
-  $('#impactList').innerHTML = D.impact.map(a => {
-    const w = Math.max(9, a.after / a.before * 100).toFixed(1);
-    return `<div class="impact-item" data-reveal><div class="imp-no">${esc(a.no)}</div><div>
-      <div class="imp-label">${esc(a.label)}</div><div class="imp-title">${esc(a.title)}</div>
-      <div class="imp-scale"><div class="imp-ticks"></div>
-        <div class="imp-row before"><div class="imp-row-label">${esc(a.beforeLabel)}</div>
-          <div class="imp-bar-track"><div class="imp-bar" data-w="100"></div><span class="imp-cursor" style="left:100%"></span><span class="imp-bar-val" style="right:8px">${a.before} ${esc(a.unit)}</span></div></div>
-        <div class="imp-row after"><div class="imp-row-label">${esc(a.afterLabel)}</div>
-          <div class="imp-bar-track"><div class="imp-bar" data-w="${w}"></div><span class="imp-cursor" style="left:${w}%"></span><span class="imp-bar-val" style="left: calc(${w}% + 8px)">${a.after} ${esc(a.unit)}</span></div></div>
-      </div>
-      <div class="imp-foot"><span class="imp-ratio">${esc(a.ratio)}</span><span class="imp-detail">${esc(a.detail)}</span></div>
-    </div></div>`;
-  }).join('');
-  const barIO = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    barIO.unobserve(e.target);
-    $$('.imp-row', e.target).forEach((r, i) => {
-      r.classList.add('in');
-      const b = $('.imp-bar', r);
-      setTimeout(() => { b.style.width = b.dataset.w + '%'; }, reduced ? 0 : i * 180);
-    });
-  }), { threshold: .35 });
-  $$('.impact-item').forEach(el => { barIO.observe(el); revealIO.observe(el); });
+  /* ───────────────────────── 三个效能总结（定位模块底部） ───────────────────────── */
+  $('#effSummary').innerHTML = `<div class="eff-head"><span class="eff-title">三个效能总结</span><span class="eff-en mono">MEASURABLE DELTA</span></div>
+    <div class="eff-grid">${D.impact.map(a => `
+      <div class="eff-card"><div class="eff-ratio">${esc(a.ratio)}</div>
+        <div class="eff-label">${esc(a.label)}</div>
+        <div class="eff-text">${esc(a.text)}</div>
+        <div class="eff-delta mono"><span>${esc(a.from)}</span><i>→</i><b>${esc(a.to)}</b></div></div>`).join('')}</div>`;
 
   /* ───────────────────────── 05 时间轴 ───────────────────────── */
-  $('#tlList').innerHTML = D.timeline.map(t => `
-    <div class="tl-item">
-      <div class="tl-year">${esc(t.year)}<span>→ ${esc(t.end)}</span></div>
-      <div class="tl-org">${esc(t.org)}</div><div class="tl-role">${esc(t.role)}</div>
-      <p class="tl-desc">${esc(t.desc)}</p>
-      <div class="tl-tags">${t.tags.map(x => `<span class="tl-tag">${esc(x)}</span>`).join('')}</div>
-    </div>`).join('');
+  $('#tlList').innerHTML = D.timeline.map((t, i) => `
+    <article class="tl-item tl-${esc(t.type)}">
+      <div class="tl-side">
+        <div class="tl-idx mono">${String(i + 1).padStart(2, '0')}</div>
+        <div class="tl-year">${esc(t.year)}</div>
+        <div class="tl-end mono">→ ${esc(t.end)}</div>
+        <span class="tl-type mono">${t.type === 'work' ? 'WORK' : 'EDU'}</span>
+      </div>
+      <div class="tl-body">
+        <div class="tl-title"><h3>${esc(t.org)}</h3><span class="tl-role">${esc(t.role)}</span></div>
+        <p class="tl-desc">${esc(t.desc)}</p>
+        <div class="tl-tags">${t.tags.map(x => `<span class="tl-tag">${esc(x)}</span>`).join('')}</div>
+      </div>
+    </article>`).join('');
   const tlIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting)), { threshold: .5 });
   $$('.tl-item').forEach(el => tlIO.observe(el));
 
@@ -484,10 +484,8 @@
   /* ───────────────────────── 09 NOW / 更新日志 ───────────────────────── */
   $('#nowTitle').textContent = D.now.title;
   $('#nowGrid').innerHTML = D.now.items.map(n =>
-    `<div class="now-item" data-reveal><div class="ni-label">${esc(n.label)} / NOW</div><div class="ni-text">${esc(n.text)}</div></div>`).join('');
+    `<div class="now-item" data-reveal><div class="ni-label">在想 · ${esc(n.label)}</div><div class="ni-text">${esc(n.text)}</div></div>`).join('');
   $$('#nowGrid [data-reveal]').forEach(el => revealIO.observe(el));
-  $('#chgList').innerHTML = D.now.changelog.map(c =>
-    `<div class="chg-item"><span class="chg-date">${esc(c.date)}</span><span class="chg-ver">${esc(c.ver || '')}</span><span class="chg-text">${esc(c.text)}</span></div>`).join('');
 
   /* ───────────────────────── 09 联系 ───────────────────────── */
   $('#contactHeadline').textContent = D.contact.headline;

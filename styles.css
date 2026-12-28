@@ -835,3 +835,204 @@ main { margin-left: 0; }
 [data-theme="dark"] .hall-card { background: linear-gradient(165deg, #16204a, #0e1630); }
 [data-theme="dark"] .hall-card h3, [data-theme="dark"] .hc-kicker, [data-theme="dark"] .hc-org,
 [data-theme="dark"] .hc-meta, [data-theme="dark"] .hc-close { color: var(--ink) !important; }
+
+/* ==========================================================================
+   v2.2 覆盖层 · 逐条落地 9 张截图批注
+   留白压缩 30% / 字号收敛 / 机器人头标 / 能力象限 / 效能三卡 / 五卡展台
+   ========================================================================== */
+
+/* ── 1. 全局留白：模块间距缩小约 30%，消掉「空白太多」 ── */
+.section { padding: clamp(38px, 4.5vw, 70px) clamp(24px, 5vw, 82px); }
+.hero { padding-top: clamp(24px, 3vw, 42px); padding-bottom: clamp(30px, 3.6vw, 54px); }
+.cap-section { padding-top: clamp(30px, 3.4vw, 50px); padding-bottom: clamp(32px, 3.6vw, 54px); }
+.sec-head { margin-bottom: clamp(18px, 2.3vw, 30px); }
+.lc-intro, .proj-intro, .impact-intro, .stack-intro, .now-head { margin-bottom: clamp(20px, 2.6vw, 34px); }
+.hero-stats { margin-top: clamp(18px, 2.2vw, 32px); }
+.scroll-hint { margin-top: 14px; }
+.pos-grid { gap: clamp(24px, 3.6vw, 56px); }
+.display, .display-sm { margin-bottom: 14px; }
+.honor-summary { margin-top: clamp(24px, 3vw, 40px); }
+.hall-stage { height: clamp(340px, 42vh, 460px); }
+.hall-timeline { margin-top: 20px; }
+.hall-hint { margin-top: 8px; }
+.show-dots { margin: 12px 0 24px; }
+.show-detail { padding-top: 24px; }
+.contact-section { padding-bottom: clamp(32px, 3.6vw, 54px); }
+
+/* ── 2. 首屏字号：姓名小 20%、主张变小、字体统一到 sans + mono ── */
+.hero-name { font-size: clamp(28px, 2.8vw, 40px); }
+.hero-tagline { font-family: var(--font-sans); font-size: clamp(20px, 2.3vw, 31px); font-weight: 800; line-height: 1.35; margin-bottom: 10px; max-width: 20em; }
+.hero-role { margin-bottom: 16px; }
+.hero-subline { margin-bottom: 20px; }
+.banner-badge { margin-bottom: 16px; }
+.banner-carousel { margin-top: 22px; }
+.quote { font-family: var(--font-sans); font-size: 14px; line-height: 1.85; margin: 22px 0 0; }
+.quote-src { font-family: var(--font-mono); font-size: 10px; margin-top: 10px; }
+.pos-paras p { font-size: 13px; line-height: 1.85; margin: 0 0 12px; max-width: 38em; }
+.hero-en { display: none; }
+.tb-mark { font-size: 22px; letter-spacing: -.05em; }
+.tb-brand-txt em { font-size: 11px; }
+
+/* ── 3. 机器人头标 + 呼吸感（首屏右上） ── */
+.bot-badge { position: absolute; top: -4px; right: 1%; z-index: 6; width: 100px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bot-pulse { position: absolute; top: 2px; left: 6px; width: 88px; height: 88px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(90,130,255,.38), rgba(123,92,255,.12) 48%, transparent 72%);
+  animation: botBreath 3.8s ease-in-out infinite; }
+.bot-face { position: relative; width: 78px; height: 64px; border-radius: 20px;
+  background: linear-gradient(150deg, rgba(255,255,255,.97), rgba(155,185,255,.78));
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow: 0 14px 34px rgba(58,91,255,.3), inset 0 2px 8px #fff;
+  display: flex; align-items: center; justify-content: center; gap: 13px;
+  animation: botFloat 4.4s ease-in-out infinite; }
+.bot-ant { position: absolute; top: -13px; left: 50%; width: 2px; height: 13px;
+  background: var(--accent); transform: translateX(-50%); }
+.bot-ant::after { content: ""; position: absolute; top: -5px; left: -3px; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.bot-eye { width: 9px; height: 13px; border-radius: 5px;
+  background: linear-gradient(180deg, #3a5bff, #7b5cff); box-shadow: 0 0 9px rgba(58,91,255,.6); }
+.bot-mouth { position: absolute; bottom: 11px; left: 50%; transform: translateX(-50%);
+  width: 18px; height: 7px; border-bottom: 2px solid var(--accent); border-radius: 0 0 10px 10px; }
+.bot-cap { font-size: 9px; letter-spacing: .18em; color: var(--accent); font-weight: 700; }
+@keyframes botBreath { 0%,100% { transform: scale(.86); opacity: .55; } 50% { transform: scale(1.18); opacity: 1; } }
+@keyframes botFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+
+/* ── 4. 能力卡右上角：纯能力分类，去掉组织名 ── */
+.cc-team i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 7px var(--accent); }
+.cc-team { font-weight: 700; letter-spacing: .02em; padding: 3px 9px 3px 7px;
+  border-radius: 12px; background: rgba(255,255,255,.86); }
+
+/* ── 5. 能力象限图：明确标题与轴 ── */
+.matrix { padding: 44px 24px 26px; margin-bottom: 16px; border-radius: 14px; }
+.quad-head { position: absolute; top: 12px; left: 18px; right: 18px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.qh-title { font-size: 13.5px; font-weight: 750; letter-spacing: -.02em; }
+.qh-en { font-size: 9px; letter-spacing: .14em; color: var(--muted); }
+.matrix-grid { border-radius: 8px; overflow: hidden; }
+.mq { min-height: 96px; padding: 18px 15px; }
+.mq-label { font-size: 8.5px; top: 10px; left: 13px; letter-spacing: .04em; }
+.mq b { font-size: 15px; }
+.mq-core b { font-size: 19px; }
+.matrix-axis-x { bottom: 7px; right: 12px; }
+.matrix-axis-y { top: 44px; left: 8px; }
+.super-medal { padding: 18px 22px; border-radius: 14px; }
+.sm-seal { width: 62px; height: 62px; }
+.sm-seal span { font-size: 25px; }
+.sc-rank { font-size: clamp(32px, 3.4vw, 46px); }
+
+/* ── 6. 三个效能总结：紧凑一行三卡，挂在定位模块底部 ── */
+.eff { margin-top: clamp(22px, 2.8vw, 36px); padding-top: clamp(18px, 2.2vw, 28px);
+  border-top: 1px solid var(--line-soft); }
+.eff-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+.eff-title { font-size: 14px; font-weight: 750; }
+.eff-en { font-size: 9.5px; letter-spacing: .14em; color: var(--muted); }
+.eff-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.eff-card { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px;
+  padding: 14px 16px; border-radius: 12px; background: var(--glass);
+  border: 1px solid var(--glass-brd); box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+.eff-ratio { grid-row: 1 / 4; font-family: var(--font-mono); font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 800; color: var(--accent); letter-spacing: -.055em; }
+.eff-label { font-size: 11px; font-weight: 700; }
+.eff-text { font-size: 11.5px; color: var(--ink-soft); margin-top: 1px; }
+.eff-delta { display: flex; align-items: center; gap: 7px; font-size: 10px; color: var(--muted); margin-top: 5px; }
+.eff-delta i { font-style: normal; color: var(--accent); }
+.eff-delta b { color: var(--accent); font-weight: 700; }
+
+/* ── 7. 五个项目卡：更窄的展台 + 四维度详情 ── */
+.show-stage { height: 300px; }
+.show-card { width: min(350px, 60%); margin-left: calc(min(350px, 60%) / -2); height: 276px; }
+.show-plate { padding: 22px 24px; }
+.sp-name { font-size: clamp(22px, 2.6vw, 32px); }
+.proj-intro p { font-size: 12.5px; color: var(--muted); margin: -4px 0 0; }
+.sd-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.sd-no { font-size: 11px; color: var(--accent); letter-spacing: .1em; }
+.sd-head h3 { font-size: 21px; font-weight: 750; margin: 0; letter-spacing: -.03em; }
+.sd-en { font-size: 9px; letter-spacing: .14em; color: var(--muted); }
+.sd-period { margin-left: auto; font-size: 10.5px; color: var(--ink-soft); }
+.sd-four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sd-block { padding: 15px 17px; border-radius: 12px; background: var(--glass);
+  border: 1px solid var(--glass-brd); box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+.sd-block h4 { margin-bottom: 7px; font-size: 10px; }
+.sd-block p { margin: 0; font-size: 12.5px; line-height: 1.8; }
+.sd-block-hi { border-color: rgba(58,91,255,.34);
+  background: linear-gradient(140deg, rgba(58,91,255,.08), var(--glass)); }
+.sd-metrics { margin: 16px 0 0; border: 1px solid var(--glass-brd); border-radius: 12px;
+  background: var(--glass); overflow: hidden; }
+.pm { padding: 13px 10px; }
+.sd-tech { margin-top: 11px; font-size: 10.5px; }
+
+/* ── 8. 时间轴重设计：不再像「缺页」，改紧凑双列卡 ── */
+.tl-wrap { padding-left: 0; }
+.tl-track { display: none; }
+.tl-list { display: flex; flex-direction: column; gap: 12px; }
+.tl-item { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 18px;
+  padding: 18px 20px; border-radius: 14px; border: 1px solid var(--glass-brd);
+  background: var(--glass); box-shadow: var(--shadow); backdrop-filter: blur(12px);
+  opacity: 1; border-bottom: 1px solid var(--glass-brd); }
+.tl-item::before { display: none; }
+.tl-item::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2)); opacity: .75; }
+.tl-side { display: flex; flex-direction: column; gap: 2px; padding-right: 16px;
+  border-right: 1px solid var(--line-soft); }
+.tl-idx { font-size: 9.5px; color: var(--muted); letter-spacing: .1em; }
+.tl-year { font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: var(--accent); letter-spacing: -.03em; }
+.tl-year span { display: none; }
+.tl-end { font-size: 10px; color: var(--muted); }
+.tl-type { display: inline-block; width: max-content; margin-top: 8px; padding: 2px 9px;
+  font-size: 9px; letter-spacing: .1em; color: var(--accent);
+  border: 1px solid var(--line); border-radius: 11px; background: var(--accent-soft); }
+.tl-edu .tl-type { color: #7b5cff; }
+.tl-body { min-width: 0; }
+.tl-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tl-title h3 { font-size: 17px; font-weight: 750; letter-spacing: -.02em; margin: 0; }
+.tl-role { font-size: 11.5px; color: var(--muted); margin-top: 0; }
+.tl-desc { font-size: 12.5px; line-height: 1.8; margin: 8px 0 0; max-width: none; }
+.tl-tags { margin-top: 10px; gap: 6px; }
+.tl-tag { font-size: 9.5px; padding: 2px 9px; border-radius: 11px;
+  background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+
+/* ── 9. NOW 两卡 + 其它模块留白 ── */
+.now-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.now-item { padding: 18px 20px 20px; }
+.now-item .ni-text { margin-top: 9px; }
+.cap-head { margin-bottom: 18px; }
+.cap-grid { gap: 12px; }
+.cc-cover { height: 116px; }
+.cc-body { padding: 12px 14px 14px; }
+.abilities { margin-top: 20px; padding: 18px 20px; }
+.stack-filter { margin-bottom: 12px; }
+.radar-layout { gap: clamp(20px, 3vw, 40px); }
+
+/* ── 10. 响应式 ── */
+@media (max-width: 900px) {
+  .eff-grid { grid-template-columns: 1fr; }
+  .sd-four { grid-template-columns: 1fr; }
+  .now-grid { grid-template-columns: 1fr; }
+  .tl-item { grid-template-columns: 104px minmax(0, 1fr); }
+  .bot-badge { width: 84px; }
+}
+@media (max-width: 560px) {
+  .bot-badge { width: 74px; top: -8px; right: 0; }
+  .bot-face { width: 62px; height: 52px; gap: 10px; border-radius: 16px; }
+  .bot-pulse { width: 70px; height: 70px; left: 2px; }
+  .bot-cap { font-size: 8px; }
+  .hero-tagline { font-size: 22px; }
+  .hero-name { font-size: 28px; }
+  .tl-item { grid-template-columns: 1fr; gap: 10px; }
+  .tl-side { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 9px;
+    border-right: 0; border-bottom: 1px solid var(--line-soft); padding: 0 0 9px; }
+  .tl-idx, .tl-type { display: none; }
+  .sd-period { margin-left: 0; }
+  .show-stage { height: 270px; }
+  .show-card { width: min(280px, 78%); margin-left: calc(min(280px, 78%) / -2); height: 250px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-pulse, .bot-face { animation: none !important; }
+}
+
+/* ── 11. 修复顶部目录常驻：overflow-x:hidden 会让 position:sticky 失效 ── */
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+.topbar { position: sticky; top: 0; z-index: 80; }
+.mobile-tabs { position: sticky; top: 56px; z-index: 79; }

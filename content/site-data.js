@@ -8,15 +8,15 @@
 window.SITE_DATA = {
   meta: {
     name: '刘佩龙',
-    enName: 'Aaron Liu',
+    enName: 'Aaron',
     role: 'AI 应用产品经理 / FDE 型全周期负责人',
     tagline: '一个人，跑完 AI 应用的全生命周期',
     subline: '从业务诊断到规模化复制，跨过「纯技术」与「深业务」的边界',
     email: 'peilong.liu@foxmail.com',
     phone: '13336011475',
     city: '杭州',
-    updated: '2026-12-26',
-    version: 'v2.1'
+    updated: '2026-12-28',
+    version: 'v2.2'
   },
 
   /* 首屏关键数字：label / value / unit / note */
@@ -24,8 +24,8 @@ window.SITE_DATA = {
     { value: 7, suffix: '年', label: '数字化产品经验', note: '2019 — 至今' },
     { value: 3, suffix: '年+', label: '企业级 AI 应用落地', note: '从功能交付到体系化建设' },
     { value: 3, suffix: '个', label: '公司级数字员工 IP', note: '销售 / 渠道 / 售前' },
-    { value: 100, suffix: '%', label: '营销一线用户覆盖', note: '营销 AI 小秘 2026' },
-    { value: 15, suffix: '场', label: 'AI 应用赋能培训', note: '覆盖 32 个区域' }
+    { value: 100, suffix: '%', label: '一线用户覆盖', note: '数字员工' },
+    { value: 20, suffix: '场', label: 'AI 应用赋能培训', note: '覆盖 32 个区域' }
   ],
 
   /* 一句锚点 + 定位说明 */
@@ -33,15 +33,10 @@ window.SITE_DATA = {
     eyebrow: '01 / 定位',
     headline: '不是「会用某个工具」，\n是能独立跑完一条完整链路。',
     quote: '我的核心能力不在于「会用某个工具」，而在于我能够独立跑完一条完整链路：需求盘点、产品设计、研发、测试、运营、培训、数据分析。我不仅跨越了研发、测试、运营的岗位边界，更重要的是跨越了「纯技术」与「深业务」的边界。',
-    quoteSource: '— 2026 年 AI 超级个体申请材料',
+    quoteSource: '— 2026 年 AI 超级个体委员会评语',
     paragraphs: [
       '7 年数字化产品经验，3 年 + 深耕企业级 AI 应用落地，实现从功能交付到体系化建设的进阶。贯通业务全周期，独立主导业务诊断、场景挖掘、需求梳理、路线规划、跨团队推进、落地验证及规模化复制。',
       '把复杂的业务 Know-how 沉淀为 AI 能力：例如把招投标里「全日制定义、证书有效期、5 年含边界」这类专业规则，转成可执行的 JSON Schema 与条件表达式树。'
-    ],
-    boundaries: [
-      { from: '岗位边界', to: '产品 × 研发 × 测试 × 运营 × 培训，一人闭环' },
-      { from: '技术 / 业务边界', to: 'LLM、RAG、Workflow 与一线打单、经营决策对齐' },
-      { from: '个人 / 组织边界', to: '成果打包成标准 Skill 技能包，被同事复制复用' }
     ],
     superIndividual: {
       rank: '173',
@@ -60,75 +55,100 @@ window.SITE_DATA = {
     { no: '04', name: 'AI 研发', en: 'BUILD', desc: '以 AI Coding 为主力搭建 Skill、工作流与前端页面，无需等待 IT 排期。', evidence: 'WorkBuddy / Foundry / DEAP / Hermes；行销数字员工全过程无研发及 IT 参与。' },
     { no: '05', name: '测评验收', en: 'VERIFY', desc: '先跑通一条真实用例，再用测试用例集覆盖边界场景，逐条回归。', evidence: '「5 年含」、非全日制排除、证书过期、专业名称变体；生成结果由模板渲染，结论与清单永远对得上。' },
     { no: '06', name: '上线运营', en: 'OPERATE', desc: '看 PV / UV、覆盖率、失败率与「检索 → 下载」转化，用数据反哺规则与知识库。', evidence: '营销 AI 小秘 2026 年 PV 7W+、UV 1100、覆盖率 100%；25 项技能中 16 项 PV 超 1000。' },
-    { no: '07', name: '规模化复制', en: 'SCALE', desc: '培训、答疑资产、Skill 资产化，把「个人能力」变成「组织资产」。', evidence: '15 场赋能、8 个区域三军面对面；研发范式被同事复制到渠道伙伴「安小渠」。' }
+    { no: '07', name: '规模化复制', en: 'SCALE', desc: '培训、答疑资产、Skill 资产化，把「个人能力」变成「组织资产」。', evidence: '20 场赋能、8 个区域三军面对面；研发范式被同事复制到渠道伙伴「安小渠」。' }
   ],
 
-  /* 三大数字员工 IP */
+  /* 五个代表项目 · 固定顺序：AI 市场分析 → 营销 AI 小秘 → AI 招投标 → 行销数字员工 → 安小渠
+     每个项目四段口径：platform（平台是干什么的）/ features（核心功能）/ duty（我的职责）/ results（运营效果）
+     ⚠ 待龙霸霸单独整理五项目资料后，逐条替换这里的文案与指标。 */
   projects: [
     {
-      id: 'xiaomi', no: 'P—01', name: '营销 AI 小秘', en: 'MARKETING AI COMPANION',
+      id: 'market', no: 'P—01', name: 'AI 市场分析', en: 'AI MARKET INTELLIGENCE',
+      period: '2026 · 自研', role: '独立研发 · Hermes / Foundry Skill',
+      tech: 'Hermes / Foundry / 分析方法框架 SOP / HTML 报告',
+      summary: '把「提需求给 IT 排期做固定报表」，变成按统一分析框架批量生成的可迭代报告。',
+      platform: '面向 32 个区域主任与行销 LD 的区域市场空间研判工具：每年年初、年中都要做同一件事——研判本区域哪些行业在涨、哪些客户有钱、资源该往哪投。',
+      features: '先把研判维度、指标口径与结论框架固化成分析方法框架（SOP），再把 32 个区域的数据批量喂入，按同一套标准各出一份报告；含安全市场空间分析与当日公开标讯查询，报告内可直接下载；交付前抽检与口径复核，回补研判提示词。',
+      duty: '需求盘点、分析框架设计、Skill 创建、批量报告生成、抽检复核与迭代，全流程一人完成，不占 IT 排期。',
+      results: '10 天出 1 版固定报表 → 3 天出 32 份可迭代报告，周期压降 70%（约 3.3 倍）；交付物从一张报表变成 32 份报告，覆盖 32 个区域。',
+      metrics: [
+        { value: '32', label: '区域报告' },
+        { value: '3 天', label: '交付周期' },
+        { value: '-70%', label: '分析周期' },
+        { value: '1 人', label: '全周期自研' }
+      ]
+    },
+    {
+      id: 'xiaomi', no: 'P—02', name: '营销 AI 小秘', en: 'MARKETING AI COMPANION',
       period: '2025.09 — 至今', role: '产品负责人 · Hermes Agent',
       tech: 'Hermes Agent / Skill 技能包 / 多场景编排',
       summary: '面向营销一线的 AI 应用入口，覆盖从增量机会到日常工作的完整业务流。',
+      platform: '服务营销一线（销售 / 行销 / 渠道）的 AI 应用入口，把散在多个平台、群聊与台账里的查询动作收拢到一个对话窗口。',
+      features: '7 个 AI + 营销应用场景（增量机会 → 客户运营 → 商机跟进 → 招投标 → 合同过程 → 业绩经营 → 日常工作），总计 30+ AI 技能并持续迭代；对话式查询、命中依据可回溯、材料打包下载，按技能埋点看 PV / UV 与「检索 → 下载」转化。',
       duty: '作为产品负责人同时也是 Skill 贡献者；跨部门拉通，带 5 人项目成员；负责每个技能的评审（业务方案 → Skill → 测评 → 验收 → 迭代）。',
-      capability: '7 个 AI + 营销应用场景（增量机会 → 客户运营 → 商机跟进 → 招投标 → 合同过程 → 业绩经营 → 日常工作），总计 30+ AI 技能并持续迭代。',
+      results: '2026 年交互量 PV 7W+、服务用户 UV 1100、用户覆盖率 100%；25 项技能中 16 项 PV 超 1000，单技能最高 1.5W+。',
       metrics: [
         { value: '7W+', label: '2026 年交互量 PV' },
         { value: '1100', label: '服务用户 UV' },
         { value: '100%', label: '用户覆盖率' },
         { value: '1.5W+', label: '单技能最高 PV' }
-      ],
-      highlight: '主导全周期研发的「找案例」「找人员」两个 Skill：累计 PV 9209、UV 1053，一线覆盖率分别 70.1% 与 61.5%，在营销中心 Skill 中排名 No.1 与 No.5；原先跨平台检索 2–3 小时，缩短至 1 分钟。'
+      ]
     },
     {
-      id: 'anxiaoqu', no: 'P—02', name: '安小渠', en: 'CHANNEL DIGITAL EMPLOYEE',
-      period: '2026.07 — 2026.09', role: '独立研发 · LLM + RAG + Workflow',
-      tech: 'LLM / RAG / Workflow / 渠道知识库',
-      summary: '面向渠道伙伴的数字员工，两个月完成从立项到上线。',
-      duty: '独立负责需求收集、方案设计、AI 技术选型、研发、发布与运营全周期。',
-      capability: '渠道政策问答、产品问答、文档下载、机会点查询、渠道产品选型、查标讯等。',
+      id: 'tender', no: 'P—03', name: 'AI 招投标', en: 'AI TENDER ASSIST',
+      period: '2025 — 2026', role: '牵头人 · 主导 2 个 Skill 全周期研发',
+      tech: 'Hermes Agent / JSON Schema / 条件表达式树 / 测试用例集',
+      summary: '把投标前最耗时、最易出错的「找案例、找人员、核条件、备材料」变成可回溯的对话式查询。',
+      platform: '面向投标前准备的 AI 辅助能力集：解决人员条件靠人工比对、案例散在多个库、口径靠人记易出错、材料申请必须守在电脑前这四类一线痛点。',
+      features: '口语需求解析为 JSON Schema 与条件表达式树；规则引擎硬匹配学历 / 工龄 / 证书，模型只在候选集内做语义校验；命中依据可逐字段回溯、材料可得性逐项标注；二次指令打包下载带时效链接；测试用例集覆盖「5 年含」、非全日制排除、证书过期、专业名称变体。',
+      duty: '牵头人并主导「找项目人员」「找项目案例」两个高价值 Skill 的全周期研发：业务方案 → Skill → 测评 → 验收 → 上线运营迭代。',
+      results: '累计 PV 9209、累计 UV 1053；找案例在营销一线覆盖率 70.1%（营销中心 Skill No.1）、找人员 61.5%（No.5）；原本跨平台检索 2–3 小时，缩短至 1 分钟命中（约 120×）。',
       metrics: [
-        { value: '10607', label: '总 PV' },
-        { value: '532', label: '总 UV' },
-        { value: '-50%', label: '渠道重复答疑量' },
-        { value: '2 个月', label: '立项到上线' }
-      ],
-      highlight: '由产品岗位独立完成，是「一个人跑完全周期」最紧凑的样本；也验证了研发范式可被复制推广。'
+        { value: '9209', label: '累计 PV' },
+        { value: '1053', label: '累计 UV' },
+        { value: '70.1%', label: '找案例一线覆盖' },
+        { value: '120×', label: '检索提速' }
+      ]
     },
     {
-      id: 'xingxiao', no: 'P—03', name: '行销数字员工', en: 'PRE-SALES DIGITAL EMPLOYEE',
+      id: 'xingxiao', no: 'P—04', name: '行销数字员工', en: 'PRE-SALES DIGITAL EMPLOYEE',
       period: '2026.01 — 2026.12', role: '项目经理 / 产品经理 · 多技术架构',
       tech: 'DEAP 智能体平台 / 千问系列 / RAG 分库 / 6 条独立 Workflow',
       summary: '全周期自研：一个人跑完从产品到运营的整条链路。',
-      duty: '主负责整体项目推进与资源拉通，为结果负责；部分场景技能承担产品职责。',
-      capability: '售前知识问答与下载、售前交流、编写方案、招投标 AI 辅助、日常工作五大场景 20+ 技能；形成六大数字专家（产品 / 安服 / 行业 / 标准 / 机会点 / 接口人）。',
+      platform: '面向售前一线的知识入口：一线做市场拓展、客户拜访、招投标时最常干的是「查资料」，而资料散在几百份文档和几十个群里，一个问答往往要一两个小时。',
+      features: '售前知识问答与下载、售前交流、编写方案、招投标 AI 辅助、日常工作五大场景 20+ 技能；按产品 / 安服 / 行业 / 标准 / 机会点分库做 RAG，6 条独立工作流对应六大数字专家，检索不到就明确转人工，不让模型自由发挥。',
+      duty: '主负责整体项目推进与资源拉通，为结果负责；业务梳理、产品设计、技术选型、捏工作流、自测、上线、推广与迭代均由一人完成，全过程无研发、IT、测试投入。',
+      results: 'PV 5.8W、UV 1100+、售前使用覆盖率 97%；按过去做法 1.0 版至少需 1 产品 + 1 前端 + 1 后端 + 1 测试（约 12 人周），本次 1 人 2 周（约 2 人周），人力投入压至六分之一。',
       metrics: [
         { value: '5.8W', label: 'PV' },
         { value: '1100+', label: 'UV' },
         { value: '97%', label: '售前使用覆盖率' },
         { value: '0', label: '后端研发 / IT / 测试投入' }
-      ],
-      highlight: '全过程无研发、IT、测试资源。按过去做法 1.0 版至少需 1 产品 + 1 前端 + 1 后端 + 1 测试（约 12 人周）；本次 1 人 2 周（约 2 人周）完成，人力投入压至六分之一。'
+      ]
+    },
+    {
+      id: 'anxiaoqu', no: 'P—05', name: '安小渠', en: 'CHANNEL DIGITAL EMPLOYEE',
+      period: '2026.07 — 2026.09', role: '独立研发 · LLM + RAG + Workflow',
+      tech: 'LLM / RAG / Workflow / 渠道知识库',
+      summary: '面向渠道伙伴的数字员工，两个月完成从立项到上线。',
+      platform: '面向渠道伙伴与渠道运营部的自助问答入口，把渠道侧重复咨询、政策口径与资料查找从「找行销问」变成「自己查」。',
+      features: '渠道政策问答、产品问答、文档下载、机会点查询、渠道产品选型、查标讯等；用渠道知识库做 RAG 检索增强，按场景编排 Workflow，减轻行销对渠道的部分支撑工作。',
+      duty: '独立负责需求收集、方案设计、AI 技术选型、研发、发布与运营全周期，两个月完成从立项到上线。',
+      results: '总 PV 10607、总 UV 532，渠道重复答疑量下降 50%；也是「一个人跑完全周期」最紧凑的样本，验证了研发范式的可复制性。',
+      metrics: [
+        { value: '10607', label: '总 PV' },
+        { value: '532', label: '总 UV' },
+        { value: '-50%', label: '渠道重复答疑量' },
+        { value: '2 个月', label: '立项到上线' }
+      ]
     }
   ],
 
-  /* 效率跃迁：before → after */
+  /* 三个效能总结（放在定位模块底部，紧凑展示） */
   impact: [
-    {
-      no: 'I—01', label: '研发效能', title: '1 人 + AI，替代五岗位接力',
-      before: 12, after: 2, unit: '人周', beforeLabel: '原 1.0 版投入', afterLabel: '本次 1.0 版投入',
-      ratio: '-83%', detail: '12 人周 → 2 人周，约 6 倍人力效率；直接服务并支撑近 1000 名一线员工。'
-    },
-    {
-      no: 'I—02', label: '业务效能', title: '从跨平台检索到 1 分钟命中',
-      before: 150, after: 1, unit: '分钟', beforeLabel: '2–3 小时', afterLabel: '1 分钟',
-      ratio: '120×', detail: '找案例 / 找人员由「钉钉群咨询 + OA 翻找」变为对话式查询，结论与材料清单永远对得上。'
-    },
-    {
-      no: 'I—03', label: '分析效能', title: '把分析方法本身做成框架',
-      before: 10, after: 3, unit: '天', beforeLabel: '10 天出 1 版固定报表', afterLabel: '3 天出 32 份报告',
-      ratio: '-70%', detail: '先固化研判维度、指标口径与结论框架，再让 AI 按区域批量生成；交付物从一张报表变成 32 份可迭代报告。'
-    }
+    { no: 'I—01', label: '研发效能', ratio: '-83%', from: '12 人周', to: '2 人周', text: '1 人 + AI，替代五岗位接力' },
+    { no: 'I—02', label: '业务效能', ratio: '120×', from: '2–3 小时', to: '1 分钟', text: '从跨平台检索到 1 分钟命中' },
+    { no: 'I—03', label: '分析效能', ratio: '-70%', from: '10 天 1 版', to: '3 天 32 份', text: '把分析方法本身做成框架' }
   ],
 
   /* 时间线：工作 + 教育 */
@@ -185,32 +205,26 @@ window.SITE_DATA = {
     { label: '联系', href: '#contact' }
   ],
 
-  /* 能力卡片网格 · 参考「AI 通用能力」区：分类 Tab 筛选 + 封面卡 */
+  /* 能力卡片网格 · 右上角标签 = 单独的能力分类（不带组织名） */
   capabilityTabs: ['全部', '全周期', '技术', '数据', '组织'],
   capabilityCards: [
-    { cat: '全周期', no: 'A—01', team: '营销中心 / 产品', name: 'AI 产品全链路落地', desc: '业务痛点诊断 → 场景挖掘与价值排序 → 智能体与 Skill 设计研发 → 效果测评 → 上线运营迭代。', score: '7 场景', tint: 'blue', tag: '核心' },
-    { cat: '技术', no: 'A—02', team: '营销中心 / 产品', name: '大模型技术功底', desc: 'LLM 原理、RAG 检索增强、MCP 协议、提示工程、模型选型评估与复杂 AI 工作流编排。', score: '8 项', tint: 'violet', tag: '热门' },
-    { cat: '全周期', no: 'A—03', team: '营销中心 / 产品', name: '业务 Know-how 结构化', desc: '把招投标等专业口径写成 JSON Schema 与条件表达式树，让规则可执行、结论可回溯。', score: '30+ Skill', tint: 'cyan', tag: '' },
-    { cat: '数据', no: 'A—04', team: '营销中心 / 产品', name: '数据与量化能力', desc: '帆软 BI、业务指标体系、可视化看板建模、用户行为分析、A/B 实验与效果归因。', score: '7 项', tint: 'indigo', tag: '' },
-    { cat: '技术', no: 'A—05', team: '营销中心 / 产品', name: 'AI 研发平台组合', desc: 'WorkBuddy / Hermes / DEAP / Foundry 等 7 个平台按任务选工具，交叉验证结果。', score: '11 项', tint: 'blue', tag: '' },
-    { cat: '组织', no: 'A—06', team: '营销中心 / 产品', name: '团队管理 & 规模化', desc: '直管 3 人产品小组、跨职能协同 10 人研发团队，完成规模化推广、赋能与落地。', score: '15 场', tint: 'violet', tag: '' },
-    { cat: '全周期', no: 'A—07', team: '营销中心 / 产品', name: 'FDE 式现场交付', desc: '从需求澄清、方案设计到现场交付与复盘，一个人把链路跑通，不等 IT 排期。', score: '0 后端', tint: 'cyan', tag: 'NEW' },
-    { cat: '组织', no: 'A—08', team: '营销中心 / 产品', name: '成果资产化与复用', desc: '把个人能力打包成标准 Skill 技能包与答疑资产，被同事复制到渠道伙伴「安小渠」。', score: '2 个 IP', tint: 'indigo', tag: '' }
+    { cat: '全周期', no: 'A—01', team: 'AI 全链路', name: 'AI 产品全链路落地', desc: '业务痛点诊断 → 场景挖掘与价值排序 → 智能体与 Skill 设计研发 → 效果测评 → 上线运营迭代。', score: '7 场景', tint: 'blue', tag: '核心' },
+    { cat: '技术', no: 'A—02', team: '模型与技术', name: '大模型技术功底', desc: 'LLM 原理、RAG 检索增强、MCP 协议、提示工程、模型选型评估与复杂 AI 工作流编排。', score: '8 项', tint: 'violet', tag: '热门' },
+    { cat: '全周期', no: 'A—03', team: '业务结构化', name: '业务 Know-how 结构化', desc: '把招投标等专业口径写成 JSON Schema 与条件表达式树，让规则可执行、结论可回溯。', score: '30+ Skill', tint: 'cyan', tag: '' },
+    { cat: '数据', no: 'A—04', team: '数据量化', name: '数据与量化能力', desc: '帆软 BI、业务指标体系、可视化看板建模、用户行为分析、A/B 实验与效果归因。', score: '7 项', tint: 'indigo', tag: '' },
+    { cat: '技术', no: 'A—05', team: '研发平台', name: 'AI 研发平台组合', desc: 'WorkBuddy / Hermes / DEAP / Foundry 等 7 个平台按任务选工具，交叉验证结果。', score: '11 项', tint: 'blue', tag: '' },
+    { cat: '组织', no: 'A—06', team: '组织规模化', name: '团队管理 & 规模化', desc: '直管 3 人产品小组、跨职能协同 10 人研发团队，完成规模化推广、赋能与落地。', score: '20 场', tint: 'violet', tag: '' },
+    { cat: '全周期', no: 'A—07', team: '现场交付', name: 'FDE 式现场交付', desc: '从需求澄清、方案设计到现场交付与复盘，一个人把链路跑通，不等 IT 排期。', score: '0 后端', tint: 'cyan', tag: 'NEW' },
+    { cat: '组织', no: 'A—08', team: '资产复用', name: '成果资产化与复用', desc: '把个人能力打包成标准 Skill 技能包与答疑资产，被同事复制到渠道伙伴「安小渠」。', score: '2 个 IP', tint: 'indigo', tag: '' }
   ],
 
-  /* 持续更新区：以后每次更新改这里 + 追加 changelog */
+  /* 持续更新：只保留「在想」里的一、二，两条并列展示 */
   now: {
     eyebrow: 'NOW / 持续更新',
     title: '还在往前跑的事',
     items: [
-      { label: '在做', text: '继续围绕营销业务全周期补齐场景闭环：AI 回款、AI 增量、AI 备标、AI 报价、客户场景闭环，把 7 大业务阶段串成一条不断点的链路。' },
-      { label: '在想', text: '一是建设围绕业务全周期的综合办公平台：统一能力入口、统一技术架构与统一基模，把入口收拢、把数据留在边界内，并补上上下文记忆与历史记录；二是成为成熟的 FDE 工程师，能在客户现场独当一面，从需求澄清到交付复盘一个人扛下来。' },
-      { label: '在用', text: '跨 7 个平台组合使用，按任务选工具、交叉验证结果；AI Coding 主力仍用于把需求直接变成可上线的页面与工作流。' }
-    ],
-    changelog: [
-      { date: '2026-12-26', ver: 'v2.1', text: '视觉语言重做：顶部导航与筛选 Tab、玻璃卡片、浅冷色空间背景；优化首屏与标题字号、荣誉殿堂配色、更新日志排版。' },
-      { date: '2026-12-26', ver: 'v2.0', text: '模块级沉浸设计上线，部署 GitHub Pages，形成可分享链接。' },
-      { date: '2026-12-26', ver: 'v1.0', text: '站点上线。内容源：个人简历、2024–2026 三年荣誉材料、AI 超级个体申请材料、营销 AI 小秘年度汇报。' }
+      { label: '一', text: '建设围绕业务全周期的综合办公平台：统一能力入口、统一技术架构与统一基模，把入口收拢、把数据留在边界内，并补上上下文记忆与历史记录。' },
+      { label: '二', text: '成为成熟的 FDE 工程师，能在客户现场独当一面，从需求澄清到交付复盘一个人扛下来。' }
     ]
   },
 

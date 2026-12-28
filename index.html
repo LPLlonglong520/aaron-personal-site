@@ -19,7 +19,7 @@
 
 <!-- 顶部导航 Tab -->
 <header class="topbar">
-  <a class="tb-brand" href="#hero"><span class="tb-mark">ACW</span><span class="tb-brand-txt">Aaron <em>/ Personal Site</em></span></a>
+  <a class="tb-brand" href="#hero"><span class="tb-mark">Aaron</span><span class="tb-brand-txt"><em>/ Personal Site</em></span></a>
   <nav class="tb-nav" id="topNav" aria-label="主导航"></nav>
   <div class="tb-right">
     <div class="tb-search">
@@ -58,13 +58,11 @@
       <div class="banner-copy">
         <div class="banner-badge" id="heroKicker"></div>
         <h1 class="hero-name" id="heroName"></h1>
-        <div class="hero-en" id="heroEn"></div>
         <div class="hero-role" id="heroRole"></div>
         <p class="hero-tagline" id="heroTagline"></p>
         <p class="hero-subline" id="heroSubline"></p>
         <div class="hero-actions">
           <a class="btn-primary" href="#projects">看项目与证据 <span aria-hidden="true">↗</span></a>
-          <a class="btn-ghost" href="#contact">联系方式</a>
         </div>
         <div class="banner-carousel">
           <div class="banner-dots" id="bannerDots"></div>
@@ -72,6 +70,11 @@
         </div>
       </div>
       <div class="banner-visual" aria-hidden="true">
+        <div class="bot-badge">
+          <span class="bot-pulse"></span>
+          <div class="bot-face"><span class="bot-ant"></span><span class="bot-eye e1"></span><span class="bot-eye e2"></span><span class="bot-mouth"></span></div>
+          <span class="bot-cap mono">AI · FDE</span>
+        </div>
         <div class="bv-halo"></div>
         <div class="bv-base"></div>
         <div class="bv-shield">
@@ -116,20 +119,21 @@
       </div>
       <div class="pos-right" data-reveal>
         <div class="matrix" id="matrix">
-          <div class="matrix-axis matrix-axis-x mono">业务理解 →</div>
+          <div class="quad-head"><span class="qh-title">能力象限</span><span class="qh-en mono">CAPABILITY QUADRANT</span></div>
+          <div class="matrix-axis matrix-axis-x mono">技术能力 →</div>
           <div class="matrix-axis matrix-axis-y mono">组织影响 →</div>
           <div class="matrix-grid">
-            <div class="mq" data-q="1"><span class="mq-label mono">技术 × 个人</span><b>会用工具</b></div>
-            <div class="mq" data-q="2"><span class="mq-label mono">业务 × 个人</span><b>懂业务</b></div>
-            <div class="mq" data-q="3"><span class="mq-label mono">技术 × 组织</span><b>做平台</b></div>
+            <div class="mq" data-q="1"><span class="mq-label mono">技术 × 个人 · 工具应用</span><b>会用工具</b></div>
+            <div class="mq" data-q="2"><span class="mq-label mono">业务 × 个人 · 业务理解</span><b>懂业务</b></div>
+            <div class="mq" data-q="3"><span class="mq-label mono">技术 × 组织 · 平台化</span><b>做平台</b></div>
             <div class="mq mq-core" data-q="4"><span class="mq-label mono">业务 × 组织 · 落点</span><b>全周期 FDE</b><em>一个人 + 一组 AI，服务近 1000 名一线员工</em></div>
           </div>
           <div class="matrix-cross" aria-hidden="true"></div>
         </div>
         <div class="super-medal" id="superCard"></div>
-        <div class="boundaries" id="posBoundaries"></div>
       </div>
     </div>
+    <div class="eff" id="effSummary" data-reveal></div>
   </section>
 
   <!-- ══ 03 全周期链路：控制台 ══ -->
@@ -153,8 +157,8 @@
 
   <!-- ══ 04 项目：3D 展台 ══ -->
   <section class="section" id="projects" data-chapter="项目">
-    <div class="sec-head" data-reveal><span class="sec-no">04 / 代表项目</span><span class="sec-line"></span><span class="sec-en mono">THREE DIGITAL EMPLOYEES / SHOWCASE</span></div>
-    <div class="proj-intro" data-reveal><h2 class="display-sm">三个公司级数字员工 IP，<br>三种不同的闭环方式。</h2></div>
+    <div class="sec-head" data-reveal><span class="sec-no">04 / 代表项目</span><span class="sec-line"></span><span class="sec-en mono">FIVE AI PRODUCTS / SHOWCASE</span></div>
+    <div class="proj-intro" data-reveal><h2 class="display-sm">五个 AI 项目，一条全周期主线。</h2><p>按「平台是干什么的 → 核心功能 → 我的职责 → 运营效果」逐项核对。</p></div>
     <div class="showcase" data-reveal>
       <button class="show-nav show-prev" id="showPrev" type="button" aria-label="上一个项目">‹</button>
       <div class="show-stage" id="showStage" tabindex="0" aria-label="项目展台，可用左右方向键切换"></div>
@@ -162,13 +166,6 @@
     </div>
     <div class="show-dots" id="showDots"></div>
     <div class="show-detail" id="showDetail" data-reveal></div>
-  </section>
-
-  <!-- ══ 05 效率跃迁：刻度尺 ══ -->
-  <section class="section" id="impact" data-chapter="效率跃迁">
-    <div class="sec-head" data-reveal><span class="sec-no">05 / 效率跃迁</span><span class="sec-line"></span><span class="sec-en mono">MEASURABLE DELTA</span></div>
-    <div class="impact-intro" data-reveal><h2 class="display-sm">不谈潜力，只看前后差值。</h2></div>
-    <div class="impact-list" id="impactList"></div>
   </section>
 
   <!-- ══ 06 经历：轨道 ══ -->
@@ -215,13 +212,9 @@
 
   <!-- ══ 09 持续更新 ══ -->
   <section class="section" id="now" data-chapter="持续更新">
-    <div class="sec-head" data-reveal><span class="sec-no">09 / 持续更新</span><span class="sec-line"></span><span class="sec-en mono">NOW & CHANGELOG</span></div>
+    <div class="sec-head" data-reveal><span class="sec-no">09 / 持续更新</span><span class="sec-line"></span><span class="sec-en mono">NOW</span></div>
     <div class="now-head" data-reveal><h2 class="display-sm" id="nowTitle"></h2></div>
     <div class="now-grid" id="nowGrid"></div>
-    <div class="chg" data-reveal>
-      <div class="chg-head"><span class="chg-title">更新日志</span><span class="chg-sub mono">CHANGELOG / 长期更新</span></div>
-      <div class="chg-list" id="chgList"></div>
-    </div>
   </section>
 
   <!-- ══ 10 联系 ══ -->
