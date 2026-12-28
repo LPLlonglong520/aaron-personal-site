@@ -17,7 +17,7 @@
 <div class="grid-bg" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
-<!-- 顶部导航 Tab -->
+<!-- 顶部导航 Tab（常驻） -->
 <header class="topbar">
   <a class="tb-brand" href="#hero"><span class="tb-mark">Aaron</span><span class="tb-brand-txt"><em>/ Personal Site</em></span></a>
   <nav class="tb-nav" id="topNav" aria-label="主导航"></nav>
@@ -52,7 +52,7 @@
 
 <main id="main">
 
-  <!-- ══ 00 首屏 Banner ══ -->
+  <!-- ══ 01 首页 ══ -->
   <section class="section hero" id="hero" data-chapter="首页">
     <div class="banner">
       <div class="banner-copy">
@@ -95,21 +95,9 @@
     <div class="scroll-hint mono"><span class="scroll-hint-line"></span> SCROLL TO EXPLORE</div>
   </section>
 
-  <!-- ══ 01 能力卡片网格 · Tab 筛选 ══ -->
-  <section class="section cap-section" id="capabilities" data-chapter="能力">
-    <div class="cap-head">
-      <div class="cap-title"><span class="cap-bar"></span><h2>AI 通用能力</h2><span class="cap-total mono" id="capTotal"></span></div>
-      <div class="cap-right">
-        <div class="cap-tabs" id="capTabs" role="tablist" aria-label="能力分类筛选"></div>
-        <a class="cap-more" href="#stack">查看全部 →</a>
-      </div>
-    </div>
-    <div class="cap-grid" id="capGrid"></div>
-  </section>
-
-  <!-- ══ 02 定位：四象限定位图 ══ -->
-  <section class="section" id="positioning" data-chapter="定位">
-    <div class="sec-head" data-reveal><span class="sec-no" id="secNo-pos"></span><span class="sec-line"></span><span class="sec-en mono">POSITIONING</span></div>
+  <!-- ══ 02 AI 超级个体 ══ -->
+  <section class="section" id="positioning" data-chapter="AI 超级个体">
+    <div class="sec-head" data-reveal><span class="sec-no" id="secNo-pos"></span><span class="sec-line"></span><span class="sec-en mono">AI SUPER INDIVIDUAL</span></div>
     <div class="pos-grid">
       <div class="pos-left" data-reveal>
         <h2 class="display" id="posHeadline"></h2>
@@ -136,18 +124,31 @@
     <div class="eff" id="effSummary" data-reveal></div>
   </section>
 
+  <!-- ══ 03 AI 能力 ══ -->
+  <section class="section cap-section" id="capabilities" data-chapter="AI 能力">
+    <div class="cap-head">
+      <div class="cap-title"><span class="cap-bar"></span><h2>AI 通用能力</h2><span class="cap-total mono" id="capTotal"></span></div>
+      <div class="cap-right">
+        <div class="cap-tabs" id="capTabs" role="tablist" aria-label="能力分类筛选"></div>
+        <a class="cap-more" href="#stack">查看全部 →</a>
+      </div>
+    </div>
+    <div class="cap-grid" id="capGrid"></div>
+  </section>
+
   <!-- ══ 03 全周期链路：控制台 ══ -->
-  <section class="section soft-invert" id="lifecycle" data-chapter="全周期链路">
-    <div class="sec-head" data-reveal><span class="sec-no">03 / 全周期链路</span><span class="sec-line"></span><span class="sec-en mono">THE FULL CYCLE / CONTROL DESK</span></div>
+  <section class="section soft-invert" id="lifecycle" data-chapter="全周期">
+    <div class="sec-head" data-reveal><span class="sec-no">03 / 全链路</span><span class="sec-line"></span><span class="sec-en mono">THE FULL CYCLE / CONTROL DESK</span></div>
     <div class="lc-intro" data-reveal>
       <h2 class="display-sm">把「一个人跑完」拆成可核对的七步。</h2>
-      <p>电流沿链路流动；点选任一工位查看这一步做什么、拿什么证明。</p>
+      <p>点选任一工位查看这一步做什么、拿什么证明。</p>
     </div>
     <div class="lc-machine" data-reveal>
       <svg class="lc-wire-svg" id="lcWireSvg" preserveAspectRatio="none" aria-hidden="true">
         <path id="lcWireBase" d=""></path><path id="lcWireFlow" d=""></path>
       </svg>
-      <div class="lc-stations" id="lcStations" role="tablist" aria-label="全周期七个阶段"></div>
+      <div class="lc-stations" id="lcStations" role="tablist" aria-label="全周期七个阶段，可点击切换"></div>
+      <div class="lc-click-hint mono">↑ 点击任一环节查看读数</div>
     </div>
     <div class="lc-console" id="lcConsole" role="tabpanel" data-reveal>
       <div class="console-bar mono"><span class="cb-dot"></span><span>FULL-CYCLE ENGINE / STATION READOUT</span><span id="cbStatus">READY</span></div>
@@ -155,10 +156,10 @@
     </div>
   </section>
 
-  <!-- ══ 04 项目：3D 展台 ══ -->
-  <section class="section" id="projects" data-chapter="项目">
-    <div class="sec-head" data-reveal><span class="sec-no">04 / 代表项目</span><span class="sec-line"></span><span class="sec-en mono">FIVE AI PRODUCTS / SHOWCASE</span></div>
-    <div class="proj-intro" data-reveal><h2 class="display-sm">五个 AI 项目，一条全周期主线。</h2><p>按「平台是干什么的 → 核心功能 → 我的职责 → 运营效果」逐项核对。</p></div>
+  <!-- ══ 04 重点 AI 项目 ══ -->
+  <section class="section" id="projects" data-chapter="重点 AI 项目">
+    <div class="sec-head" data-reveal><span class="sec-no">04 / 重点 AI 项目</span><span class="sec-line"></span><span class="sec-en mono">FIVE AI PRODUCTS / SHOWCASE</span></div>
+    <div class="proj-intro" data-reveal><h2 class="display-sm">五个 AI 项目，一条全周期主线。</h2><p>按「我的职责 → 员工能力 → 运营效果」逐项核对。</p></div>
     <div class="showcase" data-reveal>
       <button class="show-nav show-prev" id="showPrev" type="button" aria-label="上一个项目">‹</button>
       <div class="show-stage" id="showStage" tabindex="0" aria-label="项目展台，可用左右方向键切换"></div>
@@ -168,17 +169,32 @@
     <div class="show-detail" id="showDetail" data-reveal></div>
   </section>
 
-  <!-- ══ 06 经历：轨道 ══ -->
-  <section class="section" id="timeline" data-chapter="经历">
-    <div class="sec-head" data-reveal><span class="sec-no">06 / 经历与教育</span><span class="sec-line"></span><span class="sec-en mono">TIMELINE</span></div>
-    <div class="tl-wrap">
-      <div class="tl-track" aria-hidden="true"><span class="tl-train" id="tlTrain"></span></div>
-      <div class="tl-list" id="tlList"></div>
+  <!-- ══ 04 配套：高频技能 · 16 项王牌功能（Tab 切换） ══ -->
+  <section class="section skill-section" id="skills" data-chapter="王牌技能">
+    <div class="sec-head" data-reveal><span class="sec-no">04+ / 王牌技能</span><span class="sec-line"></span><span class="sec-en mono">TOP SKILLS / TAB GALLERY</span></div>
+    <div class="skill-head" data-reveal>
+      <div><h2 class="display-sm" id="skillTitle"></h2><p id="skillSub"></p></div>
+      <span class="skill-count mono" id="skillTotal"></span>
     </div>
+    <div class="skill-tabs" id="skillTabs" role="tablist" aria-label="按调用热度筛选技能"></div>
+    <div class="skill-grid" id="skillGrid"></div>
+    <div class="skill-legend" id="skillLegend"></div>
   </section>
 
-  <!-- ══ 07 荣誉殿堂：3D 环 ══ -->
-  <section class="section hall" id="honors" data-chapter="荣誉殿堂">
+  <!-- ══ 05 教育背景（与工作经历分开） ══ -->
+  <section class="section" id="education" data-chapter="教育背景">
+    <div class="sec-head" data-reveal><span class="sec-no">05 / 教育背景</span><span class="sec-line"></span><span class="sec-en mono">EDUCATION</span></div>
+    <div class="tl-wrap"><div class="tl-list" id="eduList"></div></div>
+  </section>
+
+  <!-- ══ 06 工作经历（与教育背景分开） ══ -->
+  <section class="section" id="career" data-chapter="工作经历">
+    <div class="sec-head" data-reveal><span class="sec-no">06 / 工作经历</span><span class="sec-line"></span><span class="sec-en mono">CAREER</span></div>
+    <div class="tl-wrap"><div class="tl-list" id="careerList"></div></div>
+  </section>
+
+  <!-- ══ 07 荣誉展示 ══ -->
+  <section class="section hall" id="honors" data-chapter="荣誉展示">
     <div class="hall-head" data-reveal>
       <div class="hall-kicker mono">HALL OF HONOR · EST. 2024</div>
       <h2 class="hall-title" id="hallTitle">荣誉殿堂</h2>
@@ -193,36 +209,29 @@
     <div class="honor-summary" id="honorSummary" data-reveal></div>
   </section>
 
-  <!-- ══ 08 工具与方法：雷达 + 矩阵 ══ -->
+  <!-- ══ 08 工具与方法（内容保持，展示重新设计） ══ -->
   <section class="section" id="stack" data-chapter="工具与方法">
     <div class="sec-head" data-reveal><span class="sec-no">08 / 工具与方法</span><span class="sec-line"></span><span class="sec-en mono">STACK & METHOD</span></div>
-    <div class="stack-intro" data-reveal><h2 class="display-sm">热衷技术，但按任务选工具。</h2></div>
-    <div class="radar-layout">
-      <div class="radar-wrap" data-reveal>
-        <svg id="radar" viewBox="0 0 360 320" role="img" aria-label="四个能力域的工具与方法覆盖度"></svg>
-        <div class="radar-cap mono">工具与方法覆盖度 · 按条目数</div>
-      </div>
-      <div class="stack-side">
-        <div class="stack-filter" id="stackFilter" role="group" aria-label="筛选工具分组"></div>
-        <div class="stack-groups" id="stackGroups"></div>
-      </div>
-    </div>
+    <div class="stack-intro" data-reveal><h2 class="display-sm">热衷技术，但按任务选工具。</h2><p>四个能力域，按条目数看覆盖；点击分类可聚焦。</p></div>
+    <div class="stack-filter" id="stackFilter" role="group" aria-label="筛选工具分组"></div>
+    <div class="stack-grid" id="stackGrid"></div>
     <div class="abilities" id="abilities" data-reveal></div>
   </section>
 
-  <!-- ══ 09 持续更新 ══ -->
-  <section class="section" id="now" data-chapter="持续更新">
-    <div class="sec-head" data-reveal><span class="sec-no">09 / 持续更新</span><span class="sec-line"></span><span class="sec-en mono">NOW</span></div>
+  <!-- ══ 09 持续精进 ══ -->
+  <section class="section" id="now" data-chapter="持续精进">
+    <div class="sec-head" data-reveal><span class="sec-no">09 / 持续精进</span><span class="sec-line"></span><span class="sec-en mono">NOW</span></div>
     <div class="now-head" data-reveal><h2 class="display-sm" id="nowTitle"></h2></div>
     <div class="now-grid" id="nowGrid"></div>
   </section>
 
-  <!-- ══ 10 联系 ══ -->
+  <!-- ══ 10 联系（去掉原大标题，重新设计） ══ -->
   <section class="section contact-section" id="contact" data-chapter="联系">
     <div class="sec-head" data-reveal><span class="sec-no">10 / 联系</span><span class="sec-line"></span><span class="sec-en mono">GET IN TOUCH</span></div>
     <div class="contact-body" data-reveal>
-      <h2 class="display" id="contactHeadline"></h2>
-      <div class="contact-mail-row"><a class="contact-mail" id="contactMail"></a><button class="copy-btn mono" id="copyBtn" type="button">复制邮箱</button></div>
+      <div class="ct-kicker mono" id="contactKicker"></div>
+      <div class="ct-mail-row"><a class="contact-mail" id="contactMail"></a><button class="copy-btn mono" id="copyBtn" type="button">复制邮箱</button></div>
+      <div class="ct-lead" id="contactLead"></div>
       <div class="contact-meta" id="contactMeta"></div>
     </div>
     <footer class="footer mono" id="footer"></footer>

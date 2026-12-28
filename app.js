@@ -197,10 +197,10 @@
     $$('.rail-link').forEach(a => a.classList.toggle('active', a.dataset.target === cur.id));
     $$('.tb-tab, .mt-tab').forEach(a => a.classList.toggle('active', a.dataset.target === cur.id));
     if ($('#mbChapter')) $('#mbChapter').textContent = String(sections.indexOf(cur)).padStart(2, '0') + ' / ' + cur.dataset.chapter;
-    const wrap = $('.tl-wrap');
-    if (wrap) {
+    const train = $('#tlTrain'), wrap = $('.tl-wrap');
+    if (train && wrap) {
       const r = wrap.getBoundingClientRect();
-      $('#tlTrain').style.top = clamp(innerHeight * .5 - r.top, 0, r.height) + 'px';
+      train.style.top = clamp(innerHeight * .5 - r.top, 0, r.height) + 'px';
     }
   }
   addEventListener('scroll', onScroll, { passive: true });
@@ -228,7 +228,7 @@
   const bannerSlides = [
     { text: '一个人，跑完 AI 应用的全生命周期', em: '全生命周期' },
     { text: '从业务诊断到规模化复制，七步闭环', em: '七步闭环' },
-    { text: '7 大场景 · 30+ AI 技能 · 五个 AI 项目', em: '30+ AI 技能' },
+    { text: '7 大场景 · 25 个 AI 技能 · 五个 AI 项目', em: '25 个 AI 技能' },
     { text: '一个人 + 一组 AI，服务近 1000 名一线员工', em: '近 1000 名' }
   ];
   let bannerIdx = 0;
@@ -344,14 +344,13 @@
     $('#showDetail').innerHTML = `
       <div class="sd-head"><span class="sd-no mono">${esc(p.no)}</span><h3>${esc(p.name)}</h3>
         <span class="sd-en mono">${esc(p.en)}</span><span class="sd-period mono">${esc(p.period)} · ${esc(p.role)}</span></div>
-      <div class="sd-four">
-        <div class="sd-block"><h4>01 / 平台是干什么的</h4><p>${esc(p.platform)}</p></div>
-        <div class="sd-block"><h4>02 / 核心功能</h4><p>${esc(p.features)}</p></div>
-        <div class="sd-block"><h4>03 / 我的职责</h4><p>${esc(p.duty)}</p></div>
-        <div class="sd-block sd-block-hi"><h4>04 / 运营效果</h4><p>${esc(p.results)}</p></div>
+      <div class="sd-summary">${esc(p.summary)}</div>
+      <div class="sd-three">
+        <div class="sd-block"><h4>01 / 我的职责</h4><p>${esc(p.duty)}</p></div>
+        <div class="sd-block"><h4>02 / 员工能力</h4><p>${esc(p.features)}</p></div>
+        <div class="sd-block sd-block-hi"><h4>03 / 运营效果</h4><p>${esc(p.results)}</p></div>
       </div>
-      <div class="sd-metrics">${p.metrics.map(m => `<div class="pm"><div class="pm-v">${esc(m.value)}</div><div class="pm-l">${esc(m.label)}</div></div>`).join('')}</div>
-      <div class="sd-tech mono">TECH · ${esc(p.tech)}</div>`;
+      <div class="sd-metrics">${p.metrics.map(m => `<div class="pm"><div class="pm-v">${esc(m.value)}</div><div class="pm-l">${esc(m.label)}</div></div>`).join('')}</div>`;
   }
   $$('.show-card').forEach(c => c.addEventListener('click', () => renderShow(+c.dataset.i)));
   $$('.show-dot').forEach(d => d.addEventListener('click', () => renderShow(+d.dataset.i)));
@@ -364,6 +363,30 @@
   renderShow(0);
   addEventListener('resize', () => renderShow(showIdx));
 
+  /* ───────────────────────── 04+ 高频技能 · 王牌功能 Tab ───────────────────────── */
+  $('#skillTitle').textContent = D.skillHead.title;
+  $('#skillSub').textContent = D.skillHead.sub;
+  $('#skillTotal').textContent = D.skills.length + ' 项技能';
+  $('#skillTabs').innerHTML = D.skillTabs.map((t, i) =>
+    `<button class="sk-tab${i === 0 ? ' on' : ''}" data-t="${esc(t)}" type="button" role="tab" aria-selected="${i === 0}">${esc(t)}</button>`).join('');
+  $('#skillGrid').innerHTML = D.skills.map(s => `
+    <article class="skill-card" data-heat="${esc(s.heat)}" data-reveal>
+      <span class="sk-badge sk-${esc({ '爆款': 'boom', '火热': 'hot', '热': 'warm', '日常': 'daily' }[s.heat])}">${esc(s.heat)}</span>
+      <div class="sk-main"><span class="sk-glyph">${esc(s.glyph)}</span>
+        <div class="sk-txt"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p></div></div>
+      <div class="sk-foot mono"><span>SKILL ${esc(s.no)}</span><span class="sk-flames">${esc({ '爆款': '▲▲▲▲▲', '火热': '▲▲▲▲', '热': '▲▲▲', '日常': '▲▲' }[s.heat])}</span></div>
+    </article>`).join('');
+  $$('#skillTabs .sk-tab').forEach(b => b.addEventListener('click', () => {
+    $$('#skillTabs .sk-tab').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); });
+    b.classList.add('on'); b.setAttribute('aria-selected', 'true');
+    const t = b.dataset.t;
+    $$('.skill-card').forEach(c => c.classList.toggle('hide', t !== '全部' && c.dataset.heat !== t));
+    $('#skillTotal').textContent = (t === '全部' ? D.skills.length : $$('.skill-card:not(.hide)').length) + ' 项技能';
+  }));
+  $('#skillLegend').innerHTML = `<span class="sk-legend-label mono">调用热度</span>` + D.skillLegend.map(l =>
+    `<span class="sk-legend-item sk-${esc({ '爆款': 'boom', '火热': 'hot', '热': 'warm', '日常': 'daily' }[l.key])}"><b>${esc(l.key)}</b><span>${esc(l.note)}</span></span>`).join('');
+  $$('#skillGrid [data-reveal]').forEach(el => revealIO.observe(el));
+
   /* ───────────────────────── 三个效能总结（定位模块底部） ───────────────────────── */
   $('#effSummary').innerHTML = `<div class="eff-head"><span class="eff-title">三个效能总结</span><span class="eff-en mono">MEASURABLE DELTA</span></div>
     <div class="eff-grid">${D.impact.map(a => `
@@ -372,21 +395,25 @@
         <div class="eff-text">${esc(a.text)}</div>
         <div class="eff-delta mono"><span>${esc(a.from)}</span><i>→</i><b>${esc(a.to)}</b></div></div>`).join('')}</div>`;
 
-  /* ───────────────────────── 05 时间轴 ───────────────────────── */
-  $('#tlList').innerHTML = D.timeline.map((t, i) => `
-    <article class="tl-item tl-${esc(t.type)}">
-      <div class="tl-side">
-        <div class="tl-idx mono">${String(i + 1).padStart(2, '0')}</div>
-        <div class="tl-year">${esc(t.year)}</div>
-        <div class="tl-end mono">→ ${esc(t.end)}</div>
-        <span class="tl-type mono">${t.type === 'work' ? 'WORK' : 'EDU'}</span>
-      </div>
-      <div class="tl-body">
-        <div class="tl-title"><h3>${esc(t.org)}</h3><span class="tl-role">${esc(t.role)}</span></div>
-        <p class="tl-desc">${esc(t.desc)}</p>
-        <div class="tl-tags">${t.tags.map(x => `<span class="tl-tag">${esc(x)}</span>`).join('')}</div>
-      </div>
-    </article>`).join('');
+  /* ───────────────────────── 05/06 教育背景 与 工作经历（两个独立章节） ───────────────────────── */
+  function renderTimeline(list, targetId, type) {
+    $('#' + targetId).innerHTML = list.map((t, i) => `
+      <article class="tl-item tl-${type}">
+        <div class="tl-side">
+          <div class="tl-idx mono">${String(i + 1).padStart(2, '0')}</div>
+          <div class="tl-year">${esc(t.year)}</div>
+          <div class="tl-end mono">→ ${esc(t.end)}</div>
+          <span class="tl-type mono">${type === 'work' ? 'WORK' : 'EDU'}</span>
+        </div>
+        <div class="tl-body">
+          <div class="tl-title"><h3>${esc(t.org)}</h3><span class="tl-role">${esc(t.role)}</span></div>
+          <p class="tl-desc">${esc(t.desc)}</p>
+          <div class="tl-tags">${t.tags.map(x => `<span class="tl-tag">${esc(x)}</span>`).join('')}</div>
+        </div>
+      </article>`).join('');
+  }
+  renderTimeline(D.education, 'eduList', 'edu');
+  renderTimeline(D.career, 'careerList', 'work');
   const tlIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting)), { threshold: .5 });
   $$('.tl-item').forEach(el => tlIO.observe(el));
 
@@ -442,55 +469,37 @@
   $('#honorSummary').innerHTML = D.honorsSummary.map(h =>
     `<div class="hs-item"><div class="hs-no">${esc(h.no)}</div><div><div class="hs-title">${esc(h.title)}</div><div class="hs-note">${esc(h.note)}</div></div></div>`).join('');
 
-  /* ───────────────────────── 07 雷达 + 工具矩阵 ───────────────────────── */
-  (function radar() {
-    const svg = $('#radar'), cx = 180, cy = 155, R = 108, n = D.stack.length;
-    const max = Math.max(...D.stack.map(s => s.items.length));
-    const pt = (i, r) => {
-      const a = (-90 + i * 360 / n) * Math.PI / 180;
-      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-    };
-    let s = '';
-    for (let lv = 1; lv <= 4; lv++) {
-      s += `<polygon class="rd-grid" points="${Array.from({ length: n }, (_, i) => pt(i, R * lv / 4).map(v => v.toFixed(1)).join(',')).join(' ')}"></polygon>`;
-    }
-    for (let i = 0; i < n; i++) {
-      const [x, y] = pt(i, R);
-      s += `<line class="rd-axis" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"></line>`;
-    }
-    const dataPts = D.stack.map((g, i) => pt(i, R * (.35 + .65 * g.items.length / max)));
-    s += `<polygon class="rd-area" points="${dataPts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}"></polygon>`;
-    dataPts.forEach(p => { s += `<circle class="rd-dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5"></circle>`; });
-    D.stack.forEach((g, i) => {
-      const [x, y] = pt(i, R + 30);
-      const anchor = x > cx + 10 ? 'start' : (x < cx - 10 ? 'end' : 'middle');
-      s += `<text class="rd-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}">${esc(g.group)}</text>`;
-      s += `<text class="rd-val" x="${x.toFixed(1)}" y="${(y + 14).toFixed(1)}" text-anchor="${anchor}">${g.items.length} 项</text>`;
-    });
-    svg.innerHTML = s;
-  })();
+  /* ───────────────────────── 08 工具与方法：能力域卡 + 工具矩阵（重新设计） ───────────────────────── */
+  const stackMax = Math.max(...D.stack.map(s => s.items.length));
   $('#stackFilter').innerHTML = ['全部', ...D.stack.map(s => s.group)].map((g, i) =>
     `<button class="filter-btn${i === 0 ? ' active' : ''}" data-g="${esc(g)}" type="button">${i === 0 ? 'ALL / 全部' : esc(g)}</button>`).join('');
-  $('#stackGroups').innerHTML = D.stack.map((s, i) => `
-    <div class="stack-group" data-g="${esc(s.group)}"><div class="sg-title"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s.group)}</div>
-      <div class="sg-items">${s.items.map(x => `<span class="sg-item">${esc(x)}</span>`).join('')}</div></div>`).join('');
+  $('#stackGrid').innerHTML = D.stack.map((s, i) => `
+    <div class="stack-group" data-g="${esc(s.group)}">
+      <div class="sg-head"><span class="sg-idx mono">${String(i + 1).padStart(2, '0')}</span>
+        <h3>${esc(s.group)}</h3><span class="sg-count mono">${s.items.length} 项</span></div>
+      <div class="sg-bar"><i style="width:${(s.items.length / stackMax * 100).toFixed(0)}%"></i></div>
+      <div class="sg-items">${s.items.map(x => `<span class="sg-item">${esc(x)}</span>`).join('')}</div>
+    </div>`).join('');
   $$('.filter-btn', $('#stackFilter')).forEach(b => b.addEventListener('click', () => {
     $$('.filter-btn', $('#stackFilter')).forEach(x => x.classList.remove('active'));
     b.classList.add('active');
     $$('.stack-group').forEach(g => g.classList.toggle('dim', b.dataset.g !== '全部' && g.dataset.g !== b.dataset.g));
   }));
-  $('#abilities').innerHTML = D.coreAbilities.map(a => `<div class="ab"><div class="ab-t">${esc(a.title)}</div><div class="ab-d">${esc(a.desc)}</div></div>`).join('');
+  $('#abilities').innerHTML = `<div class="ab-head"><span class="ab-bar"></span><h3>核心能力</h3><span class="ab-en mono">CORE ABILITIES</span></div>
+    <div class="ab-grid">${D.coreAbilities.map((a, i) => `<div class="ab"><div class="ab-n mono">0${i + 1}</div><div class="ab-t">${esc(a.title)}</div><div class="ab-d">${esc(a.desc)}</div></div>`).join('')}</div>`;
 
-  /* ───────────────────────── 09 NOW / 更新日志 ───────────────────────── */
+  /* ───────────────────────── 09 持续精进 ───────────────────────── */
   $('#nowTitle').textContent = D.now.title;
   $('#nowGrid').innerHTML = D.now.items.map(n =>
-    `<div class="now-item" data-reveal><div class="ni-label">在想 · ${esc(n.label)}</div><div class="ni-text">${esc(n.text)}</div></div>`).join('');
+    `<div class="now-item" data-reveal><div class="ni-label">方向 · ${esc(n.label)}</div>
+      <div class="ni-title">${esc(n.title)}</div><div class="ni-text">${esc(n.text)}</div></div>`).join('');
   $$('#nowGrid [data-reveal]').forEach(el => revealIO.observe(el));
 
-  /* ───────────────────────── 09 联系 ───────────────────────── */
-  $('#contactHeadline').textContent = D.contact.headline;
+  /* ───────────────────────── 10 联系（去大标题，以邮箱为主体） ───────────────────────── */
+  $('#contactKicker').textContent = D.contact.eyebrow;
   const mail = $('#contactMail'); mail.textContent = D.meta.email; mail.href = 'mailto:' + D.meta.email;
-  $('#contactMeta').innerHTML = [D.meta.phone, D.meta.city, D.contact.note, D.contact.resumeNote].map(x => `<span>${esc(x)}</span>`).join('');
+  $('#contactLead').textContent = D.contact.lead;
+  $('#contactMeta').innerHTML = [D.meta.phone, D.meta.city, D.contact.note].map(x => `<span>${esc(x)}</span>`).join('');
   $('#footer').innerHTML = `<span>© ${D.meta.updated.slice(0, 4)} ${esc(D.meta.name)} ${esc(D.meta.enName)} · 内容持续更新</span><span>${esc(D.meta.version)} · UPDATED ${esc(D.meta.updated)} · GITHUB PAGES</span>`;
   $('#copyBtn').addEventListener('click', async () => {
     let ok = false;

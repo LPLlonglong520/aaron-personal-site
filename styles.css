@@ -1036,3 +1036,157 @@ html { overflow-x: clip; }
 body { overflow-x: clip; }
 .topbar { position: sticky; top: 0; z-index: 80; }
 .mobile-tabs { position: sticky; top: 56px; z-index: 79; }
+
+/* ==========================================================================
+   v2.3 覆盖层 · 按《个人网站内容.docx》重建内容
+   12 章 Tab / 五项目三段口径 / 16 项王牌技能 Tab / 教育·经历分章
+   / 工具与方法重设计 / 联系区重设计
+   ========================================================================== */
+
+/* ── 1. 12 个导航 Tab 全部常驻：收紧间距与字号 ── */
+.tb-tab { padding: 0 clamp(5px, .62vw, 10px); font-size: 11.8px; }
+.tb-brand-txt em { font-size: 10px; }
+#navSearch { width: 78px; }
+.tb-right { gap: 9px; }
+.topbar { gap: clamp(10px, 1.4vw, 22px); padding: 0 clamp(14px, 2.2vw, 34px); }
+
+/* ── 2. 项目详情：文档三段口径（我的职责 / 员工能力 / 运营效果） ── */
+.sd-summary { font-size: 13px; line-height: 1.8; color: var(--ink-soft); margin: 0 0 16px;
+  padding-left: 12px; border-left: 2px solid var(--accent); }
+.sd-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sd-block p { font-size: 12.5px; line-height: 1.85; }
+.sd-block h4 { letter-spacing: .1em; }
+
+/* ── 3. 全周期工位：明确「可以点击」 ── */
+.lc-click-hint { text-align: center; font-size: 9.5px; letter-spacing: .12em; color: var(--accent);
+  margin-top: 12px; opacity: .85; }
+.lc-stations .lc-node { cursor: pointer; }
+.lc-stations .lc-node:hover .lc-node-name { color: var(--accent); }
+
+/* ── 4. 高频技能 · 16 项王牌功能 ── */
+.skill-section { background: linear-gradient(180deg, rgba(238,243,255,.55), transparent 62%); }
+.skill-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+.skill-head p { font-size: 12.5px; color: var(--ink-soft); margin: 6px 0 0; max-width: 56em; line-height: 1.8; }
+.skill-count { font-size: 10.5px; color: var(--accent); letter-spacing: .08em; white-space: nowrap; }
+.skill-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+.sk-tab { padding: 6px 16px; border-radius: 18px; border: 1px solid var(--line);
+  background: var(--glass); color: var(--ink-soft); font-size: 11.5px; transition: .25s; white-space: nowrap; }
+.sk-tab:hover { border-color: var(--accent); color: var(--accent); }
+.sk-tab.on { background: linear-gradient(110deg, #3a5bff, #6b5bff); color: #fff;
+  border-color: transparent; box-shadow: 0 6px 18px rgba(58,91,255,.26); }
+.skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.skill-card { position: relative; min-width: 0; padding: 16px 15px 11px; border-radius: 13px;
+  background: var(--glass); border: 1px solid var(--glass-brd); box-shadow: var(--shadow);
+  backdrop-filter: blur(12px); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s;
+  opacity: 0; transform: translateY(16px); }
+.skill-card.in { opacity: 1; transform: none; }
+.skill-card.in:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+.skill-card.hide { display: none; }
+.sk-badge { position: absolute; top: 9px; right: 9px; padding: 2px 8px; border-radius: 10px;
+  font-size: 9px; font-weight: 700; letter-spacing: .04em; }
+.sk-boom { background: rgba(224,80,74,.13); color: #d94b47; }
+.sk-hot { background: rgba(239,123,60,.15); color: #d96b28; }
+.sk-warm { background: rgba(224,167,44,.16); color: #c08a12; }
+.sk-daily { background: var(--accent-soft); color: var(--accent); }
+.sk-main { display: flex; align-items: flex-start; gap: 11px; margin-top: 4px; }
+.sk-glyph { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 11px;
+  background: linear-gradient(140deg, #e3ebff, #b9c8ff); color: #3a5bff;
+  display: grid; place-items: center; font-size: 16px; font-weight: 800;
+  box-shadow: inset 0 2px 6px rgba(255,255,255,.9); }
+.skill-card[data-heat="火热"] .sk-glyph { background: linear-gradient(140deg, #ffe9d9, #ffc9a5); color: #c96a25; }
+.skill-card[data-heat="热"] .sk-glyph { background: linear-gradient(140deg, #fff2d2, #ffe0a0); color: #b8870f; }
+.skill-card[data-heat="日常"] .sk-glyph { background: linear-gradient(140deg, #e6ecfa, #cdd6ee); color: #5b6d9e; }
+.sk-txt { min-width: 0; padding-right: 4px; }
+.sk-txt h3 { font-size: 13.5px; font-weight: 700; letter-spacing: -.02em; margin: 1px 0 0; line-height: 1.5; }
+.sk-txt p { font-size: 10.8px; line-height: 1.7; color: var(--ink-soft); margin: 5px 0 0; }
+.sk-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--line-soft);
+  font-size: 9px; color: var(--muted); letter-spacing: .06em; }
+.sk-flames { letter-spacing: -.08em; }
+.skill-card[data-heat="爆款"] .sk-flames { color: #d94b47; }
+.skill-card[data-heat="火热"] .sk-flames { color: #d96b28; }
+.skill-card[data-heat="热"] .sk-flames { color: #c08a12; }
+.skill-card[data-heat="日常"] .sk-flames { color: #8b98bb; }
+.skill-legend { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); flex-wrap: wrap;
+  margin-top: 16px; padding: 12px 18px; border-radius: 12px;
+  background: var(--glass); border: 1px solid var(--glass-brd); }
+.sk-legend-label { font-size: 9.5px; letter-spacing: .12em; color: var(--muted); }
+.sk-legend-item { display: flex; align-items: baseline; gap: 7px; font-size: 10.5px; }
+.sk-legend-item b { font-size: 11px; }
+.sk-legend-item span { color: var(--muted); }
+.sk-legend-item.sk-boom b { color: #d94b47; }
+.sk-legend-item.sk-hot b { color: #d96b28; }
+.sk-legend-item.sk-warm b { color: #c08a12; }
+.sk-legend-item.sk-daily b { color: var(--accent); }
+
+/* ── 5. 工具与方法：能力域卡 + 工具矩阵（内容保持，展示重设计） ── */
+.stack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.stack-group { display: block; padding: 18px 20px 20px; border-radius: 14px;
+  background: var(--glass); border: 1px solid var(--glass-brd); box-shadow: var(--shadow);
+  backdrop-filter: blur(12px); opacity: 1; }
+.stack-group.dim { opacity: .28; }
+.sg-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 11px; }
+.sg-idx { font-size: 10px; color: var(--accent); letter-spacing: .1em; }
+.sg-head h3 { font-size: 14px; font-weight: 750; margin: 0; letter-spacing: -.02em; }
+.sg-count { margin-left: auto; font-size: 10px; color: var(--muted); }
+.sg-bar { height: 3px; border-radius: 3px; background: var(--line-soft); overflow: hidden; margin-bottom: 14px; }
+.sg-bar i { display: block; height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.sg-items { gap: 7px; }
+.sg-item { font-size: 11px; padding: 5px 10px; border-radius: 8px;
+  background: var(--accent-soft); border-color: transparent; color: var(--ink-soft); }
+.sg-item:hover { border-color: transparent; background: linear-gradient(110deg, #3a5bff, #6b5bff); color: #fff; }
+.abilities { display: block; background: var(--glass); border: 1px solid var(--glass-brd);
+  border-radius: 14px; box-shadow: var(--shadow); backdrop-filter: blur(12px); padding: 20px 22px; }
+.ab-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ab-bar { width: 3px; height: 18px; border-radius: 3px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+.ab-head h3 { font-size: 14px; font-weight: 750; margin: 0; letter-spacing: -.02em; }
+.ab-en { font-size: 9px; letter-spacing: .12em; color: var(--muted); }
+.ab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ab { position: relative; padding: 14px 16px 15px; border-radius: 11px;
+  background: var(--glass-2); border: 1px solid var(--line-soft); }
+.ab-n { font-size: 9px; color: var(--accent); letter-spacing: .1em; }
+.ab-t { font-size: 13px; font-weight: 700; margin-top: 5px; letter-spacing: -.02em; }
+.ab-d { font-size: 11px; line-height: 1.75; color: var(--ink-soft); margin-top: 6px; }
+
+/* ── 6. 持续精进：两点，带方向标题 ── */
+.ni-title { font-size: 14px; font-weight: 700; letter-spacing: -.02em; margin: 9px 0 6px; }
+.now-item .ni-text { margin-top: 0; }
+
+/* ── 7. 联系：去掉原大标题，以邮箱为主体重做 ── */
+.contact-body { padding-bottom: clamp(34px, 4vw, 58px);
+  display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ct-kicker { font-size: 10px; letter-spacing: .24em; color: var(--accent); margin-bottom: 18px; }
+.ct-mail-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.contact-mail { font-size: clamp(21px, 3.4vw, 44px); }
+.ct-lead { font-size: 13px; color: var(--ink-soft); margin-top: 18px; line-height: 1.8; }
+.contact-meta { margin-top: 18px; justify-content: center; gap: 20px; }
+
+/* ── 8. 响应式 ── */
+@media (max-width: 1280px) {
+  .tb-brand-txt { display: none; }
+  .tb-tab { font-size: 11px; padding: 0 5px; }
+  #navSearch { width: 64px; }
+}
+@media (max-width: 1100px) {
+  .skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sd-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stack-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .skill-grid { grid-template-columns: 1fr; }
+  .ab-grid { grid-template-columns: 1fr; }
+  .sd-three { grid-template-columns: 1fr; }
+  .skill-legend { gap: 10px; padding: 12px 14px; }
+  .sk-legend-label { width: 100%; }
+  .contact-mail { font-size: 21px; }
+  .ct-mail-row { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-card { opacity: 1; transform: none; }
+  .skill-card.in:hover { transform: none; }
+}
