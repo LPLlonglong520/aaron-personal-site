@@ -444,18 +444,19 @@
   /* ───────────────────────── 07 荣誉展示：按年度平铺 + 年度 / 名称筛选 ───────────────────────── */
   const hallMask = $('#hallMask');
   const years = Array.from(new Set(HONORS.map(h => h.year))).sort();
-  let hallYear = 'ALL', hallKey = '', hallList = [];
-  $('#honorYears').innerHTML = ['ALL', ...years].map((y, i) => {
-    const n = y === 'ALL' ? HONORS.length : HONORS.filter(h => h.year === y).length;
-    return `<button class="hy-btn${i === 0 ? ' on' : ''}" data-y="${esc(y)}" type="button"
-      aria-pressed="${i === 0}">${y === 'ALL' ? '全部' : esc(y)}<i>${n}</i></button>`;
+  let hallYear = years[years.length - 1], hallKey = '', hallList = [];
+  $('#honorYears').innerHTML = years.map(y => {
+    const n = HONORS.filter(h => h.year === y).length;
+    return `<button class="hy-btn${y === hallYear ? ' on' : ''}" data-y="${esc(y)}" type="button"
+      aria-pressed="${y === hallYear}">${esc(y)}<i>${n}</i></button>`;
   }).join('');
 
   function renderHonors() {
-    const k = hallKey.trim().toLowerCase();
+    const norm = s => s.toLowerCase().replace(/\s+/g, '');
+    const k = norm(hallKey.trim());
     hallList = HONORS.filter(h =>
-      (hallYear === 'ALL' || h.year === hallYear) &&
-      (!k || (h.title + ' ' + h.category + ' ' + h.org).toLowerCase().includes(k)));
+      h.year === hallYear &&
+      (!k || norm(h.title + ' ' + h.category + ' ' + h.org).includes(k)));
     const groups = years.filter(y => hallList.some(h => h.year === y));
     $('#honorBoard').innerHTML = groups.length
       ? groups.map(y => {
@@ -464,7 +465,7 @@
             <div class="hy-group-head"><span class="hy-year mono">${esc(y)}</span>
               <span class="hy-line"></span><span class="hy-n mono">${list.length} 项记录</span></div>
             <div class="hy-grid">${list.map(h => `
-              <button class="hon-card" data-i="${hallList.indexOf(h)}" type="button"
+              <button class="hon-card${h.id === '2026-ai-super-individual' ? ' hon-poster' : ''}" data-i="${hallList.indexOf(h)}" type="button"
                 aria-label="查看 ${esc(h.title)} 的原件">
                 <div class="hon-thumb"><img src="${esc(h.thumb)}" alt="" loading="lazy"></div>
                 <div class="hon-meta"><span class="hon-year mono">${esc(h.year)}</span><span class="hon-cat">${esc(h.category)}</span></div>
@@ -508,9 +509,6 @@
     if (e.key === 'ArrowLeft') openHallCard(hallIdx - 1);
     if (e.key === 'ArrowRight') openHallCard(hallIdx + 1);
   });
-  $('#honorSummary').innerHTML = D.honorsSummary.map(h =>
-    `<div class="hs-item"><div class="hs-no">${esc(h.no)}</div><div><div class="hs-title">${esc(h.title)}</div><div class="hs-note">${esc(h.note)}</div></div></div>`).join('');
-
   /* ───────────────────────── 08 工具与方法：能力域卡 + 工具矩阵（重新设计） ───────────────────────── */
   const stackMax = Math.max(...D.stack.map(s => s.items.length));
   $('#stackFilter').innerHTML = ['全部', ...D.stack.map(s => s.group)].map((g, i) =>

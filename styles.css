@@ -1374,6 +1374,7 @@ body { overflow-x: clip; }
 .hon-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: .92;
   transition: transform .4s var(--ease), opacity .3s; }
 .hon-card:hover .hon-thumb img { transform: scale(1.06); opacity: 1; }
+.hon-poster .hon-thumb img { object-position: center top; }
 .hon-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 11px; }
 .hon-year { font-size: 9.5px; letter-spacing: .1em; color: var(--accent); }
 .hon-cat { font-size: 9px; color: var(--muted); border: 1px solid var(--line);
