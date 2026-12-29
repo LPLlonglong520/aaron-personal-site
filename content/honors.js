@@ -123,6 +123,17 @@ window.SITE_HONORS = [
   },
   {
     "year": "2026",
+    "id": "2026-ai-super-individual",
+    "title": "2026 AI 超级个体 · 第 35 期入选",
+    "category": "个人荣誉",
+    "src": "assets/honors/2026-ai-super-individual.webp",
+    "thumb": "assets/honors/thumb/2026-ai-super-individual.webp",
+    "em": "超",
+    "org": "安恒信息 · 营销中心",
+    "source": "2026 年荣誉材料"
+  },
+  {
+    "year": "2026",
     "id": "2026-first-digital-employee-scene",
     "title": "营销中心第一个超级数字员工 IP · 场景版",
     "category": "产品里程碑",
