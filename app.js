@@ -315,31 +315,22 @@
   });
   selectLifecycle(0);
 
-  /* ───────────────────────── 03 项目展台 ───────────────────────── */
+  /* ───────────────────────── 03 项目展台：五张卡按顺序一次性展示 ───────────────────────── */
   $('#showStage').innerHTML = D.projects.map((p, i) =>
-    `<div class="show-card" data-i="${i}"><div class="show-plate">
+    `<button class="show-card${i === 0 ? ' active' : ''}" data-i="${i}" type="button"
+       aria-pressed="${i === 0}" aria-label="查看 ${esc(p.name)} 的项目详情"><div class="show-plate">
        <div class="sp-no">${esc(p.no)}</div><div class="sp-name">${esc(p.name)}</div>
        <div class="sp-en">${esc(p.en)}</div>
        <div class="sp-role">${esc(p.summary)}</div><div class="sp-period">${esc(p.period)} · ${esc(p.role)}</div>
-       <div class="sp-line"></div></div></div>`).join('');
-  $('#showDots').innerHTML = D.projects.map((p, i) => `<button class="show-dot${i === 0 ? ' active' : ''}" data-i="${i}" type="button" aria-label="查看 ${esc(p.name)}"></button>`).join('');
+       <div class="sp-line"></div></div></button>`).join('');
   let showIdx = 0;
   function renderShow(i) {
     showIdx = (i + D.projects.length) % D.projects.length;
-    const stageW = $('#showStage').clientWidth || 900;
-    const gap = Math.min(205, stageW * .30);
-    const compact = stageW < 560;
     $$('.show-card').forEach((c, j) => {
-      const off = j - showIdx;
-      const parked = Math.abs(off) > (compact ? 1 : 2);
-      c.style.transform = `translateX(${off * gap}px) translateZ(${-Math.abs(off) * (compact ? 110 : 170)}px) rotateY(${off * -26}deg) scale(${1 - Math.abs(off) * .09})`;
-      c.style.opacity = parked ? 0 : (off === 0 ? 1 : (Math.abs(off) > 1 ? .28 : .5));
-      c.style.visibility = parked ? 'hidden' : 'visible';
-      c.style.filter = off === 0 ? 'none' : 'brightness(.6) saturate(.6)';
-      c.style.zIndex = 10 - Math.abs(off);
-      c.classList.toggle('active', off === 0);
+      const on = j === showIdx;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', on);
     });
-    $$('.show-dot').forEach(d => d.classList.toggle('active', +d.dataset.i === showIdx));
     const p = D.projects[showIdx];
     $('#showDetail').innerHTML = `
       <div class="sd-head"><span class="sd-no mono">${esc(p.no)}</span><h3>${esc(p.name)}</h3>
@@ -353,15 +344,11 @@
       <div class="sd-metrics">${p.metrics.map(m => `<div class="pm"><div class="pm-v">${esc(m.value)}</div><div class="pm-l">${esc(m.label)}</div></div>`).join('')}</div>`;
   }
   $$('.show-card').forEach(c => c.addEventListener('click', () => renderShow(+c.dataset.i)));
-  $$('.show-dot').forEach(d => d.addEventListener('click', () => renderShow(+d.dataset.i)));
-  $('#showPrev').addEventListener('click', () => renderShow(showIdx - 1));
-  $('#showNext').addEventListener('click', () => renderShow(showIdx + 1));
   $('#showStage').addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') { renderShow(showIdx - 1); e.preventDefault(); }
     if (e.key === 'ArrowRight') { renderShow(showIdx + 1); e.preventDefault(); }
   });
   renderShow(0);
-  addEventListener('resize', () => renderShow(showIdx));
 
   /* ───────────────────────── 04+ 高频技能 · 王牌功能 Tab ───────────────────────── */
   $('#skillTitle').textContent = D.skillHead.title;

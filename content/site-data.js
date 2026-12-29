@@ -16,8 +16,8 @@ window.SITE_DATA = {
     email: 'peilong.liu@foxmail.com',
     phone: '13336011475',
     city: '杭州',
-    updated: '2026-12-28',
-    version: 'v2.3'
+    updated: '2026-12-29',
+    version: 'v2.4'
   },
 
   /* 首屏关键数字：label / value / unit / note */

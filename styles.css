@@ -1190,3 +1190,127 @@ body { overflow-x: clip; }
   .skill-card { opacity: 1; transform: none; }
   .skill-card.in:hover { transform: none; }
 }
+
+/* ==========================================================================
+   v2.4 覆盖层 · 切换主题后的对比度检测修复 + 五个项目卡顺序平铺
+   1) 暗色主题下「全周期控制台」曾是白底白字（对比度 1.19:1），现同步转深
+   2) 次要文字 / 热度标签 / 图标字色统一加深或提亮，双主题均过 WCAG AA
+   3) 重点 AI 项目：5 张卡按 P—01 → P—05 一次性铺开，点击切换下方详情
+   ========================================================================== */
+
+/* ── 1. 暗色主题：硬编码浅色块全部同步 ── */
+[data-theme="dark"] .lc-console {
+  background: rgba(16, 26, 60, .90);
+  border-color: rgba(140, 165, 255, .24);
+}
+[data-theme="dark"] .soft-invert, [data-theme="dark"] .invert {
+  --accent: #9db0ff;
+  --accent-soft: rgba(157, 176, 255, .16);
+  --muted: #9aa9d0;
+  --ink-soft: #cbd6f5;
+}
+[data-theme="dark"] .console-bar { border-bottom-color: var(--line-soft); }
+[data-theme="dark"] .lcp-no, [data-theme="dark"] .lcp-tag, [data-theme="dark"] #cbStatus { color: var(--accent); }
+[data-theme="dark"] .tl-edu .tl-type { color: #b7a2ff; }
+[data-theme="dark"] .cc-team { background: rgba(18, 28, 66, .88); color: #d5dfff; }
+[data-theme="dark"] .cc-tag { background: rgba(18, 28, 66, .88); color: #b9c8ff; }
+
+/* ── 2. 次要文字 / 小标签：明暗两套都保证可读 ── */
+:root[data-theme="light"] { --muted: #5f6b8c; }
+[data-theme="light"] .soft-invert, [data-theme="light"] .invert, [data-theme="light"] .hall { --muted: #5f6b8c; }
+.cc-star { color: #966200; }
+[data-theme="dark"] .cc-star { color: #f3b544; }
+.cc-glyph { color: rgba(30, 52, 150, .82); text-shadow: 0 4px 18px rgba(255,255,255,.45); }
+.sk-glyph { color: #2542c7; }
+.skill-card[data-heat="火热"] .sk-glyph { color: #8f4409; }
+.skill-card[data-heat="热"] .sk-glyph { color: #6f4e00; }
+.skill-card[data-heat="日常"] .sk-glyph { color: #33436e; }
+.sk-boom { background: rgba(224,80,74,.12); color: #a92f2b; }
+.sk-hot { background: rgba(239,123,60,.14); color: #9c4d0c; }
+.sk-warm { background: rgba(224,167,44,.16); color: #7d5900; }
+.sk-daily { background: var(--accent-soft); color: #2b46c9; }
+.sk-legend-item.sk-boom b, .skill-card[data-heat="爆款"] .sk-flames { color: #a92f2b; }
+.sk-legend-item.sk-hot b, .skill-card[data-heat="火热"] .sk-flames { color: #9c4d0c; }
+.sk-legend-item.sk-warm b, .skill-card[data-heat="热"] .sk-flames { color: #7d5900; }
+.sk-legend-item.sk-daily b, .skill-card[data-heat="日常"] .sk-flames { color: #2b46c9; }
+.sk-legend-item span { color: var(--ink-soft); }
+[data-theme="dark"] .sk-boom { background: rgba(224,80,74,.20); color: #ff9a92; }
+[data-theme="dark"] .sk-hot { background: rgba(239,123,60,.20); color: #ffb579; }
+[data-theme="dark"] .sk-warm { background: rgba(224,167,44,.20); color: #ffd270; }
+[data-theme="dark"] .sk-daily { color: var(--accent); }
+[data-theme="dark"] .sk-legend-item.sk-boom b, [data-theme="dark"] .skill-card[data-heat="爆款"] .sk-flames { color: #ff9a92; }
+[data-theme="dark"] .sk-legend-item.sk-hot b, [data-theme="dark"] .skill-card[data-heat="火热"] .sk-flames { color: #ffb579; }
+[data-theme="dark"] .sk-legend-item.sk-warm b, [data-theme="dark"] .skill-card[data-heat="热"] .sk-flames { color: #ffd270; }
+[data-theme="dark"] .sk-legend-item.sk-daily b, [data-theme="dark"] .skill-card[data-heat="日常"] .sk-flames { color: #a9baff; }
+
+/* ── 3. 五个项目卡：顺序平铺，取消轮播/3D 展台 ── */
+.showcase { display: block; }
+.show-nav, .show-dots { display: none !important; }
+.show-stage {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+  height: auto; perspective: none; outline: none;
+}
+.show-card {
+  position: relative; left: auto; top: auto; right: auto;
+  width: 100%; height: 296px; margin-left: 0;
+  padding: 0; border: 0; background: transparent; color: inherit;
+  font: inherit; text-align: left;
+  transform: none; transform-style: flat;
+  transition: transform .32s var(--ease), filter .32s var(--ease);
+}
+.show-card:hover { transform: translateY(-6px); }
+.show-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 14px; }
+.show-plate { height: 100%; padding: 20px 18px; }
+.show-card.active .show-plate {
+  border-color: var(--accent);
+  background: linear-gradient(160deg, rgba(58,91,255,.10), var(--glass));
+  box-shadow: 0 18px 40px rgba(58,91,255,.20);
+}
+[data-theme="dark"] .show-card.active .show-plate {
+  background: linear-gradient(160deg, rgba(125,149,255,.16), var(--glass));
+  box-shadow: 0 18px 40px rgba(0,0,0,.34);
+}
+.sp-no { font-size: 9.5px; }
+.sp-name { font-size: clamp(17px, 1.55vw, 22px); line-height: 1.3; margin-top: 10px; letter-spacing: -.03em; }
+.sp-en { font-size: 8px; letter-spacing: .08em; line-height: 1.5; }
+.sp-role { font-size: 11px; line-height: 1.7; margin-top: 16px;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.sp-period { font-size: 9.5px; line-height: 1.5; margin-top: auto; }
+.sp-line { margin-top: 9px; }
+.show-hint { text-align: center; font-size: 9.5px; letter-spacing: .1em;
+  color: var(--accent); margin-top: 14px; opacity: .9; }
+.show-detail { margin-top: 22px; }
+@media (max-width: 1180px) {
+  .sp-name { font-size: 18px; }
+  .sp-en { letter-spacing: .03em; }
+}
+@media (max-width: 1100px) {
+  .show-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .show-card { height: 268px; }
+}
+@media (max-width: 900px) {
+  .show-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .show-stage { grid-template-columns: 1fr; height: auto; }
+  .show-card { width: 100%; margin-left: 0; height: 218px; }
+  .sp-role { -webkit-line-clamp: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .show-card:hover { transform: none; }
+}
+
+/* ── 4. 补掉审计里剩下的真实低对比点 ── */
+.hall { --hall-acc: #3a4fc4; --hall-dim: #5f6b8c; }
+.mq-core .mq-label, .mq-core em { color: rgba(255,255,255,.98) !important; }
+.tl-tag, .tl-type { color: #2b46c9; }
+.tl-edu .tl-type { color: #4b2bb8; }
+.banner-badge, .sp-en, .sd-en { color: var(--ink-soft); }
+[data-theme="dark"] .tl-tag, [data-theme="dark"] .tl-type { color: var(--accent); }
+[data-theme="dark"] .skill-section {
+  --muted: #a3b0d6; --ink-soft: #d2dcf7;
+  background: linear-gradient(180deg, rgba(58,91,255,.10), transparent 62%);
+}
+[data-theme="dark"] .sk-daily { color: #b9c8ff; }
+.sp-no, .sp-period, .sd-block h4 { color: #2b46c9; }
+[data-theme="dark"] .sp-no, [data-theme="dark"] .sp-period, [data-theme="dark"] .sd-block h4 { color: var(--accent); }
