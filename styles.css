@@ -1521,3 +1521,20 @@ body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .eff-card:hover { transform: none; }
 }
+
+/* ══════════════ v3.0 覆盖层：02 AI 能力 + 03 全周期 合并为「AI能力/全链路」 ══════════════
+   合并后仍是一个 section（一个折叠单元 / 一个导航 Tab），内部两块内容按「先 AI 能力、
+   后全链路」纵向排列；soft-invert 反色背景从 section 级收窄到 .lc-block，避免影响能力卡。 */
+.merged-chain > .sec-head { margin-bottom: clamp(22px, 2.6vw, 36px); }
+.lc-block {
+  margin-top: clamp(40px, 4.6vw, 68px);
+  padding: clamp(32px, 3.8vw, 60px) clamp(20px, 3vw, 46px);
+  border: 1px solid var(--line-soft);
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(42, 72, 170, .07);
+}
+.lc-block > .sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
+[data-theme="dark"] .lc-block { box-shadow: 0 18px 50px rgba(0, 0, 0, .28); }
+@media (max-width: 560px) {
+  .lc-block { margin-top: 30px; padding: 26px 16px; border-radius: 16px; }
+}

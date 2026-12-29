@@ -125,8 +125,9 @@
     <div class="eff" id="effSummary" data-reveal></div>
   </section>
 
-  <!-- ══ 03 AI 能力 ══ -->
-  <section class="section cap-section" id="capabilities" data-chapter="AI 能力">
+  <!-- ══ 02 AI能力/全链路（原 02 AI 能力 + 03 全周期 合并；先 AI 能力，后全链路） ══ -->
+  <section class="section cap-section merged-chain" id="capabilities" data-chapter="AI能力/全链路">
+    <div class="sec-head" data-reveal><span class="sec-no">02 / AI能力 / 全链路</span><span class="sec-line"></span><span class="sec-en mono">AI CAPABILITY / FULL CYCLE</span></div>
     <div class="cap-head">
       <div class="cap-title"><span class="cap-bar"></span><h2>AI 通用能力</h2><span class="cap-total mono" id="capTotal"></span></div>
       <div class="cap-right">
@@ -135,25 +136,24 @@
       </div>
     </div>
     <div class="cap-grid" id="capGrid"></div>
-  </section>
 
-  <!-- ══ 03 全周期链路：控制台 ══ -->
-  <section class="section soft-invert" id="lifecycle" data-chapter="全周期">
-    <div class="sec-head" data-reveal><span class="sec-no">03 / 全链路</span><span class="sec-line"></span><span class="sec-en mono">THE FULL CYCLE / CONTROL DESK</span></div>
-    <div class="lc-intro" data-reveal>
-      <h2 class="display-sm">把「一个人跑完」拆成可核对的七步。</h2>
-      <p>点选任一工位查看这一步做什么、拿什么证明。</p>
-    </div>
-    <div class="lc-machine" data-reveal>
-      <svg class="lc-wire-svg" id="lcWireSvg" preserveAspectRatio="none" aria-hidden="true">
-        <path id="lcWireBase" d=""></path><path id="lcWireFlow" d=""></path>
-      </svg>
-      <div class="lc-stations" id="lcStations" role="tablist" aria-label="全周期七个阶段，可点击切换"></div>
-      <div class="lc-click-hint mono">↑ 点击任一环节查看读数</div>
-    </div>
-    <div class="lc-console" id="lcConsole" role="tabpanel" data-reveal>
-      <div class="console-bar mono"><span class="cb-dot"></span><span>FULL-CYCLE ENGINE / STATION READOUT</span><span id="cbStatus">READY</span></div>
-      <div class="console-body" id="lcPanel"></div>
+    <div class="lc-block soft-invert" id="lifecycle">
+      <div class="sec-head" data-reveal><span class="sec-no">02 · 全链路</span><span class="sec-line"></span><span class="sec-en mono">THE FULL CYCLE / CONTROL DESK</span></div>
+      <div class="lc-intro" data-reveal>
+        <h2 class="display-sm">把「一个人跑完」拆成可核对的七步。</h2>
+        <p>点选任一工位查看这一步做什么、拿什么证明。</p>
+      </div>
+      <div class="lc-machine" data-reveal>
+        <svg class="lc-wire-svg" id="lcWireSvg" preserveAspectRatio="none" aria-hidden="true">
+          <path id="lcWireBase" d=""></path><path id="lcWireFlow" d=""></path>
+        </svg>
+        <div class="lc-stations" id="lcStations" role="tablist" aria-label="全周期七个阶段，可点击切换"></div>
+        <div class="lc-click-hint mono">↑ 点击任一环节查看读数</div>
+      </div>
+      <div class="lc-console" id="lcConsole" role="tabpanel" data-reveal>
+        <div class="console-bar mono"><span class="cb-dot"></span><span>FULL-CYCLE ENGINE / STATION READOUT</span><span id="cbStatus">READY</span></div>
+        <div class="console-body" id="lcPanel"></div>
+      </div>
     </div>
   </section>
 
