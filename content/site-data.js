@@ -17,7 +17,7 @@ window.SITE_DATA = {
     phone: '13336011475',
     city: '杭州',
     updated: '2026-12-29',
-    version: 'v2.4'
+    version: 'v2.5'
   },
 
   /* 首屏关键数字：label / value / unit / note */
@@ -135,11 +135,11 @@ window.SITE_DATA = {
     }
   ],
 
-  /* 高频技能 · 16 项王牌功能（《个人网站内容.docx》配套参考图）
+  /* 营销 AI 小秘 · 16 项王牌技能（随该项目详情一起展示，不再单独成章）
      按调用热度分四档，Tab 切换查看；不编造人像，用首字色块代替头像。 */
   skillHead: {
-    title: '高频技能 · 16 项王牌功能',
-    sub: '来自营销 AI 小秘的 25 个 AI 技能中，调用量 PV 超 1000 的 16 项。点击分类查看优秀技能。'
+    title: '营销 AI 小秘 · 16 项王牌技能',
+    sub: '来自这个项目 25 个 AI 技能中，调用量 PV 超 1000 的 16 项；按调用热度筛选查看。'
   },
   skillTabs: ['全部', '爆款', '火热', '热', '日常'],
   skillLegend: [
@@ -226,7 +226,6 @@ window.SITE_DATA = {
     { label: 'AI 能力', href: '#capabilities' },
     { label: '全周期', href: '#lifecycle' },
     { label: '重点 AI 项目', href: '#projects' },
-    { label: '王牌技能', href: '#skills' },
     { label: '教育背景', href: '#education' },
     { label: '工作经历', href: '#career' },
     { label: '荣誉展示', href: '#honors' },

@@ -1314,3 +1314,97 @@ body { overflow-x: clip; }
 [data-theme="dark"] .sk-daily { color: #b9c8ff; }
 .sp-no, .sp-period, .sd-block h4 { color: #2b46c9; }
 [data-theme="dark"] .sp-no, [data-theme="dark"] .sp-period, [data-theme="dark"] .sd-block h4 { color: var(--accent); }
+
+/* ==========================================================================
+   v2.5 覆盖层 · 王牌技能并入营销AI小秘 + 荣誉展示改年度平铺筛选
+   1) 16 项王牌技能不再单独成章，挂到「营销AI小秘」项目详情内
+   2) 荣誉殿堂取消 3D 环/旋转/时间轴，改按年度分组平铺 + 年度/名称筛选
+   ========================================================================== */
+
+/* ── 1. 项目详情内的技能面板 ── */
+.sd-skills[hidden] { display: none !important; }
+.sd-skills { margin-top: 30px; padding-top: 26px; border-top: 1px dashed var(--line); }
+.sd-skills-head { display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+.sd-skills-head h4 { font-size: clamp(17px, 1.7vw, 22px); font-weight: 750;
+  letter-spacing: -.02em; margin: 0; }
+.sd-skills-head p { font-size: 12px; color: var(--ink-soft); margin: 7px 0 0;
+  line-height: 1.8; max-width: 60em; }
+.sd-skills .skill-card { opacity: 1; transform: none; }
+
+/* ── 2. 荣誉筛选栏 ── */
+.honor-filter { display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin-top: 26px; padding: 13px 16px; border-radius: 14px;
+  background: var(--glass); border: 1px solid var(--glass-brd); box-shadow: var(--shadow); }
+.honor-years { display: flex; gap: 7px; flex-wrap: wrap; }
+.hy-btn { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px;
+  border-radius: 18px; border: 1px solid var(--line); background: transparent;
+  color: var(--ink-soft); font-size: 11.5px; white-space: nowrap; transition: .25s; }
+.hy-btn i { font-style: normal; font-size: 9.5px; padding: 1px 6px; border-radius: 9px;
+  background: var(--accent-soft); color: #2039b8; font-family: var(--font-mono); }
+.hy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.hy-btn.on { background: linear-gradient(110deg, #3a5bff, #6b5bff); color: #fff;
+  border-color: transparent; box-shadow: 0 6px 18px rgba(58,91,255,.26); }
+.hy-btn.on i { background: rgba(18,28,72,.45); color: #fff; }
+[data-theme="dark"] .hy-btn i { color: #b9c8ff; }
+.honor-search { display: flex; align-items: center; gap: 8px; margin-left: auto;
+  padding: 6px 13px; border-radius: 18px; border: 1px solid var(--line); background: var(--paper-2); }
+.honor-search .hs-ico { font-size: 14px; line-height: 1; color: var(--muted); }
+.honor-search input { border: 0; background: transparent; outline: none; padding: 0;
+  font-family: inherit; font-size: 11.5px; color: var(--ink); width: 168px; }
+.honor-search input::placeholder { color: var(--muted); }
+.honor-search:focus-within { border-color: var(--accent); }
+.honor-count { font-size: 10px; letter-spacing: .06em; color: var(--accent); white-space: nowrap; }
+
+/* ── 3. 按年度分组的平铺卡片 ── */
+.honor-board { margin-top: 22px; display: flex; flex-direction: column; gap: 26px; }
+.hy-group-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.hy-year { font-size: 17px; font-weight: 700; letter-spacing: .1em; color: var(--accent); }
+.hy-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.hy-n { font-size: 9.5px; letter-spacing: .1em; color: var(--muted); }
+.hy-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hon-card { display: flex; flex-direction: column; text-align: left; font: inherit; color: inherit;
+  padding: 12px 12px 14px; border-radius: 13px; background: var(--glass);
+  border: 1px solid var(--glass-brd); box-shadow: var(--shadow);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+.hon-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+.hon-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hon-thumb { height: 96px; border-radius: 9px; overflow: hidden;
+  background: var(--paper-2); border: 1px solid var(--line-soft); }
+.hon-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: .92;
+  transition: transform .4s var(--ease), opacity .3s; }
+.hon-card:hover .hon-thumb img { transform: scale(1.06); opacity: 1; }
+.hon-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 11px; }
+.hon-year { font-size: 9.5px; letter-spacing: .1em; color: var(--accent); }
+.hon-cat { font-size: 9px; color: var(--muted); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.hon-title { font-size: 12.5px; font-weight: 700; line-height: 1.55; color: var(--ink);
+  margin-top: 9px; min-height: 2.9em; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hon-org { font-size: 10px; color: var(--ink-soft); margin-top: 6px; line-height: 1.5; }
+.hon-open { margin-top: auto; padding-top: 10px; font-size: 9px;
+  letter-spacing: .08em; color: var(--accent); }
+.hon-empty { padding: 44px 20px; text-align: center; font-size: 12px;
+  color: var(--muted); border: 1px dashed var(--line); border-radius: 13px; }
+.honor-summary { margin-top: clamp(26px, 3.4vw, 46px); }
+
+/* ── 4. 暗色主题：小字提亮，保证 WCAG AA ── */
+[data-theme="dark"] .hon-cat, [data-theme="dark"] .hy-n,
+[data-theme="dark"] .hon-empty { color: var(--ink-soft); }
+[data-theme="dark"] .honor-search input::placeholder { color: var(--ink-soft); }
+
+/* ── 5. 响应式 ── */
+@media (max-width: 1180px) { .hy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px)  { .hy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .honor-filter { gap: 10px; padding: 12px; }
+  .honor-search { margin-left: 0; width: 100%; }
+  .honor-search input { width: 100%; flex: 1; }
+  .honor-count { margin-left: auto; }
+  .hy-grid { grid-template-columns: 1fr; }
+  .hon-thumb { height: 130px; }
+  .sd-skills { margin-top: 24px; padding-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hon-card:hover, .hon-card:hover .hon-thumb img { transform: none; }
+}

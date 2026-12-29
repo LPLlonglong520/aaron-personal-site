@@ -342,6 +342,9 @@
         <div class="sd-block sd-block-hi"><h4>03 / 运营效果</h4><p>${esc(p.results)}</p></div>
       </div>
       <div class="sd-metrics">${p.metrics.map(m => `<div class="pm"><div class="pm-v">${esc(m.value)}</div><div class="pm-l">${esc(m.label)}</div></div>`).join('')}</div>`;
+    /* 16 项王牌技能属于「营销AI小秘」，只在选中该项目时展开 */
+    const panel = $('#sdSkills');
+    if (panel) panel.hidden = p.id !== 'xiaomi';
   }
   $$('.show-card').forEach(c => c.addEventListener('click', () => renderShow(+c.dataset.i)));
   $('#showStage').addEventListener('keydown', e => {
@@ -350,14 +353,14 @@
   });
   renderShow(0);
 
-  /* ───────────────────────── 04+ 高频技能 · 王牌功能 Tab ───────────────────────── */
+  /* ───────────── 营销AI小秘 · 16 项王牌技能 Tab（挂在项目详情内） ───────────── */
   $('#skillTitle').textContent = D.skillHead.title;
   $('#skillSub').textContent = D.skillHead.sub;
   $('#skillTotal').textContent = D.skills.length + ' 项技能';
   $('#skillTabs').innerHTML = D.skillTabs.map((t, i) =>
     `<button class="sk-tab${i === 0 ? ' on' : ''}" data-t="${esc(t)}" type="button" role="tab" aria-selected="${i === 0}">${esc(t)}</button>`).join('');
   $('#skillGrid').innerHTML = D.skills.map(s => `
-    <article class="skill-card" data-heat="${esc(s.heat)}" data-reveal>
+    <article class="skill-card in" data-heat="${esc(s.heat)}">
       <span class="sk-badge sk-${esc({ '爆款': 'boom', '火热': 'hot', '热': 'warm', '日常': 'daily' }[s.heat])}">${esc(s.heat)}</span>
       <div class="sk-main"><span class="sk-glyph">${esc(s.glyph)}</span>
         <div class="sk-txt"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p></div></div>
@@ -367,12 +370,11 @@
     $$('#skillTabs .sk-tab').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); });
     b.classList.add('on'); b.setAttribute('aria-selected', 'true');
     const t = b.dataset.t;
-    $$('.skill-card').forEach(c => c.classList.toggle('hide', t !== '全部' && c.dataset.heat !== t));
-    $('#skillTotal').textContent = (t === '全部' ? D.skills.length : $$('.skill-card:not(.hide)').length) + ' 项技能';
+    $$('#skillGrid .skill-card').forEach(c => c.classList.toggle('hide', t !== '全部' && c.dataset.heat !== t));
+    $('#skillTotal').textContent = (t === '全部' ? D.skills.length : $$('#skillGrid .skill-card:not(.hide)').length) + ' 项技能';
   }));
   $('#skillLegend').innerHTML = `<span class="sk-legend-label mono">调用热度</span>` + D.skillLegend.map(l =>
     `<span class="sk-legend-item sk-${esc({ '爆款': 'boom', '火热': 'hot', '热': 'warm', '日常': 'daily' }[l.key])}"><b>${esc(l.key)}</b><span>${esc(l.note)}</span></span>`).join('');
-  $$('#skillGrid [data-reveal]').forEach(el => revealIO.observe(el));
 
   /* ───────────────────────── 三个效能总结（定位模块底部） ───────────────────────── */
   $('#effSummary').innerHTML = `<div class="eff-head"><span class="eff-title">三个效能总结</span><span class="eff-en mono">MEASURABLE DELTA</span></div>
@@ -404,34 +406,52 @@
   const tlIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting)), { threshold: .5 });
   $$('.tl-item').forEach(el => tlIO.observe(el));
 
-  /* ───────────────────────── 06 荣誉殿堂 3D 环 ───────────────────────── */
+  /* ───────────────────────── 07 荣誉展示：按年度平铺 + 年度 / 名称筛选 ───────────────────────── */
   const hallMask = $('#hallMask');
-  const years = ['2024', '2025', '2026'];
-  let hallYear = years[0], hallList = [];
-  $('#hallTimeline').innerHTML = years.map((y, i) => {
-    const n = HONORS.filter(h => h.year === y).length;
-    return `<div class="ht-item${i === 0 ? ' on' : ''}" data-y="${y}"><div class="y">${y}</div><div class="c">${n} 项记录</div></div>`;
+  const years = Array.from(new Set(HONORS.map(h => h.year))).sort();
+  let hallYear = 'ALL', hallKey = '', hallList = [];
+  $('#honorYears').innerHTML = ['ALL', ...years].map((y, i) => {
+    const n = y === 'ALL' ? HONORS.length : HONORS.filter(h => h.year === y).length;
+    return `<button class="hy-btn${i === 0 ? ' on' : ''}" data-y="${esc(y)}" type="button"
+      aria-pressed="${i === 0}">${y === 'ALL' ? '全部' : esc(y)}<i>${n}</i></button>`;
   }).join('');
 
-  const hallRing = createRing({
-    stage: $('#hallStage'), ring: $('#hallRing'), auto: reduced ? 0 : .055, minR: 250, maxR: 360, ratio: .3,
-    card: (h, i) => `<div class="hcard" data-i="${i}"><div class="hplate">
-        <div class="hy"><span>${esc(h.year)}</span><i>${esc(h.category)}</i></div>
-        <div class="hem">${esc(h.em)}</div>
-        <img class="hthumb" src="${esc(h.thumb)}" alt="" loading="lazy">
-        <h3>${esc(h.title)}</h3><div class="horg">${esc(h.org)}</div><div class="hglow"></div></div></div>`,
-    onPick: (i) => openHallCard(i)
-  });
-  function setHallYear(y) {
-    hallYear = y;
-    hallList = y === 'ALL' ? HONORS.slice() : HONORS.filter(h => h.year === y);
-    hallRing.build(hallList);
-    $$('.ht-item').forEach(x => x.classList.toggle('on', x.dataset.y === y));
+  function renderHonors() {
+    const k = hallKey.trim().toLowerCase();
+    hallList = HONORS.filter(h =>
+      (hallYear === 'ALL' || h.year === hallYear) &&
+      (!k || (h.title + ' ' + h.category + ' ' + h.org).toLowerCase().includes(k)));
+    const groups = years.filter(y => hallList.some(h => h.year === y));
+    $('#honorBoard').innerHTML = groups.length
+      ? groups.map(y => {
+          const list = hallList.filter(h => h.year === y);
+          return `<div class="hy-group">
+            <div class="hy-group-head"><span class="hy-year mono">${esc(y)}</span>
+              <span class="hy-line"></span><span class="hy-n mono">${list.length} 项记录</span></div>
+            <div class="hy-grid">${list.map(h => `
+              <button class="hon-card" data-i="${hallList.indexOf(h)}" type="button"
+                aria-label="查看 ${esc(h.title)} 的原件">
+                <div class="hon-thumb"><img src="${esc(h.thumb)}" alt="" loading="lazy"></div>
+                <div class="hon-meta"><span class="hon-year mono">${esc(h.year)}</span><span class="hon-cat">${esc(h.category)}</span></div>
+                <div class="hon-title">${esc(h.title)}</div>
+                <div class="hon-org">${esc(h.org)}</div>
+                <span class="hon-open mono">查看原件 ↗</span>
+              </button>`).join('')}</div></div>`;
+        }).join('')
+      : `<div class="hon-empty mono">没有匹配的荣誉记录，换个年度或关键词试试</div>`;
+    $('#honorCount').textContent = hallList.length + ' / ' + HONORS.length + ' 项记录';
   }
-  setHallYear(hallYear);
-  $$('.ht-item').forEach(x => x.addEventListener('click', () => setHallYear(x.dataset.y)));
-  $('#hallPrev').addEventListener('click', () => hallRing.nudge(.9));
-  $('#hallNext').addEventListener('click', () => hallRing.nudge(-.9));
+  $$('#honorYears .hy-btn').forEach(b => b.addEventListener('click', () => {
+    $$('#honorYears .hy-btn').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+    b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    hallYear = b.dataset.y; renderHonors();
+  }));
+  $('#honorSearch').addEventListener('input', e => { hallKey = e.target.value; renderHonors(); });
+  $('#honorBoard').addEventListener('click', e => {
+    const c = e.target.closest('.hon-card');
+    if (c) openHallCard(+c.dataset.i);
+  });
+  renderHonors();
 
   let hallIdx = 0;
   function openHallCard(i) {
