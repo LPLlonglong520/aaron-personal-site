@@ -346,7 +346,7 @@
        <div class="sp-role">${esc(p.summary)}</div><div class="sp-period">${esc(p.period)} · ${esc(p.role)}</div>
        <div class="sp-line"></div></div></button>`).join('');
   let showIdx = 0;
-  function renderShow(i) {
+  function renderShow(i, scroll) {
     showIdx = (i + D.projects.length) % D.projects.length;
     $$('.show-card').forEach((c, j) => {
       const on = j === showIdx;
@@ -362,16 +362,24 @@
         <div class="sd-block"><h4>01 / 我的职责</h4><p>${esc(p.duty)}</p></div>
         <div class="sd-block"><h4>02 / 员工能力</h4><p>${esc(p.features)}</p></div>
         <div class="sd-block sd-block-hi"><h4>03 / 运营效果</h4><p>${esc(p.results)}</p></div>
-      </div>
-      <div class="sd-metrics">${p.metrics.map(m => `<div class="pm"><div class="pm-v">${esc(m.value)}</div><div class="pm-l">${esc(m.label)}</div></div>`).join('')}</div>`;
+      </div>`;
+    /* ① 四项指标独立成块，放在详情与项目卡之上（v3.1：按 1→2→3 顺序） */
+    $('#sdMetrics').innerHTML = p.metrics.map(m =>
+      `<div class="pm"><div class="pm-v">${esc(m.value)}</div><div class="pm-l">${esc(m.label)}</div></div>`).join('');
     /* 16 项王牌技能属于「营销AI小秘」，只在选中该项目时展开 */
     const panel = $('#sdSkills');
     if (panel) panel.hidden = p.id !== 'xiaomi';
+    /* 卡片在章节底部：点完把上方联动结果带回视口，避免「点了看不到变化」 */
+    if (scroll) {
+      const r = $('#sdMetrics').getBoundingClientRect();
+      if (r.top < 70 || r.top > innerHeight * .8)
+        $('#sdMetrics').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    }
   }
-  $$('.show-card').forEach(c => c.addEventListener('click', () => renderShow(+c.dataset.i)));
+  $$('.show-card').forEach(c => c.addEventListener('click', () => renderShow(+c.dataset.i, true)));
   $('#showStage').addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') { renderShow(showIdx - 1); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { renderShow(showIdx + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { renderShow(showIdx - 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { renderShow(showIdx + 1, true); e.preventDefault(); }
   });
   renderShow(0);
 

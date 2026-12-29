@@ -1538,3 +1538,12 @@ body { overflow-x: clip; }
 @media (max-width: 560px) {
   .lc-block { margin-top: 30px; padding: 26px 16px; border-radius: 16px; }
 }
+
+/* ══════════════ v3.1 覆盖层：04 重点 AI 项目按 ① 指标 → ② 详情 → ③ 五卡 排序 ══════════════ */
+#sdMetrics { margin: 0 0 20px; }
+.show-detail { margin-top: 0; padding-top: 0; border-top: 0; }
+.show-hint { margin: clamp(28px, 3.4vw, 46px) 0 14px; }
+@media (max-width: 560px) {
+  #sdMetrics { margin-bottom: 14px; }
+  .show-hint { margin-top: 24px; }
+}

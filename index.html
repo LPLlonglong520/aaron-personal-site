@@ -161,10 +161,10 @@
   <section class="section" id="projects" data-chapter="重点 AI 项目">
     <div class="sec-head" data-reveal><span class="sec-no">04 / 重点 AI 项目</span><span class="sec-line"></span><span class="sec-en mono">FIVE AI PRODUCTS / SHOWCASE</span></div>
     <div class="proj-intro" data-reveal><h2 class="display-sm">五个 AI 项目，一条全周期主线。</h2><p>按「我的职责 → 员工能力 → 运营效果」逐项核对。</p></div>
-    <div class="showcase" data-reveal>
-      <div class="show-stage" id="showStage" role="group" aria-label="五个重点 AI 项目，按顺序排列"></div>
-    </div>
-    <div class="show-hint mono">↑ 点击任一项目卡，下方逐项核对「我的职责 → 员工能力 → 运营效果」；选中「营销AI小秘」展开其 16 项王牌技能</div>
+    <!-- ① 四项指标：随下方所选项目联动 -->
+    <div class="sd-metrics" id="sdMetrics" data-reveal></div>
+
+    <!-- ② 项目详情：我的职责 → 员工能力 → 运营效果 -->
     <div class="show-detail" id="showDetail" data-reveal></div>
 
     <!-- 16 项王牌技能归属「营销AI小秘」，仅在该项目选中时展开 -->
@@ -176,6 +176,12 @@
       <div class="skill-tabs" id="skillTabs" role="tablist" aria-label="按调用热度筛选技能"></div>
       <div class="skill-grid" id="skillGrid"></div>
       <div class="skill-legend" id="skillLegend"></div>
+    </div>
+
+    <!-- ③ 五张项目卡：点击后上方指标与详情同步切换 -->
+    <div class="show-hint mono">↓ 点击任一项目卡，上方指标与详情同步切换；选中「营销AI小秘」还会展开其 16 项王牌技能</div>
+    <div class="showcase" data-reveal>
+      <div class="show-stage" id="showStage" role="group" aria-label="五个重点 AI 项目，按顺序排列"></div>
     </div>
   </section>
 
