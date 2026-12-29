@@ -17,7 +17,7 @@ window.SITE_DATA = {
     phone: '13336011475',
     city: '杭州',
     updated: '2026-12-29',
-    version: 'v2.6'
+    version: 'v2.7'
   },
 
   /* 首屏关键数字：label / value / unit / note */
@@ -257,9 +257,11 @@ window.SITE_DATA = {
     ]
   },
 
+  /* 联系 · 按 2026-12-29 截图红字批注原文落位：
+     岗位行 = 匹配岗位口径；底部一行 = 电话 · 杭州 · 邮箱，不再写简历提供说明。 */
   contact: {
     eyebrow: 'GET IN TOUCH',
-    lead: '求职中 · AI 产品经理 / AI 应用落地 / FDE 相关岗位',
-    note: '完整简历可另行提供（PDF / 在线版）'
+    lead: '匹配岗位：AI产品经理/AI应用落地/FDE相关岗位',
+    note: '邮箱（peilong.liu@foxmail.com）'
   }
 };
