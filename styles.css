@@ -1408,3 +1408,34 @@ body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .hon-card:hover, .hon-card:hover .hon-thumb img { transform: none; }
 }
+
+/* ==========================================================================
+   v2.6 覆盖层 · 每个模块可收起
+   右上角「收起 ⌃」胶囊 + 收起态折叠条；导航/检索/hash 定位自动展开
+   ========================================================================== */
+.sec-fold-btn { position: absolute; z-index: 15; top: clamp(10px, 1.8vw, 22px);
+  right: clamp(24px, 5vw, 82px); padding: 5px 13px; border-radius: 20px;
+  border: 1px solid var(--line); background: var(--glass); color: var(--ink-soft);
+  font-size: 10px; letter-spacing: .06em; backdrop-filter: blur(10px); transition: .25s; }
+.sec-fold-btn:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow); }
+.sec-fold-btn:focus-visible, .sfb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sec-fold-bar { display: none; align-items: center; gap: 14px; width: 100%; padding: 3px 0; }
+.section.collapsed { padding-top: 16px; padding-bottom: 16px; }
+.hero.collapsed { min-height: 0; } /* 首屏原有 min-height:100vh，收起时必须让位 */
+.section.collapsed > *:not(.sec-fold-bar) { display: none !important; }
+.section.collapsed > .sec-fold-bar { display: flex; }
+.sfb-no { font-size: 10px; letter-spacing: .08em; color: var(--accent); }
+.sfb-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+.sfb-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.sfb-state { font-size: 9.5px; letter-spacing: .1em; color: var(--muted); }
+.sfb-btn { padding: 5px 14px; border-radius: 18px; border: 1px solid var(--line);
+  background: var(--glass); color: var(--accent); font-size: 10.5px;
+  letter-spacing: .06em; white-space: nowrap; transition: .25s; }
+.sfb-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+[data-theme="dark"] .sfb-state { color: var(--ink-soft); }
+[data-theme="dark"] .sec-fold-btn:hover { color: var(--accent); }
+@media (max-width: 560px) {
+  .sec-fold-btn { right: 16px; top: 8px; padding: 4px 10px; font-size: 9.5px; }
+  .sfb-state { display: none; }
+  .sfb-name { font-size: 12.5px; }
+}

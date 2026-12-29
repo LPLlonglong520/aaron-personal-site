@@ -157,6 +157,7 @@
     if (!el) return;
     e.preventDefault();
     $$('.tb-tab, .mt-tab').forEach(x => x.classList.toggle('active', x.dataset.target === id));
+    unfold(el); /* 目标章节若已收起，先展开再定位 */
     el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     try { history.replaceState(null, '', '#' + id); } catch (err) {}
   }));
@@ -176,7 +177,9 @@
       : `<div class="tb-res empty">没有匹配的章节</div>`;
     searchBox.hidden = false;
     $$('.tb-res[data-go]', searchBox).forEach(b => b.addEventListener('click', () => {
-      document.getElementById(b.dataset.go).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      const t = document.getElementById(b.dataset.go);
+      unfold(t); /* 检索结果若落在已收起章节，自动展开 */
+      t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
       searchBox.hidden = true; searchInput.value = '';
     }));
   }
@@ -520,6 +523,47 @@
     const b = $('#copyBtn'); b.textContent = ok ? '已复制 ✓' : '请手动复制'; b.classList.add('done');
     setTimeout(() => { b.textContent = '复制邮箱'; b.classList.remove('done'); }, 1800);
   });
+
+  /* ───────────────────────── 章节折叠 · 每个模块可收起 ───────────────────────── */
+  /* 展开指定章节（导航 Tab / 站内检索 / hash 直达时调用） */
+  function unfold(sec) {
+    if (!sec || !sec.classList.contains('collapsed')) return;
+    sec.classList.remove('collapsed');
+    const b = $('.sec-fold-btn', sec);
+    if (b) { b.textContent = '收起 ⌃'; b.setAttribute('aria-expanded', 'true'); }
+    onScroll();
+  }
+  sections.forEach((sec, i) => {
+    const name = sec.dataset.chapter || sec.id;
+    const btn = document.createElement('button');
+    btn.className = 'sec-fold-btn mono';
+    btn.type = 'button';
+    btn.textContent = '收起 ⌃';
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-label', '收起「' + name + '」模块');
+    btn.addEventListener('click', () => {
+      const on = sec.classList.toggle('collapsed');
+      btn.textContent = on ? '展开 ⌄' : '收起 ⌃';
+      btn.setAttribute('aria-expanded', String(!on));
+      btn.setAttribute('aria-label', (on ? '展开' : '收起') + '「' + name + '」模块');
+      onScroll();
+    });
+    sec.appendChild(btn);
+
+    const bar = document.createElement('div');
+    bar.className = 'sec-fold-bar';
+    bar.innerHTML = `<span class="sfb-no mono">${String(i).padStart(2, '0')}</span>
+      <span class="sfb-name">${esc(name)}</span><span class="sfb-line"></span>
+      <span class="sfb-state mono">已收起</span>
+      <button class="sfb-btn mono" type="button" aria-label="展开「${esc(name)}」模块">展开 ⌄</button>`;
+    $('.sfb-btn', bar).addEventListener('click', () => btn.click());
+    sec.appendChild(bar);
+  });
+  /* 带 hash 直接打开时，目标章节保持展开 */
+  if (location.hash) {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t && t.classList) unfold(t);
+  }
 
   onScroll();
 })();

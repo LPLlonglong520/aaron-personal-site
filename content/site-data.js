@@ -17,7 +17,7 @@ window.SITE_DATA = {
     phone: '13336011475',
     city: '杭州',
     updated: '2026-12-29',
-    version: 'v2.5'
+    version: 'v2.6'
   },
 
   /* 首屏关键数字：label / value / unit / note */
