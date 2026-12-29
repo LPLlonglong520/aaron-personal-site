@@ -17,16 +17,18 @@ window.SITE_DATA = {
     phone: '13336011475',
     city: '杭州',
     updated: '2026-12-29',
-    version: 'v2.8'
+    version: 'v2.9'
   },
 
   /* 首屏关键数字：label / value / unit / note */
+  /* 大指标卡 · tone / icon 只控制视觉，不改文案口径
+     tone: blue | violet | amber | cyan | green；icon 见 app.js 的 ICONS */
   heroStats: [
-    { value: 7, suffix: '年', label: '数字化产品经验', note: '2019 — 至今' },
-    { value: 3, suffix: '年+', label: '企业级 AI 应用落地', note: '从功能交付到体系化建设' },
-    { value: 5, suffix: '个', label: '重点 AI 项目', note: '市场 / 招投标 / 小秘 / 渠道 / 售前' },
-    { value: 100, suffix: '%', label: '一线用户覆盖', note: '数字员工' },
-    { value: 20, suffix: '场', label: 'AI 应用赋能培训', note: '覆盖 32 个区域' }
+    { value: 7, suffix: '年', label: '数字化产品经验', note: '2019 — 至今', tone: 'blue', icon: 'clock' },
+    { value: 3, suffix: '年+', label: '企业级 AI 应用落地', note: '从功能交付到体系化建设', tone: 'violet', icon: 'layers' },
+    { value: 5, suffix: '个', label: '重点 AI 项目', note: '市场 / 招投标 / 小秘 / 渠道 / 售前', tone: 'amber', icon: 'grid' },
+    { value: 100, suffix: '%', label: '一线用户覆盖', note: '数字员工', tone: 'cyan', icon: 'users' },
+    { value: 20, suffix: '场', label: 'AI 应用赋能培训', note: '覆盖 32 个区域', tone: 'green', icon: 'board' }
   ],
 
   /* 一句锚点 + 定位说明（AI 超级个体章节） */
@@ -169,9 +171,9 @@ window.SITE_DATA = {
 
   /* 三个效能总结（放在 AI 超级个体模块底部，紧凑展示） */
   impact: [
-    { no: 'I—01', label: '研发效能', ratio: '-83%', from: '12 人周', to: '2 人周', text: '行销数字员工：1 人 + AI 替代五岗位接力' },
-    { no: 'I—02', label: '业务效能', ratio: '120×', from: '2–3 小时', to: '1 分钟', text: 'AI 招投标：跨平台检索到 1 分钟命中' },
-    { no: 'I—03', label: '分析效能', ratio: '-70%', from: '10 天 1 版', to: '3 天 32 份', text: 'AI 市场空间：把分析方法做成框架' }
+    { no: 'I—01', label: '研发效能', ratio: '-83%', from: '12 人周', to: '2 人周', text: '行销数字员工：1 人 + AI 替代五岗位接力', tone: 'blue', icon: 'code' },
+    { no: 'I—02', label: '业务效能', ratio: '120×', from: '2–3 小时', to: '1 分钟', text: 'AI 招投标：跨平台检索到 1 分钟命中', tone: 'violet', icon: 'bolt' },
+    { no: 'I—03', label: '分析效能', ratio: '-70%', from: '10 天 1 版', to: '3 天 32 份', text: 'AI 市场空间：把分析方法做成框架', tone: 'amber', icon: 'chart' }
   ],
 
   /* 教育背景 与 工作经历 —— 按文档要求分成两个独立章节 */

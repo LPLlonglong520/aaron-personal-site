@@ -1439,3 +1439,85 @@ body { overflow-x: clip; }
   .sfb-state { display: none; }
   .sfb-name { font-size: 12.5px; }
 }
+
+/* ==========================================================================
+   v2.9 覆盖层 · 大指标卡对齐参考 UI
+   参考「AI 人才盘点」：彩色柔光顶 + 线性图标 + 彩色标签 + 大数字 + 小单位
+   参考「三个效能总结」示例：说明行 + 前后对比保留
+   作用范围：首屏 5 个关键数字、AI 超级个体底部 3 张效能卡
+   ========================================================================== */
+:root {
+  --tone-blue: #3a5bff;   --tone-blue-soft: rgba(58,91,255,.13);
+  --tone-violet: #6d43e8; --tone-violet-soft: rgba(123,92,255,.13);
+  --tone-amber: #b45309;  --tone-amber-soft: rgba(240,150,60,.17);
+  --tone-cyan: #0e7490;   --tone-cyan-soft: rgba(40,170,220,.15);
+  --tone-green: #0f7a58;  --tone-green-soft: rgba(45,190,140,.15);
+}
+[data-theme="dark"] {
+  --tone-blue: #9db0ff;   --tone-blue-soft: rgba(125,149,255,.20);
+  --tone-violet: #c0a6ff; --tone-violet-soft: rgba(160,130,255,.20);
+  --tone-amber: #ffc078;  --tone-amber-soft: rgba(240,160,70,.20);
+  --tone-cyan: #8fd8f0;   --tone-cyan-soft: rgba(70,190,235,.20);
+  --tone-green: #8ee0bd;  --tone-green-soft: rgba(60,200,150,.20);
+}
+[data-tone="blue"]   { --tone: var(--tone-blue);   --tone-soft: var(--tone-blue-soft); }
+[data-tone="violet"] { --tone: var(--tone-violet); --tone-soft: var(--tone-violet-soft); }
+[data-tone="amber"]  { --tone: var(--tone-amber);  --tone-soft: var(--tone-amber-soft); }
+[data-tone="cyan"]   { --tone: var(--tone-cyan);   --tone-soft: var(--tone-cyan-soft); }
+[data-tone="green"]  { --tone: var(--tone-green);  --tone-soft: var(--tone-green-soft); }
+.metric-ico { width: 18px; height: 18px; display: block; }
+
+/* ── 标题：彩色竖条（对齐参考图「AI 人才盘点」） ── */
+.eff-head { align-items: center; gap: 12px; margin-bottom: 16px; }
+.eff-title { position: relative; padding-left: 13px; font-size: 15px; }
+.eff-title::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 4px; height: 17px; border-radius: 3px;
+  background: linear-gradient(180deg, #3a5bff, #7b5cff); }
+[data-theme="dark"] .eff-title::before { background: linear-gradient(180deg, #8ea3ff, #c0a6ff); }
+
+/* ── 效能三卡：由「左数字 / 右文字」改为居中纵向彩卡 ── */
+.eff-grid { gap: 14px; }
+.eff-card { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 22px 18px 18px; border-radius: 16px; overflow: hidden;
+  background: var(--glass); border: 1px solid var(--glass-brd);
+  box-shadow: var(--shadow); backdrop-filter: blur(12px);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.eff-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.eff-halo { position: absolute; inset: 0 0 auto; height: 86px; pointer-events: none;
+  background: radial-gradient(125% 100% at 50% 0%, var(--tone-soft), transparent 72%); }
+.eff-ico { position: relative; display: grid; place-items: center; width: 34px; height: 34px;
+  margin-bottom: 9px; border-radius: 10px; color: var(--tone); background: var(--tone-soft); }
+.eff-label { position: relative; font-size: 12.5px; font-weight: 700; color: var(--tone); }
+.eff-figure { position: relative; display: flex; align-items: baseline; justify-content: center;
+  gap: 2px; margin: 4px 0 0; }
+.eff-ratio { grid-row: auto; font-family: var(--font-mono); font-size: clamp(30px, 3.3vw, 42px);
+  font-weight: 800; color: var(--ink); letter-spacing: -.055em; line-height: 1.12; }
+.eff-unit { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--tone); }
+.eff-text { position: relative; font-size: 11.5px; color: var(--ink-soft); margin-top: 7px; line-height: 1.65; }
+.eff-delta { position: relative; margin-top: 8px; font-size: 10px; }
+.eff-delta i, .eff-delta b { color: var(--tone); }
+
+/* ── 首屏 5 个关键数字：同一套视觉语言，保持原有列数响应式 ── */
+.hero-stats { gap: 10px; background: transparent; border: 0; border-radius: 0; overflow: visible; }
+.hstat, .hstat:nth-child(3), .hstat:nth-child(n+3), .hstat:nth-child(n+4), .hstat:nth-child(2n) {
+  border-right: 1px solid var(--glass-brd); border-top: 0; }
+.hero-stats .hstat { position: relative; display: flex; flex-direction: column; align-items: flex-start;
+  padding: 17px 14px 15px; border: 1px solid var(--glass-brd); border-radius: 14px;
+  background: var(--glass); box-shadow: var(--shadow); overflow: hidden; }
+.hero-stats .hstat::before { content: ""; position: absolute; inset: 0 0 auto; height: 62px;
+  pointer-events: none; background: radial-gradient(120% 100% at 50% 0%, var(--tone-soft), transparent 74%); }
+.hstat-ico { position: relative; display: grid; place-items: center; width: 28px; height: 28px;
+  margin-bottom: 9px; border-radius: 9px; color: var(--tone); background: var(--tone-soft); }
+.hstat-ico .metric-ico { width: 15px; height: 15px; }
+.hstat-val, .hstat-label, .hstat-note { position: relative; }
+.hstat-val { font-size: clamp(24px, 2.8vw, 38px); }
+.hstat-val .sfx { color: var(--tone); }
+.hstat-label { color: var(--tone); font-size: 11.5px; }
+@media (max-width: 560px) {
+  .hero-stats { gap: 8px; }
+  .hero-stats .hstat { padding: 14px 11px 13px; }
+  .eff-card { padding: 18px 14px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eff-card:hover { transform: none; }
+}

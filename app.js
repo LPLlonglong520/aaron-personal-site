@@ -12,6 +12,23 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+  /* 大指标卡 · 线性图标，颜色继承卡片的 tone（参考「AI 人才盘点」卡片 UI） */
+  const ICONS = {
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    layers: '<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    grid: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
+    users: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.2 2.5-5.6 5.5-5.6s5.5 2.4 5.5 5.6"/><path d="M16 5.4a3.2 3.2 0 0 1 0 6M17.2 14.6c2.3.5 3.8 2.5 3.8 5.4"/>',
+    board: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    code: '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.8 4l-3.6 16"/>',
+    bolt: '<path d="M13 2.5 4.5 13.5H10l-1 8 8.5-11H12l1-8z"/>',
+    chart: '<path d="M3 20h18M6.5 17v-5M11.5 17V7M16.5 17v-8"/>'
+  };
+  const iconSvg = (k) => `<svg class="metric-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.grid}</svg>`;
+  const splitRatio = (s) => {
+    const unit = String(s).replace(/[\d.\-]/g, '');
+    return { value: String(s).slice(0, String(s).length - unit.length), unit };
+  };
+
   /* ───────────────────────── 主题 ───────────────────────── */
   const themeBtns = [$('#themeBtn'), $('#themeBtnM'), $('#themeBtnR')].filter(Boolean);
   function setTheme(t) {
@@ -131,7 +148,9 @@
   $('#heroSubline').textContent = D.meta.subline;
   $('#railVer') && ($('#railVer').textContent = D.meta.version + ' / ' + D.meta.updated.slice(0, 4));
   $('#heroStats').innerHTML = D.heroStats.map(s =>
-    `<div class="hstat"><div class="hstat-val"><span data-count="${s.value}">0</span><span class="sfx">${esc(s.suffix)}</span></div><div class="hstat-label">${esc(s.label)}</div><div class="hstat-note">${esc(s.note)}</div></div>`).join('');
+    `<div class="hstat" data-tone="${esc(s.tone || 'blue')}"><div class="hstat-ico">${iconSvg(s.icon)}</div>
+      <div class="hstat-val"><span data-count="${s.value}">0</span><span class="sfx">${esc(s.suffix)}</span></div>
+      <div class="hstat-label">${esc(s.label)}</div><div class="hstat-note">${esc(s.note)}</div></div>`).join('');
 
   const heroRing = createRing({
     stage: $('#orbitStage'), ring: $('#orbitRing'), auto: reduced ? 0 : .045, minR: 210, maxR: 250, ratio: .6,
@@ -381,11 +400,16 @@
 
   /* ───────────────────────── 三个效能总结（定位模块底部） ───────────────────────── */
   $('#effSummary').innerHTML = `<div class="eff-head"><span class="eff-title">三个效能总结</span><span class="eff-en mono">MEASURABLE DELTA</span></div>
-    <div class="eff-grid">${D.impact.map(a => `
-      <div class="eff-card"><div class="eff-ratio">${esc(a.ratio)}</div>
+    <div class="eff-grid">${D.impact.map(a => {
+      const r = splitRatio(a.ratio);
+      return `<div class="eff-card" data-tone="${esc(a.tone || 'blue')}">
+        <div class="eff-halo" aria-hidden="true"></div>
+        <div class="eff-ico">${iconSvg(a.icon)}</div>
         <div class="eff-label">${esc(a.label)}</div>
+        <div class="eff-figure"><span class="eff-ratio">${esc(r.value)}</span><span class="eff-unit">${esc(r.unit)}</span></div>
         <div class="eff-text">${esc(a.text)}</div>
-        <div class="eff-delta mono"><span>${esc(a.from)}</span><i>→</i><b>${esc(a.to)}</b></div></div>`).join('')}</div>`;
+        <div class="eff-delta mono"><span>${esc(a.from)}</span><i>→</i><b>${esc(a.to)}</b></div></div>`;
+    }).join('')}</div>`;
 
   /* ───────────────────────── 05/06 教育背景 与 工作经历（两个独立章节） ───────────────────────── */
   function renderTimeline(list, targetId, type) {
