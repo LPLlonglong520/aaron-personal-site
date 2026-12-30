@@ -362,7 +362,7 @@
        <div class="sp-role">${esc(p.summary)}</div><div class="sp-period">${esc(p.period)} · ${esc(p.role)}</div>
        <div class="sp-line"></div><span class="sp-view">查看项目详情 <b>↗</b></span></div></button>`).join('');
   let showIdx = 0;
-  function renderShow(i, scroll) {
+  function renderShow(i) {
     showIdx = (i + D.projects.length) % D.projects.length;
     $$('.show-card').forEach((c, j) => {
       const on = j === showIdx;
@@ -393,14 +393,36 @@
     /* 16 项王牌技能属于「营销AI小秘」，只在选中该项目时展开 */
     const panel = $('#sdSkills');
     if (panel) panel.hidden = p.id !== 'xiaomi';
-    /* 卡片在章节底部：点完把上方联动结果带回视口，避免「点了看不到变化」 */
-    if (scroll) {
-      const r = $('#sdMetrics').getBoundingClientRect();
-      if (r.top < 70 || r.top > innerHeight * .8)
-        $('#sdMetrics').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-    }
   }
-  $$('.show-card').forEach(c => c.addEventListener('click', () => renderShow(+c.dataset.i, true)));
+  const projectMask = $('#projectMask');
+  let projectReturnFocus = null;
+  function openProject(i, trigger) {
+    renderShow(i);
+    projectReturnFocus = trigger;
+    projectMask.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('.project-dialog-body').scrollTop = 0;
+    $('#projectClose').focus();
+  }
+  function closeProject() {
+    projectMask.hidden = true;
+    document.body.style.overflow = '';
+    if (projectReturnFocus) projectReturnFocus.focus();
+  }
+  $$('.show-card').forEach(c => c.addEventListener('click', () => openProject(+c.dataset.i, c)));
+  $('#projectClose').addEventListener('click', closeProject);
+  projectMask.addEventListener('click', e => { if (e.target === projectMask) closeProject(); });
+  addEventListener('keydown', e => {
+    if (projectMask.hidden || !shotMask.hidden) return;
+    if (e.key === 'Escape') closeProject();
+    if (e.key === 'Tab') {
+      const f = $$('#projectMask button:not([hidden])').filter(el => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+      else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+    }
+  });
 
   /* 应用截图灯箱：支持遮罩 / Esc 关闭与左右切换 */
   const shotMask = $('#shotMask');
@@ -420,7 +442,7 @@
     shotReturnFocus = trigger; renderShot();
     shotMask.hidden = false; document.body.style.overflow = 'hidden'; $('#shotClose').focus();
   }
-  function closeShot() { shotMask.hidden = true; document.body.style.overflow = ''; if (shotReturnFocus) shotReturnFocus.focus(); }
+  function closeShot() { shotMask.hidden = true; document.body.style.overflow = projectMask.hidden ? '' : 'hidden'; if (shotReturnFocus) shotReturnFocus.focus(); }
   function stepShot(d) { shotIdx = (shotIdx + d + shotList.length) % shotList.length; renderShot(); }
   $('#showDetail').addEventListener('click', e => {
     const b = e.target.closest('.app-shot'); if (b) openShot(+b.dataset.shot, b);
@@ -443,10 +465,6 @@
     }
   });
 
-  $('#showStage').addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') { renderShow(showIdx - 1, true); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { renderShow(showIdx + 1, true); e.preventDefault(); }
-  });
   renderShow(0);
 
   /* ───────────── 营销AI小秘 · 16 项王牌技能 Tab（挂在项目详情内） ───────────── */

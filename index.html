@@ -194,30 +194,33 @@
   <!-- ══ 04 重点 AI 项目 ══ -->
   <section class="section" id="projects" data-chapter="重点 AI 项目">
     <div class="sec-head" data-reveal><span class="sec-no">04 / 重点 AI 项目</span><span class="sec-line"></span><span class="sec-en mono">FIVE AI PRODUCTS / SHOWCASE</span></div>
-    <div class="proj-intro" data-reveal><h2 class="display-sm">五个 AI 项目，一条全周期主线。</h2><p>按「我的职责 → 员工能力 → 运营效果」逐项核对。</p></div>
-    <!-- ① 四项指标：随下方所选项目联动 -->
-    <div class="sd-metrics" id="sdMetrics" data-reveal></div>
-
-    <!-- ② 项目详情：我的职责 → 员工能力 → 运营效果 -->
-    <div class="show-detail" id="showDetail" data-reveal></div>
-
-    <!-- 16 项王牌技能归属「营销AI小秘」，仅在该项目选中时展开 -->
-    <div class="sd-skills" id="sdSkills" hidden>
-      <div class="sd-skills-head" data-reveal>
-        <div><h4 class="display-sm" id="skillTitle"></h4><p id="skillSub"></p></div>
-        <span class="skill-count mono" id="skillTotal"></span>
-      </div>
-      <div class="skill-tabs" id="skillTabs" role="tablist" aria-label="按调用热度筛选技能"></div>
-      <div class="skill-grid" id="skillGrid"></div>
-      <div class="skill-legend" id="skillLegend"></div>
-    </div>
-
-    <!-- ③ 五张项目卡：点击后上方指标与详情同步切换 -->
-    <div class="show-hint mono">↓ 点击任一项目卡，查看项目简介、我的职责、员工能力与运营效果；选中「营销AI小秘」可展开 16 项王牌技能</div>
     <div class="showcase" data-reveal>
-      <div class="show-stage" id="showStage" role="group" aria-label="五个重点 AI 项目，按顺序排列"></div>
+      <div class="show-stage" id="showStage" role="group" aria-label="五个重点 AI 项目，按顺序排列，点击查看详情"></div>
     </div>
   </section>
+
+  <!-- 项目详情弹窗：页面默认只展示五张项目卡 -->
+  <div class="project-mask" id="projectMask" hidden>
+    <div class="project-dialog" role="dialog" aria-modal="true" aria-labelledby="projectDialogTitle">
+      <div class="project-dialog-bar">
+        <span class="mono" id="projectDialogTitle">项目详情 / PROJECT DETAIL</span>
+        <button class="project-close" id="projectClose" type="button" aria-label="关闭项目详情">关闭 ×</button>
+      </div>
+      <div class="project-dialog-body">
+        <div class="sd-metrics" id="sdMetrics"></div>
+        <div class="show-detail" id="showDetail"></div>
+        <div class="sd-skills" id="sdSkills" hidden>
+          <div class="sd-skills-head">
+            <div><h4 class="display-sm" id="skillTitle"></h4><p id="skillSub"></p></div>
+            <span class="skill-count mono" id="skillTotal"></span>
+          </div>
+          <div class="skill-tabs" id="skillTabs" role="tablist" aria-label="按调用热度筛选技能"></div>
+          <div class="skill-grid" id="skillGrid"></div>
+          <div class="skill-legend" id="skillLegend"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ══ 05 教育背景（与工作经历分开） ══ -->
   <section class="section" id="education" data-chapter="教育背景">
