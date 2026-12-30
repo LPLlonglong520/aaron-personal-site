@@ -17,7 +17,7 @@ window.SITE_DATA = {
     phone: '13336011475',
     city: '杭州',
     updated: '2026-12-30',
-    version: 'v3.5'
+    version: 'v3.6'
   },
 
   /* 首屏关键数字：label / value / unit / note */
@@ -184,11 +184,12 @@ window.SITE_DATA = {
     { no: '16', heat: '日常', glyph: '像', logo: 'assets/skill-logos/insight.webp', name: '客户画像分析', desc: '1 分钟生成全方位的客户画像信息' }
   ],
 
-  /* 三个效能总结（放在 AI 超级个体模块底部，紧凑展示） */
+  /* 效能与全周期覆盖（放在 AI 超级个体模块右侧下方） */
   impact: [
     { no: 'I—01', label: '研发效能', ratio: '-83%', from: '12 人周', to: '2 人周', text: '行销数字员工：1 人 + AI 替代五岗位接力', tone: 'blue', icon: 'code' },
     { no: 'I—02', label: '业务效能', ratio: '120×', from: '2–3 小时', to: '1 分钟', text: 'AI 招投标：跨平台检索到 1 分钟命中', tone: 'violet', icon: 'bolt' },
-    { no: 'I—03', label: '分析效能', ratio: '-70%', from: '10 天 1 版', to: '3 天 32 份', text: 'AI 市场空间：把分析方法做成框架', tone: 'amber', icon: 'chart' }
+    { no: 'I—03', label: '分析效能', ratio: '-70%', from: '10 天 1 版', to: '3 天 32 份', text: 'AI 市场空间：把分析方法做成框架', tone: 'amber', icon: 'chart' },
+    { no: 'I—04', label: '全周期覆盖', ratio: '1 人', from: '多岗位接力', to: '全周期落地', text: '一个人 + AI，覆盖全周期', tone: 'green', icon: 'layers' }
   ],
 
   /* 教育背景 与 工作经历 —— 按文档要求分成两个独立章节 */

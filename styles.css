@@ -1662,3 +1662,24 @@ body { overflow-x: clip; }
 @media print {
   .shot-mask { display: none !important; }
 }
+
+/* ══════════════ v3.6：AI 超级个体模块 · 左侧一句主张 / 右侧指标组 ══════════════ */
+.pos-grid { align-items: stretch; }
+.pos-left { display: flex; align-items: center; }
+.pos-left .display { max-width: 11em; margin-bottom: 0; }
+.pos-right { min-width: 0; }
+#effSummary { margin-top: 14px; padding-top: 0; border-top: 0; }
+#effSummary .eff-head { margin-bottom: 10px; }
+#effSummary .eff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#effSummary .eff-card { padding: 14px 12px 12px; border-radius: 12px; }
+#effSummary .eff-ico { width: 28px; height: 28px; margin-bottom: 6px; border-radius: 8px; }
+#effSummary .eff-ico svg { width: 15px; height: 15px; }
+#effSummary .eff-label { font-size: 11px; }
+#effSummary .eff-ratio { font-size: clamp(25px, 2.4vw, 34px); }
+#effSummary .eff-text { font-size: 10.5px; line-height: 1.5; }
+#effSummary .eff-delta { font-size: 9px; gap: 4px; }
+@media (max-width: 820px) {
+  .pos-left { display: block; }
+  .pos-left .display { max-width: none; }
+  #effSummary .eff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
