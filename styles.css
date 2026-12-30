@@ -1683,3 +1683,35 @@ body { overflow-x: clip; }
   .pos-left .display { max-width: none; }
   #effSummary .eff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ══════════════ v3.7：首屏可收起 + 项目卡查看入口 ══════════════ */
+#hero { justify-content: center; gap: 22px; padding-top: 54px; }
+#hero > .sec-fold-btn { display: none; }
+.hero-collapse-zone { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 5px 8px 5px 14px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted);
+  background: color-mix(in srgb, var(--paper-2) 55%, transparent); cursor: pointer; transition: border-color .25s, color .25s; }
+.hero-collapse-zone:hover { border-color: var(--accent); color: var(--accent); }
+.hero-collapse-zone > span { font-size: 9.5px; letter-spacing: .1em; }
+.hero-collapse-btn { flex: none; border: 1px solid var(--line); border-radius: 7px; padding: 6px 11px;
+  color: var(--accent); background: var(--paper); font: inherit; font-size: 11px; cursor: pointer; }
+#hero.hero-collapsed { min-height: 0; padding-top: 12px; padding-bottom: 12px; }
+#hero.hero-collapsed .banner, #hero.hero-collapsed .hero-stats, #hero.hero-collapsed .hero-orbit, #hero.hero-collapsed .scroll-hint { display: none !important; }
+#hero.hero-collapsed .hero-collapse-zone { max-width: 520px; width: 100%; margin: 0 auto; }
+.show-card { height: 332px; cursor: pointer; }
+.show-plate { transition: border-color .25s, box-shadow .25s, transform .25s; }
+.show-card:hover .show-plate { border-color: var(--accent); box-shadow: 0 20px 44px var(--accent-soft); transform: translateY(-3px); }
+.sp-view { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px;
+  padding-top: 10px; border-top: 1px solid var(--line-soft); color: var(--accent); font-size: 10.5px; font-weight: 650; }
+.sp-view b { font-size: 14px; font-weight: 500; }
+.show-hint { font-size: 10.5px; letter-spacing: .02em; line-height: 1.7; color: var(--ink-soft); }
+@media (max-width: 1180px) { .show-card { height: 346px; } }
+@media (max-width: 900px) { .show-card { height: 330px; } }
+@media (max-width: 560px) {
+  #hero { padding-top: 24px; gap: 16px; }
+  .hero-collapse-zone { min-height: 38px; }
+  .hero-collapse-zone > span { font-size: 9px; letter-spacing: .02em; }
+  .show-card { height: 244px; }
+  .show-hint { font-size: 10px; }
+}
+#hero { padding-top: 24px; gap: 14px; }
+.hero-collapse-zone { min-height: 36px; }

@@ -40,6 +40,22 @@
   setTheme(saved || 'light');
   themeBtns.forEach(b => b.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light')));
 
+  /* 首屏收起：点击顶部空白区或按钮，收起后下方内容上移 */
+  const heroZone = $('#heroCollapseZone');
+  function toggleHero() {
+    const hero = $('#hero'), collapsed = hero.classList.toggle('hero-collapsed');
+    heroZone.setAttribute('aria-expanded', String(!collapsed));
+    heroZone.setAttribute('aria-label', collapsed ? '展开首页内容' : '收起首页内容');
+    $('#heroCollapseBtn').textContent = collapsed ? '展开 ↓' : '收起 ↑';
+    $('.hero-collapse-zone > span').textContent = collapsed ? '首页已收起 · 点击展开' : '首屏内容 · 点击可收起';
+  }
+  if (heroZone) {
+    heroZone.addEventListener('click', toggleHero);
+    heroZone.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleHero(); }
+    });
+  }
+
   /* ───────────────────────── 星尘背景 ───────────────────────── */
   (function dust() {
     const cv = $('#stardust'), cx = cv.getContext('2d');
@@ -341,7 +357,7 @@
        <div class="sp-no">${esc(p.no)}</div><div class="sp-name">${esc(p.name)}</div>
        <div class="sp-en">${esc(p.en)}</div>
        <div class="sp-role">${esc(p.summary)}</div><div class="sp-period">${esc(p.period)} · ${esc(p.role)}</div>
-       <div class="sp-line"></div></div></button>`).join('');
+       <div class="sp-line"></div><span class="sp-view">查看项目详情 <b>↗</b></span></div></button>`).join('');
   let showIdx = 0;
   function renderShow(i, scroll) {
     showIdx = (i + D.projects.length) % D.projects.length;
