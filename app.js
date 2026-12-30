@@ -314,8 +314,6 @@
   $('#secNo-pos').textContent = D.positioning.eyebrow;
   $('#posHeadline').textContent = D.positioning.headline;
   $('#posParas').innerHTML = D.positioning.paragraphs.map(p => `<p>${esc(p)}</p>`).join('');
-  $('#posQuote').textContent = '“' + D.positioning.quote + '”';
-  $('#posQuoteSrc').textContent = D.positioning.quoteSource;
   const si = D.positioning.superIndividual;
   $('#superCard').innerHTML = `<div class="sm-seal"><span>AI</span></div><div class="sm-body">
       <div class="sc-label">AI SUPER INDIVIDUAL / 超级个体</div>
