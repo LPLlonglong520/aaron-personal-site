@@ -1823,3 +1823,108 @@ body { overflow-x: clip; }
   #positioning #effSummary .eff-card { min-height: 0; }
 }
 [data-theme="light"] .show-card.active .sp-view { color: #243fc4; }
+
+/* ══════════════ v4.2：全站紧凑留白 + 定位模块重排 + 详情框统一 ══════════════ */
+.section,
+.cap-section {
+  padding-top: clamp(30px, 3.2vw, 48px);
+  padding-bottom: clamp(30px, 3.2vw, 48px);
+}
+.sec-head { margin-bottom: clamp(16px, 1.8vw, 24px); }
+.cap-head { margin-bottom: 18px; }
+.lc-intro, .proj-intro, .impact-intro, .stack-intro, .now-head { margin-bottom: clamp(16px, 2vw, 26px); }
+.pos-paras p { margin-bottom: 12px; }
+.matrix { padding: 26px 24px 24px; margin-bottom: 18px; }
+.super-medal { padding: 18px 22px; }
+.honor-filter { margin-top: 16px; }
+.honor-board { margin-top: 16px; gap: 20px; }
+.stack-filter { margin-bottom: 12px; }
+.stack-grid { margin-bottom: 14px; }
+.abilities { margin-top: 14px; }
+.now-item { padding: 18px 20px 20px; }
+.chg { margin-top: 20px; padding-top: 20px; }
+.contact-body { padding-bottom: 28px; }
+.ct-kicker { margin-bottom: 12px; }
+.ct-lead { margin-top: 12px; }
+.contact-meta { margin-top: 12px; }
+.footer { padding-top: 16px; }
+.project-dialog-body { padding: 22px; }
+.project-dialog-body #sdMetrics { margin-bottom: 18px; }
+.app-shots { margin-top: 18px; padding-top: 16px; }
+.sd-skills { margin-top: 22px; padding-top: 20px; }
+
+/* 首屏取消整屏撑高，收起与 Banner 之间不再出现大块空白 */
+@media (min-width: 901px) {
+  #hero {
+    min-height: auto;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+  #hero .banner { min-height: 340px; }
+  #hero .banner-visual { height: 300px; }
+  #hero .hero-stats { margin-top: 12px; }
+  #hero .hero-mascot { margin-bottom: 10px; }
+  #hero .banner-badge { margin-bottom: 14px; }
+  #hero .hero-role { margin-bottom: 14px; }
+  #hero .hero-subline { margin-bottom: 16px; }
+  #hero .banner-carousel { margin-top: 12px; }
+}
+
+/* 效能卡回到左侧，与右侧「超级个体」卡同排；能力象限保持右上 */
+#positioning .pos-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 18px clamp(24px, 3vw, 44px);
+  align-items: start;
+}
+#positioning .pos-left,
+#positioning .pos-right { display: contents; }
+#positioning .pos-left > .display { grid-column: 1 / -1; grid-row: 1; margin-bottom: 12px; }
+#positioning .pos-left > .pos-paras { grid-column: 1; grid-row: 2; max-width: none; }
+#positioning .matrix { grid-column: 2; grid-row: 2; margin-bottom: 0; }
+#positioning .super-medal { grid-column: 2; grid-row: 3; }
+#positioning .pos-left > #effSummary { grid-column: 1; grid-row: 3; margin-top: 0; }
+#positioning #effSummary .eff-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#positioning #effSummary .eff-card { min-height: 176px; padding: 13px 8px 11px; }
+#positioning #effSummary .eff-text { font-size: 9.5px; }
+#positioning #effSummary .eff-delta { font-size: 8px; }
+
+/* 项目详情：职责 / 能力 / 效果三栏统一为清晰卡片 */
+.project-dialog-body .sd-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.project-dialog-body .sd-block-hi {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft) 72%, var(--paper-2));
+}
+
+/* 联系邮箱与下方匹配岗位字号一致 */
+.contact-mail {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  padding-bottom: 4px;
+}
+
+@media (max-width: 900px) {
+  #positioning .pos-left > .display { grid-column: 1 / -1; grid-row: 1; }
+  #positioning .pos-left > .pos-paras { grid-column: 1 / -1; grid-row: 2; }
+  #positioning .matrix { grid-column: 1 / -1; grid-row: 3; }
+  #positioning .super-medal { grid-column: 1 / -1; grid-row: 5; }
+  #positioning .pos-left > #effSummary { grid-column: 1 / -1; grid-row: 4; }
+  #positioning #effSummary .eff-card { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .section, .cap-section { padding-top: 26px; padding-bottom: 26px; }
+  .sec-head { margin-bottom: 14px; }
+  #hero { padding-top: 12px; padding-bottom: 18px; gap: 8px; }
+  #hero .banner { min-height: auto; }
+  #hero .banner-visual { height: 230px; }
+  #hero .hero-stats { margin-top: 10px; }
+  #positioning #effSummary .eff-grid { grid-template-columns: 1fr; }
+  .project-dialog-body { padding: 16px 13px; }
+  .contact-mail { font-size: 13px; }
+}
