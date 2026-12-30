@@ -1928,3 +1928,59 @@ body { overflow-x: clip; }
   .project-dialog-body { padding: 16px 13px; }
   .contact-mail { font-size: 13px; }
 }
+
+/* ══════════════ v4.3：AI 超级个体 · 紧凑双栏，消除左侧空白 ══════════════ */
+#positioning .pos-grid {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  gap: 16px clamp(24px, 3vw, 44px);
+  align-items: stretch;
+}
+#positioning .pos-left,
+#positioning .pos-right { display: flex; flex-direction: column; min-width: 0; }
+#positioning .pos-left > .display { margin-bottom: 12px; }
+#positioning .pos-paras { max-width: none; }
+#positioning .pos-paras p { max-width: none; margin-bottom: 9px; font-size: 12.5px; line-height: 1.78; }
+#positioning .pos-paras p:last-child { margin-bottom: 0; }
+#positioning #effSummary { margin-top: 16px; padding-top: 0; border-top: 0; }
+#positioning #effSummary .eff-head { margin-bottom: 9px; }
+#positioning #effSummary .eff-grid { gap: 8px; }
+#positioning #effSummary .eff-card { min-height: 184px; padding: 13px 8px 11px; }
+#positioning .matrix { margin-bottom: 12px; padding: 38px 18px 22px; }
+#positioning .mq { min-height: 84px; padding: 16px 13px; }
+#positioning .super-medal { margin-top: auto; padding: 16px 18px; }
+@media (max-width: 1100px) and (min-width: 901px) {
+  #positioning .pos-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 16px 24px; }
+  #positioning #effSummary .eff-card { padding-left: 6px; padding-right: 6px; }
+  #positioning #effSummary .eff-text { font-size: 9px; }
+}
+@media (max-width: 900px) {
+  #positioning .pos-grid { grid-template-columns: 1fr; gap: 18px; }
+  #positioning .pos-left > .display { white-space: normal; }
+  #positioning .pos-paras p { font-size: 13px; }
+  #positioning .super-medal { margin-top: 0; }
+}
+@media (max-width: 560px) {
+  #positioning #effSummary .eff-grid { grid-template-columns: 1fr; }
+  #positioning #effSummary .eff-card { min-height: 0; }
+  #positioning .matrix { padding: 38px 14px 22px; }
+}
+/* 清除旧版 display:contents 网格行定位，确保左右栏真正同排 */
+#positioning .pos-left > .display,
+#positioning .pos-left > .pos-paras,
+#positioning .matrix,
+#positioning .super-medal,
+#positioning .pos-left > #effSummary { grid-column: auto; grid-row: auto; }
+#positioning #effSummary { width: 100%; max-width: none; }
+#positioning > #posHeadline { margin-bottom: 14px; }
+#positioning .pos-left { grid-column: 1; grid-row: 1; }
+#positioning .pos-right { grid-column: 2; grid-row: 1; margin-top: 0; }
+@media (max-width: 900px) {
+  #positioning .pos-left,
+  #positioning .pos-right { grid-column: 1; grid-row: auto; }
+}
+@media (min-width: 901px) {
+  #positioning #effSummary { flex: 1; display: flex; flex-direction: column; }
+  #positioning #effSummary .eff-grid { flex: 1; }
+  #positioning #effSummary .eff-card { height: 100%; }
+}
+.contact-mail { color: var(--ink); }
