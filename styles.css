@@ -2087,3 +2087,20 @@ body { overflow-x: clip; }
 }
 #lifecycle .runner-trails path { animation: none; }
 #lifecycle .lc-runner.is-moving .runner-trails path { animation: runnerTrailFlow .8s linear infinite; }
+
+/* ══════════════ v4.9：压缩首屏收起条并上移内容 ══════════════ */
+@media (min-width: 901px) {
+  #hero { padding-top: 8px; gap: 8px; }
+  #hero .hero-collapse-zone {
+    min-height: 28px;
+    padding: 1px 6px 1px 12px;
+    border-radius: 8px;
+  }
+  #hero .hero-collapse-zone > span { font-size: 9px; }
+  #hero .hero-collapse-btn { padding: 2px 9px; font-size: 10px; line-height: 16px; }
+}
+@media (max-width: 900px) {
+  #hero { padding-top: 12px; gap: 8px; }
+  #hero .hero-collapse-zone { min-height: 30px; padding-top: 1px; padding-bottom: 1px; }
+  #hero .hero-collapse-btn { padding-top: 2px; padding-bottom: 2px; }
+}
