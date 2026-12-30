@@ -57,14 +57,44 @@
   <section class="section hero" id="hero" data-chapter="首页">
     <div class="banner">
       <div class="banner-copy">
+        <div class="hero-mascot" aria-hidden="true">
+          <svg class="mascot-bot" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mascotShell" x1="22" y1="22" x2="75" y2="78" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D8FF"/>
+              </linearGradient>
+              <linearGradient id="mascotScreen" x1="28" y1="32" x2="67" y2="58" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#243B8F"/><stop offset="1" stop-color="#111C4A"/>
+              </linearGradient>
+              <linearGradient id="mascotBody" x1="34" y1="67" x2="63" y2="86" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6C8CFF"/><stop offset="1" stop-color="#8A5CFF"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="48" cy="86" rx="27" ry="5" fill="#6C83FF" fill-opacity=".16"/>
+            <path d="M48 23V14" stroke="#5B74F0" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="48" cy="11" r="5" fill="#fff" stroke="#6C83FF" stroke-width="3"/>
+            <rect x="13" y="39" width="8" height="18" rx="4" fill="#A9BEFF"/>
+            <rect x="75" y="39" width="8" height="18" rx="4" fill="#A9BEFF"/>
+            <rect x="18" y="24" width="60" height="45" rx="18" fill="url(#mascotShell)" stroke="#fff" stroke-width="2"/>
+            <rect x="25" y="31" width="46" height="28" rx="11" fill="url(#mascotScreen)"/>
+            <rect x="33" y="39" width="6" height="9" rx="3" fill="#8EF4FF"/>
+            <rect x="57" y="39" width="6" height="9" rx="3" fill="#8EF4FF"/>
+            <path d="M42 50C44.5 52.5 51.5 52.5 54 50" stroke="#8EF4FF" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="31" y="68" width="34" height="17" rx="8" fill="url(#mascotBody)"/>
+            <path d="M30 73L22 79M66 73L74 79" stroke="#8AA2FF" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="48" cy="76" r="3" fill="#EAF0FF"/>
+            <path d="M82 21L83.4 24.6L87 26L83.4 27.4L82 31L80.6 27.4L77 26L80.6 24.6L82 21Z" fill="#9C7CFF"/>
+          </svg>
+          <div class="mascot-copy">
+            <span class="mascot-name mono">AARON · AI FDE</span>
+            <span class="mascot-status"><i></i> READY TO BUILD</span>
+          </div>
+        </div>
         <div class="banner-badge" id="heroKicker"></div>
         <h1 class="hero-name" id="heroName"></h1>
         <div class="hero-role" id="heroRole"></div>
         <p class="hero-tagline" id="heroTagline"></p>
         <p class="hero-subline" id="heroSubline"></p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#projects">看项目与证据 <span aria-hidden="true">↗</span></a>
-        </div>
         <div class="banner-carousel">
           <div class="banner-dots" id="bannerDots"></div>
           <span class="banner-count mono" id="bannerCount"></span>

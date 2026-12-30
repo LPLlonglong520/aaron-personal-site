@@ -1548,3 +1548,46 @@ body { overflow-x: clip; }
   #sdMetrics { margin-bottom: 14px; }
   .show-hint { margin-top: 24px; }
 }
+
+/* ══════════════ v3.3 覆盖层：顶部 Tab 居中 + 首屏小机器人 + 去掉主按钮 ══════════════ */
+@media (min-width: 901px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 18px;
+  }
+  .tb-brand { justify-self: start; min-width: 0; }
+  .tb-nav { justify-self: center; justify-content: center; flex: none; }
+  .tb-right { justify-self: end; }
+}
+@media (max-width: 1320px) {
+  .tb-brand-txt { display: none; }
+}
+.hero-mascot {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 7px 14px 7px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  box-shadow: 0 12px 30px rgba(54, 82, 180, .08);
+  backdrop-filter: blur(12px);
+}
+.mascot-bot { width: 70px; height: 70px; flex: none; filter: drop-shadow(0 8px 12px rgba(67, 92, 220, .18)); animation: mascotFloat 4.8s ease-in-out infinite; }
+.mascot-copy { display: flex; flex-direction: column; gap: 5px; }
+.mascot-name { font-size: 9.5px; font-weight: 700; letter-spacing: .14em; color: var(--accent); }
+.mascot-status { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .1em; color: var(--muted); }
+.mascot-status i { width: 5px; height: 5px; border-radius: 50%; background: #35c48b; box-shadow: 0 0 8px rgba(53,196,139,.7); }
+@keyframes mascotFloat { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
+[data-theme="dark"] .hero-mascot { background: rgba(15, 23, 46, .66); box-shadow: 0 12px 30px rgba(0,0,0,.24); }
+@media (max-width: 560px) {
+  .hero-mascot { margin-bottom: 14px; padding: 5px 11px 5px 6px; border-radius: 15px; }
+  .mascot-bot { width: 58px; height: 58px; }
+  .mascot-name { font-size: 8.5px; }
+  .mascot-status { font-size: 7.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-bot { animation: none; }
+}
