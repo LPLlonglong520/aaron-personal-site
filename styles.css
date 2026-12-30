@@ -1979,9 +1979,9 @@ body { overflow-x: clip; }
   #positioning .pos-right { grid-column: 1; grid-row: auto; }
 }
 @media (min-width: 901px) {
-  #positioning #effSummary { flex: 1; display: flex; flex-direction: column; }
-  #positioning #effSummary .eff-grid { flex: 1; }
-  #positioning #effSummary .eff-card { height: 100%; }
+  #positioning #effSummary { flex: 0 0 auto; display: flex; flex-direction: column; }
+  #positioning #effSummary .eff-grid { flex: 0 0 auto; }
+  #positioning #effSummary .eff-card { height: auto; }
 }
 .contact-mail { color: var(--ink); }
 
