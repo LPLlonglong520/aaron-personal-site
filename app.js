@@ -313,6 +313,9 @@
   /* ───────────────────────── 01 定位 ───────────────────────── */
   $('#secNo-pos').textContent = D.positioning.eyebrow;
   $('#posHeadline').textContent = D.positioning.headline;
+  $('#posParas').innerHTML = D.positioning.paragraphs.map(p => `<p>${esc(p)}</p>`).join('');
+  $('#posQuote').textContent = '“' + D.positioning.quote + '”';
+  $('#posQuoteSrc').textContent = D.positioning.quoteSource;
   const si = D.positioning.superIndividual;
   $('#superCard').innerHTML = `<div class="sm-seal"><span>AI</span></div><div class="sm-body">
       <div class="sc-label">AI SUPER INDIVIDUAL / 超级个体</div>
@@ -470,7 +473,7 @@
     `<span class="sk-legend-item sk-${esc({ '爆款': 'boom', '火热': 'hot', '热': 'warm', '日常': 'daily' }[l.key])}"><b>${esc(l.key)}</b><span>${esc(l.note)}</span></span>`).join('');
 
   /* ───────────────────────── 三个效能总结（定位模块底部） ───────────────────────── */
-  $('#effSummary').innerHTML = `<div class="eff-head"><span class="eff-title">效能与全周期覆盖</span><span class="eff-en mono">MEASURABLE DELTA</span></div>
+  $('#effSummary').innerHTML = `<div class="eff-head"><span class="eff-title">三个效能总结</span><span class="eff-en mono">MEASURABLE DELTA</span></div>
     <div class="eff-grid">${D.impact.map(a => {
       const r = splitRatio(a.ratio);
       return `<div class="eff-card" data-tone="${esc(a.tone || 'blue')}">
