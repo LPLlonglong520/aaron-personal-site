@@ -1984,3 +1984,45 @@ body { overflow-x: clip; }
   #positioning #effSummary .eff-card { height: 100%; }
 }
 .contact-mail { color: var(--ink); }
+
+/* ══════════════ v4.4：AI 小助手跑完七步 ══════════════ */
+#lifecycle .lc-machine { --runner-body: #edf2ff; --runner-screen: #fff; padding-top: 38px; }
+#lifecycle .lc-wire-svg { top: 33px; }
+#lifecycle .lc-runner {
+  position: absolute; z-index: 4; left: 0; top: -9px; width: 44px; height: 44px;
+  color: var(--accent); pointer-events: none;
+  transform: translate3d(calc(var(--runner-x, 6px) - 22px), var(--runner-y, 0px), 0);
+  transition: transform .72s cubic-bezier(.34,.8,.28,1); filter: drop-shadow(0 5px 8px rgba(58,91,255,.22));
+}
+#lifecycle .lc-runner svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#lifecycle .runner-label { position: absolute; z-index: 2; right: -9px; top: -5px; padding: 2px 4px; border-radius: 4px;
+  background: var(--accent); color: #fff; font-size: 7px; line-height: 1.2; letter-spacing: .06em; box-shadow: 0 2px 6px rgba(58,91,255,.3); }
+#lifecycle .lc-runner.is-moving svg { animation: runnerHop .72s ease-in-out; }
+#lifecycle .lc-runner.is-moving .runner-leg-l { animation: runnerLeg .22s ease-in-out 3; transform-origin: 26px 53px; }
+#lifecycle .lc-runner.is-moving .runner-leg-r { animation: runnerLeg .22s ease-in-out 3 reverse; transform-origin: 38px 53px; }
+#lifecycle .lc-runner.is-moving .runner-arm-l { animation: runnerArm .36s ease-in-out 2; transform-origin: 19px 45px; }
+#lifecycle .lc-runner.is-moving .runner-arm-r { animation: runnerArm .36s ease-in-out 2 reverse; transform-origin: 45px 45px; }
+#lifecycle .lc-runner.is-done { color: #24a875; }
+@keyframes runnerHop { 0%,100% { transform: translateY(0); } 45% { transform: translateY(-5px); } }
+@keyframes runnerLeg { 50% { transform: rotate(24deg); } }
+@keyframes runnerArm { 50% { transform: rotate(18deg); } }
+#lifecycle .lc-runner-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; }
+#lifecycle .lc-runner-status { color: var(--accent); font-size: 9.5px; letter-spacing: .08em; }
+#lifecycle .lc-replay { border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; background: var(--paper);
+  color: var(--ink-soft); font: inherit; font-size: 9.5px; cursor: pointer; transition: .25s; }
+#lifecycle .lc-replay:hover { border-color: var(--accent); color: var(--accent); }
+[data-theme="dark"] #lifecycle .lc-machine { --runner-body: #273963; --runner-screen: #101a35; }
+@media (max-width: 900px) {
+  #lifecycle .lc-runner-bar { align-items: flex-start; }
+  #lifecycle .lc-runner-status { max-width: 60%; line-height: 1.6; }
+}
+@media (max-width: 560px) {
+  #lifecycle .lc-runner { width: 38px; height: 38px; transform: translate3d(calc(var(--runner-x, 6px) - 19px), var(--runner-y, 0px), 0); }
+  #lifecycle .lc-runner-bar { flex-wrap: wrap; gap: 8px; }
+  #lifecycle .lc-runner-status { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lifecycle .lc-runner { transition: none; }
+  #lifecycle .lc-runner svg, #lifecycle .lc-runner * { animation: none !important; }
+}
+[data-theme="dark"] #lifecycle .runner-label { color: #101a35; }

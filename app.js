@@ -328,7 +328,23 @@
   $('#lcWireSvg').setAttribute('viewBox', '0 0 400 8');
   $('#lcWireBase').setAttribute('d', 'M 0 4 L 400 4');
   $('#lcWireFlow').setAttribute('d', 'M 0 4 L 400 4');
-  function selectLifecycle(i) {
+  let lcIndex = 0, lcTimer = null, lcStartTimer = null, lcPlayed = false, lcMoveTimer = null;
+  const lcRunner = $('#lcRunner'), lcRunnerStatus = $('#lcRunnerStatus');
+  function placeLcRunner(i) {
+    const node = $$('.lc-node')[i];
+    if (!node) return;
+    lcRunner.style.setProperty('--runner-x', (node.offsetLeft + 6) + 'px');
+    lcRunner.style.setProperty('--runner-y', node.offsetTop + 'px');
+  }
+  function stopLcAuto() {
+    clearTimeout(lcTimer); lcTimer = null;
+    clearTimeout(lcStartTimer); lcStartTimer = null;
+    clearTimeout(lcMoveTimer); lcRunner.classList.remove('is-moving');
+  }
+  function selectLifecycle(i, automatic = false) {
+    if (!automatic) stopLcAuto();
+    const changed = i !== lcIndex;
+    lcIndex = i;
     $$('.lc-node').forEach(n => {
       const on = +n.dataset.i === i;
       n.classList.toggle('active', on); n.setAttribute('aria-selected', on);
@@ -341,6 +357,39 @@
     $('#orbitCaption').textContent = s.no + ' — ' + s.name;
     const flow = $('#lcWireFlow');
     flow.style.strokeDasharray = `${(i + 1) / D.lifecycle.length * 400} 400`;
+    placeLcRunner(i);
+    clearTimeout(lcMoveTimer);
+    if (changed && !reduced) {
+      lcRunner.classList.add('is-moving');
+      lcMoveTimer = setTimeout(() => lcRunner.classList.remove('is-moving'), 760);
+    }
+    if (!automatic) lcRunnerStatus.textContent = `AI 已定位 ${s.no} / ${s.name}`;
+  }
+  function scheduleLcStep() {
+    lcTimer = setTimeout(() => {
+      if (lcIndex >= D.lifecycle.length - 1) {
+        lcRunner.classList.add('is-done');
+        lcRunnerStatus.textContent = 'AI 已完成 7 / 7 · 全周期跑通';
+        lcTimer = null;
+        return;
+      }
+      selectLifecycle(lcIndex + 1, true);
+      lcRunnerStatus.textContent = `AI 正在执行 ${lcIndex + 1} / 7 · ${D.lifecycle[lcIndex].name}`;
+      scheduleLcStep();
+    }, 1900);
+  }
+  function playLcCycle() {
+    stopLcAuto(); lcPlayed = true;
+    lcRunner.classList.remove('is-done');
+    if (reduced) {
+      selectLifecycle(D.lifecycle.length - 1, true);
+      lcRunner.classList.add('is-done');
+      lcRunnerStatus.textContent = 'AI 已完成 7 / 7 · 全周期跑通';
+      return;
+    }
+    selectLifecycle(0, true);
+    lcRunnerStatus.textContent = 'AI 正在执行 1 / 7 · ' + D.lifecycle[0].name;
+    scheduleLcStep();
   }
   $$('.lc-node').forEach(n => n.addEventListener('click', () => selectLifecycle(+n.dataset.i)));
   $('#lcStations').addEventListener('keydown', e => {
@@ -349,7 +398,19 @@
     const nx = (cur + (e.key === 'ArrowRight' ? 1 : -1) + D.lifecycle.length) % D.lifecycle.length;
     selectLifecycle(nx); $$('.lc-node')[nx].focus(); e.preventDefault();
   });
+  $('#lcReplay').addEventListener('click', playLcCycle);
   selectLifecycle(0);
+  requestAnimationFrame(() => placeLcRunner(0));
+  addEventListener('resize', () => placeLcRunner(lcIndex));
+  if ('IntersectionObserver' in window) {
+    const lcAutoIO = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting) && !lcPlayed) {
+        lcPlayed = true;
+        lcStartTimer = setTimeout(playLcCycle, 450);
+      }
+    }, { threshold: .35 });
+    lcAutoIO.observe($('#lifecycle'));
+  }
 
   /* ───────────────────────── 03 项目展台：五张卡按顺序一次性展示 ───────────────────────── */
   $('#showStage').innerHTML = D.projects.map((p, i) =>

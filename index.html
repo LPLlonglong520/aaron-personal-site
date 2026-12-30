@@ -173,14 +173,35 @@
       <div class="sec-head" data-reveal><span class="sec-no">02 · 全链路</span><span class="sec-line"></span><span class="sec-en mono">THE FULL CYCLE / CONTROL DESK</span></div>
       <div class="lc-intro" data-reveal>
         <h2 class="display-sm">把「一个人跑完」拆成可核对的七步。</h2>
-        <p>点选任一工位查看这一步做什么、拿什么证明。</p>
+        <p>AI 小助手将依次跑完七步；点击任一工位，可查看这一步做什么、拿什么证明。</p>
       </div>
       <div class="lc-machine" data-reveal>
         <svg class="lc-wire-svg" id="lcWireSvg" preserveAspectRatio="none" aria-hidden="true">
           <path id="lcWireBase" d=""></path><path id="lcWireFlow" d=""></path>
         </svg>
+        <div class="lc-runner" id="lcRunner" aria-hidden="true">
+          <span class="runner-label mono">AI</span>
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse class="runner-shadow" cx="32" cy="59" rx="19" ry="4" fill="currentColor" opacity=".16"/>
+            <path class="runner-antenna" d="M32 12V6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="32" cy="5" r="3" fill="currentColor"/>
+            <rect x="13" y="13" width="38" height="28" rx="11" fill="var(--runner-body)" stroke="currentColor" stroke-width="2"/>
+            <rect x="19" y="20" width="26" height="12" rx="6" fill="var(--runner-screen)"/>
+            <circle class="runner-eye" cx="26" cy="26" r="2.4" fill="currentColor"/>
+            <circle class="runner-eye" cx="38" cy="26" r="2.4" fill="currentColor"/>
+            <path d="M27 34H37" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+            <rect x="20" y="42" width="24" height="12" rx="6" fill="var(--runner-body)" stroke="currentColor" stroke-width="2"/>
+            <path class="runner-arm runner-arm-l" d="M19 45L11 50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path class="runner-arm runner-arm-r" d="M45 45L53 50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path class="runner-leg runner-leg-l" d="M26 53V58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path class="runner-leg runner-leg-r" d="M38 53V58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
         <div class="lc-stations" id="lcStations" role="tablist" aria-label="全周期七个阶段，可点击切换"></div>
-        <div class="lc-click-hint mono">↑ 点击任一环节查看读数</div>
+        <div class="lc-runner-bar">
+          <span class="lc-runner-status mono" id="lcRunnerStatus" aria-live="polite">AI 准备起跑</span>
+          <button class="lc-replay mono" id="lcReplay" type="button">↻ 重新跑完七步</button>
+        </div>
       </div>
       <div class="lc-console" id="lcConsole" role="tabpanel" data-reveal>
         <div class="console-bar mono"><span class="cb-dot"></span><span>FULL-CYCLE ENGINE / STATION READOUT</span><span id="cbStatus">READY</span></div>
