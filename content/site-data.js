@@ -17,7 +17,7 @@ window.SITE_DATA = {
     phone: '13336011475',
     city: '杭州',
     updated: '2026-12-30',
-    version: 'v4.4'
+    version: 'v4.5'
   },
 
   /* 首屏关键数字：label / value / unit / note */
@@ -248,7 +248,7 @@ window.SITE_DATA = {
     { cat: '技术', no: 'A—05', team: '研发平台', name: 'AI 研发平台组合', desc: 'WorkBuddy / Hermes / DEAP / Foundry 等 7 个平台按任务选工具，交叉验证结果。', score: '11 项', tint: 'blue', tag: '' },
     { cat: '组织', no: 'A—06', team: '组织规模化', name: '团队管理 & 规模化', desc: '直管 3 人产品小组、跨职能协同 10 人研发团队，完成规模化推广、赋能与落地。', score: '20 场', tint: 'violet', tag: '' },
     { cat: '全周期', no: 'A—07', team: '现场交付', name: 'FDE 式现场交付', desc: '从需求澄清、方案设计到现场交付与复盘，一个人把链路跑通，不等 IT 排期。', score: '0 后端', tint: 'cyan', tag: 'NEW' },
-    { cat: '组织', no: 'A—08', team: '资产复用', name: '成果资产化与复用', desc: '把个人能力打包成标准 Skill 技能包与答疑资产，被同事复制到渠道伙伴「安小渠」。', score: '2 个 IP', tint: 'indigo', tag: '' }
+    { cat: '组织', no: 'A—08', team: '资产复用', name: '成果资产化与复用', desc: '把个人能力打包成标准 Skill 技能包与答疑资产，被同事复制到渠道伙伴「安小渠」。', score: '5 个 IP', tint: 'indigo', tag: '' }
   ],
 
   /* 持续精进：按文档只保留两点 */

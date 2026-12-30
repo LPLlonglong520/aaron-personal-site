@@ -2026,3 +2026,54 @@ body { overflow-x: clip; }
   #lifecycle .lc-runner svg, #lifecycle .lc-runner * { animation: none !important; }
 }
 [data-theme="dark"] #lifecycle .runner-label { color: #101a35; }
+
+/* ══════════════ v4.5：七步动画改为流动箭头 ══════════════ */
+#lifecycle .lc-runner {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 7px 12px var(--accent-soft));
+}
+#lifecycle .lc-runner > svg { overflow: visible; }
+#lifecycle .runner-label { display: none; }
+#lifecycle .runner-trails path {
+  stroke-dasharray: 8 3;
+  animation: runnerTrailFlow .8s linear infinite;
+}
+#lifecycle .lc-runner.is-moving .runner-arrow-core {
+  animation: runnerArrowNudge .72s cubic-bezier(.34,.8,.28,1);
+  transform-origin: 32px 32px;
+}
+#lifecycle .lc-runner.is-moving > svg {
+  animation: runnerArrowGlow .72s ease-in-out;
+}
+@keyframes runnerTrailFlow {
+  to { stroke-dashoffset: -11; }
+}
+@keyframes runnerArrowNudge {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  48% { transform: translateX(3px); opacity: .82; }
+}
+@keyframes runnerArrowGlow {
+  50% { filter: drop-shadow(0 0 7px var(--accent)); }
+}
+@media (max-width: 560px) {
+  #lifecycle .lc-runner {
+    width: 38px;
+    height: 38px;
+    transform: translate3d(calc(var(--runner-x, 6px) - 19px), var(--runner-y, 0px), 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lifecycle .runner-trails path,
+  #lifecycle .lc-runner.is-moving .runner-arrow-core,
+  #lifecycle .lc-runner.is-moving > svg { animation: none !important; }
+}
+#lifecycle .lc-runner {
+  top: 0;
+  transform: translate3d(calc(var(--runner-x, 6px) - 21px), calc(var(--runner-y, 0px) - 21px), 0);
+}
+@media (max-width: 560px) {
+  #lifecycle .lc-runner {
+    transform: translate3d(calc(var(--runner-x, 6px) - 19px), calc(var(--runner-y, 0px) - 19px), 0);
+  }
+}

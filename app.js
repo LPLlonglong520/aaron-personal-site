@@ -331,10 +331,11 @@
   let lcIndex = 0, lcTimer = null, lcStartTimer = null, lcPlayed = false, lcMoveTimer = null;
   const lcRunner = $('#lcRunner'), lcRunnerStatus = $('#lcRunnerStatus');
   function placeLcRunner(i) {
-    const node = $$('.lc-node')[i];
-    if (!node) return;
-    lcRunner.style.setProperty('--runner-x', (node.offsetLeft + 6) + 'px');
-    lcRunner.style.setProperty('--runner-y', node.offsetTop + 'px');
+    const node = $$('.lc-node')[i], machine = $('#lcMachine');
+    if (!node || !machine) return;
+    const nr = node.getBoundingClientRect(), mr = machine.getBoundingClientRect();
+    lcRunner.style.setProperty('--runner-x', (nr.left - mr.left + 6) + 'px');
+    lcRunner.style.setProperty('--runner-y', (nr.top - mr.top - 1) + 'px');
   }
   function stopLcAuto() {
     clearTimeout(lcTimer); lcTimer = null;
