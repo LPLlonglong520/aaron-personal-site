@@ -17,7 +17,7 @@ window.SITE_DATA = {
     phone: '13336011475',
     city: '杭州',
     updated: '2026-12-30',
-    version: 'v3.9'
+    version: 'v4.0'
   },
 
   /* 首屏关键数字：label / value / unit / note */
@@ -230,7 +230,7 @@ window.SITE_DATA = {
   nav: [
     { label: '首页', href: '#hero' },
     { label: 'AI 超级个体', href: '#positioning' },
-    { label: 'AI能力/全链路', href: '#capabilities' },
+    { label: 'AI能力', href: '#capabilities' },
     { label: '重点 AI 项目', href: '#projects' },
     { label: '教育背景', href: '#education' },
     { label: '工作经历', href: '#career' },

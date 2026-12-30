@@ -1762,3 +1762,34 @@ body { overflow-x: clip; }
   .project-dialog-bar { padding: 12px 15px; }
   .project-dialog-body { padding: 18px 15px; }
 }
+
+/* ══════════════ v4.0：效能卡左侧对齐 + 章节标题统一 ══════════════ */
+.pos-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: start; }
+.pos-left { display: contents; }
+.pos-left > h2, .pos-left > .pos-paras, .pos-left > .quote, .pos-left > .quote-src { grid-column: 1 / -1; }
+.pos-left > .pos-paras { max-width: 72em; }
+.pos-left > .quote { max-width: 72em; }
+.pos-left > #effSummary { grid-column: 1; }
+.pos-right { grid-column: 2; }
+#effSummary { margin-top: 8px; padding-top: 0; border-top: 0; }
+#effSummary .eff-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+#effSummary .eff-card { display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 196px;
+  padding: 15px 10px 12px; border-radius: 12px; }
+#effSummary .eff-halo { inset: 0 0 auto; width: auto; height: 70px; background: radial-gradient(125% 100% at 50% 0%, var(--tone-soft), transparent 72%); }
+#effSummary .eff-ico { width: 30px; height: 30px; margin-bottom: 7px; }
+#effSummary .eff-label { font-size: 11px; }
+#effSummary .eff-figure { justify-content: center; margin: 3px 0 0; }
+#effSummary .eff-ratio { font-size: 29px; }
+#effSummary .eff-text { font-size: 10px; line-height: 1.5; }
+#effSummary .eff-delta { justify-content: center; font-size: 8.5px; margin-top: 4px; }
+#honors > .sec-head { margin-bottom: clamp(20px, 2.6vw, 34px); }
+@media (max-width: 900px) {
+  .pos-left > h2, .pos-left > .pos-paras, .pos-left > .quote, .pos-left > .quote-src,
+  .pos-left > #effSummary, .pos-right { grid-column: 1 / -1; }
+  .pos-right { margin-top: 18px; }
+}
+@media (max-width: 560px) {
+  #effSummary .eff-grid { grid-template-columns: 1fr; }
+  #effSummary .eff-card { min-height: 0; }
+}
+#effSummary { margin-top: 0; }
