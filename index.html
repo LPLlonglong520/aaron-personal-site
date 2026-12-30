@@ -209,7 +209,7 @@
     </div>
 
     <!-- ③ 五张项目卡：点击后上方指标与详情同步切换 -->
-    <div class="show-hint mono">↓ 点击任一项目卡，上方指标与详情同步切换；选中「营销AI小秘」还会展开其 16 项王牌技能</div>
+    <div class="show-hint mono">↓ 点击任一项目卡，上方指标与详情同步切换；应用截图可点击放大；选中「营销AI小秘」还会展开其 16 项王牌技能</div>
     <div class="showcase" data-reveal>
       <div class="show-stage" id="showStage" role="group" aria-label="五个重点 AI 项目，按顺序排列"></div>
     </div>
@@ -275,6 +275,15 @@
   </section>
 
 </main>
+
+<!-- 项目应用截图灯箱 -->
+<div class="shot-mask" id="shotMask" role="dialog" aria-modal="true" aria-label="应用截图放大查看" hidden>
+  <div class="shot-viewer">
+    <div class="shot-viewer-head"><div><span class="mono" id="shotKicker"></span><h3 id="shotTitle"></h3><p id="shotDesc"></p></div><button id="shotClose" type="button" aria-label="关闭截图">×</button></div>
+    <div class="shot-viewer-body"><button id="shotPrev" type="button" aria-label="上一张">←</button><img id="shotLarge" alt=""><button id="shotNext" type="button" aria-label="下一张">→</button></div>
+    <div class="shot-viewer-foot mono" id="shotCount"></div>
+  </div>
+</div>
 
 <!-- 荣誉详情 -->
 <div class="hall-mask" id="hallMask" role="dialog" aria-modal="true" aria-label="荣誉原件查看" hidden>

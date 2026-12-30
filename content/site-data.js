@@ -16,8 +16,8 @@ window.SITE_DATA = {
     email: 'peilong.liu@foxmail.com',
     phone: '13336011475',
     city: '杭州',
-    updated: '2026-12-29',
-    version: 'v3.3'
+    updated: '2026-12-30',
+    version: 'v3.4'
   },
 
   /* 首屏关键数字：label / value / unit / note */
@@ -77,6 +77,13 @@ window.SITE_DATA = {
         { value: '近千万', label: '标讯转商机目标' },
         { value: '100%', label: '应用覆盖用户' },
         { value: '2024.01', label: '首个 AI 落地项目' }
+      ],
+      screenshots: [
+        { src: 'assets/projects/doc-04.webp', title: '市场空间数据总览', desc: '文档、阅读、编辑与下载数据一屏掌握' },
+        { src: 'assets/projects/doc-05.webp', title: '区域市场空间分析', desc: '按区域与主题查看分析报告' },
+        { src: 'assets/projects/doc-06.webp', title: '每日标讯订阅', desc: '按行业与地域订阅每日商机' },
+        { src: 'assets/projects/doc-07.webp', title: 'LTC 机会点打通', desc: '订阅标讯进入机会点跟进与落单' },
+        { src: 'assets/projects/doc-08.webp', title: '市场情报分析平台', desc: '市场变化、项目分布与中标分析' }
       ]
     },
     {
@@ -91,6 +98,10 @@ window.SITE_DATA = {
         { value: '近 1000', label: '2026 年项目数' },
         { value: '4 步', label: '全周期线上化' },
         { value: '2025.04', label: '项目启动' }
+      ],
+      screenshots: [
+        { src: 'assets/projects/doc-09.webp', title: '招投标工作台', desc: '项目任务与待办集中处理' },
+        { src: 'assets/projects/doc-10.webp', title: 'AI 辅助招投标', desc: '资质、标书与进度协同管理' }
       ]
     },
     {
@@ -133,12 +144,16 @@ window.SITE_DATA = {
         { value: '1100+', label: 'UV' },
         { value: '97%', label: '售前使用覆盖率' },
         { value: '20+', label: '技能应用' }
+      ],
+      screenshots: [
+        { src: 'assets/projects/doc-12.webp', title: '行销数字员工', desc: '售前知识问答与常用问题引导' },
+        { src: 'assets/projects/doc-13.webp', title: 'Skill 工作流', desc: '人设、业务流程与工具配置' }
       ]
     }
   ],
 
   /* 营销 AI 小秘 · 16 项王牌技能（随该项目详情一起展示，不再单独成章）
-     按调用热度分四档，Tab 切换查看；不编造人像，用首字色块代替头像。 */
+     按调用热度分四档，Tab 切换查看；logo 来自数字员工头标，按语义匹配且不重复。 */
   skillHead: {
     title: '营销 AI 小秘 · 16 项王牌技能',
     sub: '来自这个项目 25 个 AI 技能中，调用量 PV 超 1000 的 16 项；按调用热度筛选查看。'
@@ -151,22 +166,22 @@ window.SITE_DATA = {
     { key: '日常', note: '约 1000 次' }
   ],
   skills: [
-    { no: '01', heat: '爆款', glyph: '案', name: '找项目案例', desc: '按行业 / 区域 / 金额 / 产品 / 客户等找案例，合同回款可查' },
-    { no: '02', heat: '爆款', glyph: '答', name: '产品能力问答', desc: '各产线、安服、恒脑等产品能力问答' },
-    { no: '03', heat: '爆款', glyph: '载', name: '资料下载', desc: '按产品名 / 资料名称输入需求，资料快速下载' },
-    { no: '04', heat: '爆款', glyph: '资', name: '查资质', desc: '按产品名 / 资质名 / 漏洞名查资质，按需下载' },
-    { no: '05', heat: '火热', glyph: '人', name: '查招投标人员', desc: '按招标人员条件输出符合人选，可下载履历' },
-    { no: '06', heat: '火热', glyph: '客', name: '查内部客户', desc: '内部客户等级、类型、负责人等信息快查' },
-    { no: '07', heat: '火热', glyph: '排', name: '查排产/发货', desc: '按合同号查排产与发货详细信息' },
-    { no: '08', heat: '火热', glyph: '维', name: '查维保', desc: '按合同号 / 序列号查询维保详细信息' },
-    { no: '09', heat: '热', glyph: '选', name: '产品选型', desc: '按招标要求快速给出产品选型建议清单' },
-    { no: '10', heat: '热', glyph: '核', name: '参数核对', desc: '按招标要求快速完成参数核对并出清单' },
-    { no: '11', heat: '热', glyph: '绩', name: '业绩查询/预测', desc: '一句话查业绩缺口、待确认合同、业绩预测' },
-    { no: '12', heat: '热', glyph: '案', name: '写方案', desc: '输入背景与需求，输出解决方案可直接下载' },
-    { no: '13', heat: '日常', glyph: '报', name: '销售日报', desc: '文字 / 语音快速录入拜访与商机跟进记录' },
-    { no: '14', heat: '日常', glyph: '企', name: '查企业信息', desc: '客户风险、关联关系、法人等公开信息快查' },
-    { no: '15', heat: '日常', glyph: '联', name: '找对接人', desc: '快查产线、行业、渠道、营销等领域对接人' },
-    { no: '16', heat: '日常', glyph: '像', name: '客户画像分析', desc: '1 分钟生成全方位的客户画像信息' }
+    { no: '01', heat: '爆款', glyph: '案', logo: 'assets/skill-logos/opportunity.webp', name: '找项目案例', desc: '按行业 / 区域 / 金额 / 产品 / 客户等找案例，合同回款可查' },
+    { no: '02', heat: '爆款', glyph: '答', logo: 'assets/skill-logos/product-qa.webp', name: '产品能力问答', desc: '各产线、安服、恒脑等产品能力问答' },
+    { no: '03', heat: '爆款', glyph: '载', logo: 'assets/skill-logos/download.webp', name: '资料下载', desc: '按产品名 / 资料名称输入需求，资料快速下载' },
+    { no: '04', heat: '爆款', glyph: '资', logo: 'assets/skill-logos/qualification.webp', name: '查资质', desc: '按产品名 / 资质名 / 漏洞名查资质，按需下载' },
+    { no: '05', heat: '火热', glyph: '人', logo: 'assets/skill-logos/bid-review.webp', name: '查招投标人员', desc: '按招标人员条件输出符合人选，可下载履历' },
+    { no: '06', heat: '火热', glyph: '客', logo: 'assets/skill-logos/vip-client.webp', name: '查内部客户', desc: '内部客户等级、类型、负责人等信息快查' },
+    { no: '07', heat: '火热', glyph: '排', logo: 'assets/skill-logos/project.webp', name: '查排产/发货', desc: '按合同号查排产与发货详细信息' },
+    { no: '08', heat: '火热', glyph: '维', logo: 'assets/skill-logos/customer-success.webp', name: '查维保', desc: '按合同号 / 序列号查询维保详细信息' },
+    { no: '09', heat: '热', glyph: '选', logo: 'assets/skill-logos/product-select.webp', name: '产品选型', desc: '按招标要求快速给出产品选型建议清单' },
+    { no: '10', heat: '热', glyph: '核', logo: 'assets/skill-logos/param-check.webp', name: '参数核对', desc: '按招标要求快速完成参数核对并出清单' },
+    { no: '11', heat: '热', glyph: '绩', logo: 'assets/skill-logos/forecast.webp', name: '业绩查询/预测', desc: '一句话查业绩缺口、待确认合同、业绩预测' },
+    { no: '12', heat: '热', glyph: '案', logo: 'assets/skill-logos/solution.webp', name: '写方案', desc: '输入背景与需求，输出解决方案可直接下载' },
+    { no: '13', heat: '日常', glyph: '报', logo: 'assets/skill-logos/daily-report.webp', name: '销售日报', desc: '文字 / 语音快速录入拜访与商机跟进记录' },
+    { no: '14', heat: '日常', glyph: '企', logo: 'assets/skill-logos/company-profile.webp', name: '查企业信息', desc: '客户风险、关联关系、法人等公开信息快查' },
+    { no: '15', heat: '日常', glyph: '联', logo: 'assets/skill-logos/contact.webp', name: '找对接人', desc: '快查产线、行业、渠道、营销等领域对接人' },
+    { no: '16', heat: '日常', glyph: '像', logo: 'assets/skill-logos/insight.webp', name: '客户画像分析', desc: '1 分钟生成全方位的客户画像信息' }
   ],
 
   /* 三个效能总结（放在 AI 超级个体模块底部，紧凑展示） */

@@ -362,7 +362,15 @@
         <div class="sd-block"><h4>01 / 我的职责</h4><p>${esc(p.duty)}</p></div>
         <div class="sd-block"><h4>02 / 员工能力</h4><p>${esc(p.features)}</p></div>
         <div class="sd-block sd-block-hi"><h4>03 / 运营效果</h4><p>${esc(p.results)}</p></div>
-      </div>`;
+      </div>
+      ${(p.screenshots && p.screenshots.length) ? `<div class="app-shots">
+        <div class="app-shots-head"><h4>应用示例截图</h4><span class="mono">${p.screenshots.length} 张 · 点击放大</span></div>
+        <div class="app-shot-grid">${p.screenshots.map((s, si) => `<button class="app-shot" type="button" data-shot="${si}" aria-label="放大查看 ${esc(s.title)}">
+          <span class="shot-img"><img src="${esc(s.src)}" alt="${esc(s.title)}" loading="lazy"></span>
+          <span class="shot-copy"><b>${esc(s.title)}</b><small>${esc(s.desc)}</small></span>
+          <span class="shot-zoom mono">↗</span>
+        </button>`).join('')}</div>
+      </div>` : ''}`;
     /* ① 四项指标独立成块，放在详情与项目卡之上（v3.1：按 1→2→3 顺序） */
     $('#sdMetrics').innerHTML = p.metrics.map(m =>
       `<div class="pm"><div class="pm-v">${esc(m.value)}</div><div class="pm-l">${esc(m.label)}</div></div>`).join('');
@@ -377,6 +385,48 @@
     }
   }
   $$('.show-card').forEach(c => c.addEventListener('click', () => renderShow(+c.dataset.i, true)));
+
+  /* 应用截图灯箱：支持遮罩 / Esc 关闭与左右切换 */
+  const shotMask = $('#shotMask');
+  let shotList = [], shotIdx = 0, shotReturnFocus = null;
+  function renderShot() {
+    const s = shotList[shotIdx]; if (!s) return;
+    $('#shotKicker').textContent = D.projects[showIdx].name + ' / APP PREVIEW';
+    $('#shotTitle').textContent = s.title;
+    $('#shotDesc').textContent = s.desc;
+    $('#shotLarge').src = s.src; $('#shotLarge').alt = s.title;
+    $('#shotCount').textContent = String(shotIdx + 1).padStart(2, '0') + ' / ' + String(shotList.length).padStart(2, '0');
+    const single = shotList.length < 2;
+    $('#shotPrev').hidden = single; $('#shotNext').hidden = single;
+  }
+  function openShot(i, trigger) {
+    shotList = D.projects[showIdx].screenshots || []; shotIdx = i;
+    shotReturnFocus = trigger; renderShot();
+    shotMask.hidden = false; document.body.style.overflow = 'hidden'; $('#shotClose').focus();
+  }
+  function closeShot() { shotMask.hidden = true; document.body.style.overflow = ''; if (shotReturnFocus) shotReturnFocus.focus(); }
+  function stepShot(d) { shotIdx = (shotIdx + d + shotList.length) % shotList.length; renderShot(); }
+  $('#showDetail').addEventListener('click', e => {
+    const b = e.target.closest('.app-shot'); if (b) openShot(+b.dataset.shot, b);
+  });
+  $('#shotClose').addEventListener('click', closeShot);
+  $('#shotPrev').addEventListener('click', () => stepShot(-1));
+  $('#shotNext').addEventListener('click', () => stepShot(1));
+  shotMask.addEventListener('click', e => { if (e.target === shotMask) closeShot(); });
+  addEventListener('keydown', e => {
+    if (shotMask.hidden) return;
+    if (e.key === 'Escape') closeShot();
+    if (e.key === 'ArrowLeft') stepShot(-1);
+    if (e.key === 'ArrowRight') stepShot(1);
+    if (e.key === 'Tab') {
+      const f = $$('#shotMask button:not([hidden])');
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+      else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+    }
+  });
+
   $('#showStage').addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') { renderShow(showIdx - 1, true); e.preventDefault(); }
     if (e.key === 'ArrowRight') { renderShow(showIdx + 1, true); e.preventDefault(); }
@@ -392,7 +442,7 @@
   $('#skillGrid').innerHTML = D.skills.map(s => `
     <article class="skill-card in" data-heat="${esc(s.heat)}">
       <span class="sk-badge sk-${esc({ '爆款': 'boom', '火热': 'hot', '热': 'warm', '日常': 'daily' }[s.heat])}">${esc(s.heat)}</span>
-      <div class="sk-main"><span class="sk-glyph">${esc(s.glyph)}</span>
+      <div class="sk-main"><span class="sk-glyph">${s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}头像" loading="lazy">` : esc(s.glyph)}</span>
         <div class="sk-txt"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p></div></div>
       <div class="sk-foot mono"><span>SKILL ${esc(s.no)}</span><span class="sk-flames">${esc({ '爆款': '▲▲▲▲▲', '火热': '▲▲▲▲', '热': '▲▲▲', '日常': '▲▲' }[s.heat])}</span></div>
     </article>`).join('');
