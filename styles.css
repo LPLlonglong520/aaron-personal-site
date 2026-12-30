@@ -2077,3 +2077,13 @@ body { overflow-x: clip; }
     transform: translate3d(calc(var(--runner-x, 6px) - 19px), calc(var(--runner-y, 0px) - 19px), 0);
   }
 }
+
+/* ══════════════ v4.8：箭头、进度线与节点同步，07 后循环回 01 ══════════════ */
+#lifecycle .lc-node::before { left: 50%; transform: translateX(-50%); }
+#lifecycle .lc-node.active::before { transform: translateX(-50%) scale(1.3); }
+#lifecycle #lcWireFlow {
+  animation: none;
+  transition: stroke-dasharray .72s cubic-bezier(.34,.8,.28,1);
+}
+#lifecycle .runner-trails path { animation: none; }
+#lifecycle .lc-runner.is-moving .runner-trails path { animation: runnerTrailFlow .8s linear infinite; }

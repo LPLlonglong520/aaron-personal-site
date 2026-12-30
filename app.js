@@ -325,17 +325,29 @@
   $('#lcStations').innerHTML = D.lifecycle.map((s, i) =>
     `<button class="lc-node${i === 0 ? ' active' : ''}" data-i="${i}" role="tab" aria-selected="${i === 0}" type="button">
        <span class="lc-node-n">${esc(s.no)}</span><span class="lc-node-name">${esc(s.name)}</span><span class="lc-node-en">${esc(s.en)}</span></button>`).join('');
-  $('#lcWireSvg').setAttribute('viewBox', '0 0 400 8');
-  $('#lcWireBase').setAttribute('d', 'M 0 4 L 400 4');
-  $('#lcWireFlow').setAttribute('d', 'M 0 4 L 400 4');
   let lcIndex = 0, lcTimer = null, lcStartTimer = null, lcPlayed = false, lcMoveTimer = null;
   const lcRunner = $('#lcRunner'), lcRunnerStatus = $('#lcRunnerStatus');
   function placeLcRunner(i) {
     const node = $$('.lc-node')[i], machine = $('#lcMachine');
     if (!node || !machine) return;
     const nr = node.getBoundingClientRect(), mr = machine.getBoundingClientRect();
-    lcRunner.style.setProperty('--runner-x', (nr.left - mr.left + 6) + 'px');
+    lcRunner.style.setProperty('--runner-x', (nr.left - mr.left + nr.width / 2) + 'px');
     lcRunner.style.setProperty('--runner-y', (nr.top - mr.top - 1) + 'px');
+  }
+  function layoutLcTrack() {
+    const nodes = $$('.lc-node'), machine = $('#lcMachine'), svg = $('#lcWireSvg');
+    if (!nodes.length || !machine || !svg) return;
+    const mr = machine.getBoundingClientRect();
+    const start = nodes[0].getBoundingClientRect();
+    const end = nodes[nodes.length - 1].getBoundingClientRect();
+    const x1 = start.left - mr.left + start.width / 2;
+    const x2 = end.left - mr.left + end.width / 2;
+    svg.setAttribute('viewBox', `0 0 ${mr.width} 8`);
+    $('#lcWireBase').setAttribute('d', `M ${x1} 4 H ${x2}`);
+    $('#lcWireFlow').setAttribute('d', `M ${x1} 4 H ${x2}`);
+    const length = Math.max(1, x2 - x1);
+    $('#lcWireFlow').style.strokeDasharray = `${lcIndex / (nodes.length - 1) * length} ${length}`;
+    placeLcRunner(lcIndex);
   }
   function stopLcAuto() {
     clearTimeout(lcTimer); lcTimer = null;
@@ -356,8 +368,7 @@
       <div class="lcp-evidence"><span class="lcp-tag">EVIDENCE / 证据</span>${esc(s.evidence)}</div>`;
     $('#cbStatus').textContent = 'STATION ' + s.no + ' / ' + s.en;
     $('#orbitCaption').textContent = s.no + ' — ' + s.name;
-    const flow = $('#lcWireFlow');
-    flow.style.strokeDasharray = `${(i + 1) / D.lifecycle.length * 400} 400`;
+    layoutLcTrack();
     placeLcRunner(i);
     clearTimeout(lcMoveTimer);
     if (changed && !reduced) {
@@ -369,9 +380,12 @@
   function scheduleLcStep() {
     lcTimer = setTimeout(() => {
       if (lcIndex >= D.lifecycle.length - 1) {
-        lcRunner.classList.add('is-done');
-        lcRunnerStatus.textContent = 'AI 已完成 7 / 7 · 全周期跑通';
-        lcTimer = null;
+        lcRunnerStatus.textContent = 'AI 已完成 7 / 7 · 即将循环至 01';
+        lcTimer = setTimeout(() => {
+          selectLifecycle(0, true);
+          lcRunnerStatus.textContent = 'AI 正在执行 1 / 7 · ' + D.lifecycle[0].name;
+          scheduleLcStep();
+        }, 1500);
         return;
       }
       selectLifecycle(lcIndex + 1, true);
@@ -401,8 +415,8 @@
   });
   $('#lcReplay').addEventListener('click', playLcCycle);
   selectLifecycle(0);
-  requestAnimationFrame(() => placeLcRunner(0));
-  addEventListener('resize', () => placeLcRunner(lcIndex));
+  requestAnimationFrame(layoutLcTrack);
+  addEventListener('resize', layoutLcTrack);
   if ('IntersectionObserver' in window) {
     const lcAutoIO = new IntersectionObserver(entries => {
       if (entries.some(e => e.isIntersecting) && !lcPlayed) {
